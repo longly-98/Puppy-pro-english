@@ -43,7 +43,7 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String UPDATE_HOST = "raw.githubusercontent.com", SYNC_HOST = "jadwuhruqvwhbhloplwr.supabase.co", RELEASES = "https://github.com/longly-98/Puppy-pro-english/";
     /** Tăng số này mỗi khi sửa phần native, cùng với "shell" trong scripts/release.py */
-    private static final int SHELL = 3;
+    private static final int SHELL = 4;
     private static final int ASK_HEAR = 1, ASK_WEB = 2;
     private WebView web;
     private FrameLayout root;

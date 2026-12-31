@@ -160,6 +160,8 @@ window.__native = m => {
   const f = Nat.on[m.ev]; if (f) f(m);
 };
 if (Nat.post) Nat.post({ c: 'caps' });
+/** Chắc chắn mất mạng. Trong vỏ native, navigator.onLine có thể báo sai (Android thiếu quyền thì luôn là false) nên không tin, cứ thử gửi */
+const noNet = () => !Nat.post && navigator.onLine === false;
 /* Web app trên iPhone/iPad (không có vỏ native) */
 const IOSW = !Nat.post && (/iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;

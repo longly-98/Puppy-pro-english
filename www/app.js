@@ -179,7 +179,7 @@ function updateSheet(look) {
   });
 }
 /** Tự tìm bản mới khi mở app và khi quay lại app, cách nhau ít nhất 30 phút. Có bản mới thì báo ngay ở trang chính */
-let upAt = 0; const autoUpdate = async () => { if (upd || Date.now() - upAt < 18e5 || navigator.onLine === false) return; upAt = Date.now(); try { upd = await findUpdate(); if (upd && P && P.lv && !playing && !$('#layer').firstChild) { if (tab === 'home') render(); sfx('item', 3); toast(`Có bản mới ${upd.name}. Mở trang chính để cập nhật.`); } } catch (e) { upAt = 0; } };
+let upAt = 0; const autoUpdate = async () => { if (upd || Date.now() - upAt < 18e5 || noNet()) return; upAt = Date.now(); try { upd = await findUpdate(); if (upd && P && P.lv && !playing && !$('#layer').firstChild) { if (tab === 'home') render(); sfx('item', 3); toast(`Có bản mới ${upd.name}. Mở trang chính để cập nhật.`); } } catch (e) { upAt = 0; } };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) autoUpdate(); });
 /* ---------- Trò chơi ---------- */
 const gamePool = () => { const known = VOCAB.filter(x => P.srs[x.k]), a = VOCAB.filter(x => x.tr === trOf()); return [...new Map([...known, ...a].map(x => [x.w[0], x])).values()]; };

@@ -14,7 +14,7 @@ const Cloud = {
   async find(tok) { const g = (await Cloud.call(tok, GAPI + '?per_page=100')).find(x => x.files && x.files[GFILE]); return g ? { id: g.id, p: await Cloud.read(tok, g.id) } : null; },
   async read(tok, id) { const f = (await Cloud.call(tok, GAPI + '/' + encodeURIComponent(id))).files[GFILE]; if (!f || f.truncated) return null; try { return unpack(f.content); } catch (e) { return null; } },
   async push() {
-    const c = Cloud.cfg; if (!c || !P || !P.lv || Cloud.busy || navigator.onLine === false) return; clearTimeout(Cloud.timer); Cloud.busy = true; Cloud.dirty = false;
+    const c = Cloud.cfg; if (!c || !P || !P.lv || Cloud.busy || noNet()) return; clearTimeout(Cloud.timer); Cloud.busy = true; Cloud.dirty = false;
     try {
       const files = { [GFILE]: { content: pack() } };
       if (c.id) try { await Cloud.call(c.t, GAPI + '/' + encodeURIComponent(c.id), 'PATCH', { files }); } catch (e) { if (e !== 'gone') throw e; c.id = ''; }
@@ -23,7 +23,7 @@ const Cloud = {
     } catch (e) { Cloud.dirty = true; Cloud.msg = e === 'auth' ? 'Mã GitHub đã hết hạn hoặc bị thu hồi' : 'Chưa gửi được, sẽ thử lại khi có mạng'; } finally { Cloud.busy = false; }
   },
   /** Mở app: máy nào học nhiều hơn thì lấy bản đó */
-  async pull() { const c = Cloud.cfg; if (!c || !c.id || !P || navigator.onLine === false) return; try { const r = await Cloud.read(c.t, c.id); if (r && P && r.xp > P.xp) { P = { ...r, miss: P.miss, seen: P.seen }; save(); if (!playing) render(); } else if (!r || r.xp < P.xp) Cloud.push(); } catch (e) { Cloud.msg = e === 'auth' ? 'Mã GitHub đã hết hạn hoặc bị thu hồi' : ''; } },
+  async pull() { const c = Cloud.cfg; if (!c || !c.id || !P || noNet()) return; try { const r = await Cloud.read(c.t, c.id); if (r && P && r.xp > P.xp) { P = { ...r, miss: P.miss, seen: P.seen }; save(); if (!playing) render(); } else if (!r || r.xp < P.xp) Cloud.push(); } catch (e) { Cloud.msg = e === 'auth' ? 'Mã GitHub đã hết hạn hoặc bị thu hồi' : ''; } },
   /** Gom thay đổi: nghỉ tay 45 giây mới gửi, và hai lần gửi cách nhau ít nhất 10 phút */
   soon() { if (typeof Net !== 'undefined') Net.soon(); const c = Cloud.cfg; if (!c) return; Cloud.dirty = true; clearTimeout(Cloud.timer); Cloud.timer = setTimeout(Cloud.push, Math.max(Cloud.idle, (c.at || 0) + Cloud.gap - Date.now())); }
 };

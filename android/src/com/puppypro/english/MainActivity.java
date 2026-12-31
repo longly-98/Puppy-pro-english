@@ -43,12 +43,13 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String UPDATE_HOST = "raw.githubusercontent.com", RELEASES = "https://github.com/longly-98/Puppy-pro-english/";
     /** Tăng số này mỗi khi sửa phần native, cùng với "shell" trong scripts/release.py */
-    private static final int SHELL = 2;
+    private static final int SHELL = 3;
     private static final int ASK_HEAR = 1, ASK_WEB = 2;
     private WebView web;
     private FrameLayout root;
     private TextToSpeech tts;
     private boolean ttsOk, ttsTried;
+    private Voice base;
     private SpeechRecognizer sr;
     private PermissionRequest webAsk;
     private boolean updated;
@@ -184,6 +185,7 @@ public class MainActivity extends Activity {
         else if ("hear".equals(c)) { if (micOk()) hear(); else requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, ASK_HEAR); }
         else if ("unhear".equals(c)) { if (sr != null) sr.stopListening(); }
         else if ("caps".equals(c)) caps();
+        else if ("buzz".equals(c)) buzz(m.optString("k"));
         else if ("bar".equals(c)) bar(m.optBoolean("dark"));
         else if (c.startsWith("up")) update(c, m);
         else if ("booted".equals(c)) prefs().edit().putInt("tries", 0).apply();
@@ -206,7 +208,25 @@ public class MainActivity extends Activity {
         } catch (JSONException e) { throw new IllegalStateException(e); }
     }
 
-    private void caps() { send("caps", "os", "android", "shell", SHELL, "tts", ttsOk, "stt", SpeechRecognizer.isRecognitionAvailable(this)); }
+    private void caps() { send("caps", "os", "android", "shell", SHELL, "tts", ttsOk, "stt", SpeechRecognizer.isRecognitionAvailable(this), "voices", ttsOk ? voices() : new JSONArray()); }
+
+    @SuppressWarnings("deprecation")
+    private void buzz(String k) {
+        android.os.Vibrator v = (android.os.Vibrator) getSystemService(VIBRATOR_SERVICE);
+        if (v == null || !v.hasVibrator()) return;
+        long[] p = "ok".equals(k) ? new long[]{0, 18, 40, 18} : "no".equals(k) ? new long[]{0, 60, 50, 60} : "big".equals(k) ? new long[]{0, 30, 40, 30, 40, 80} : new long[]{0, 14};
+        v.vibrate(p, -1);
+    }
+
+    /** Các giọng Mỹ dùng được khi không có mạng */
+    private JSONArray voices() {
+        JSONArray a = new JSONArray();
+        try {
+            int n = 0;
+            for (Voice v : tts.getVoices()) if (Locale.US.equals(v.getLocale()) && !v.isNetworkConnectionRequired() && !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) a.put(new JSONObject().put("id", v.getName()).put("name", "Giọng Mỹ " + (++n)));
+        } catch (RuntimeException | JSONException e) { /* bộ đọc không cho liệt kê giọng */ }
+        return a;
+    }
 
     private void bar(boolean dark) {
         int c = dark ? 0xFF0D1628 : 0xFFEEF4FB;
@@ -225,7 +245,7 @@ public class MainActivity extends Activity {
                 if (tts == null) return;
                 ttsTried = true;
                 ttsOk = st == TextToSpeech.SUCCESS && tts.setLanguage(Locale.US) >= TextToSpeech.LANG_AVAILABLE;
-                if (ttsOk) { offlineVoice(); tts.setOnUtteranceProgressListener(new Progress()); }
+                if (ttsOk) { offlineVoice(); try { base = tts.getVoice(); } catch (RuntimeException e) { base = null; } tts.setOnUtteranceProgressListener(new Progress()); }
                 caps();
             }
         });
@@ -257,7 +277,15 @@ public class MainActivity extends Activity {
         if (!ttsOk) { send("tts", "id", m.getInt("id")); return; }
         tts.setSpeechRate((float) m.optDouble("rate", 1));
         tts.setPitch((float) m.optDouble("pitch", 1));
-        if (tts.speak(m.getString("text"), TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) send("tts", "id", m.getInt("id"));
+        String want = m.optString("voice");
+        try {
+            Voice use = base;
+            if (want.length() > 0) for (Voice v : tts.getVoices()) if (v.getName().equals(want)) use = v;
+            if (use != null) tts.setVoice(use);
+        } catch (RuntimeException e) { /* giữ giọng đang dùng */ }
+        Bundle opt = new Bundle();
+        opt.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, (float) m.optDouble("vol", 1));
+        if (tts.speak(m.getString("text"), TextToSpeech.QUEUE_FLUSH, opt, id) != TextToSpeech.SUCCESS) send("tts", "id", m.getInt("id"));
     }
 
     /* ---- Nghe người học nói ---- */

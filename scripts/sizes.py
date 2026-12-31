@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); O=sys.argv[1] if len(sys.argv)>1 else '/tmp/sizes'; os.makedirs(O,exist_ok=True)
 STUB="window.PuppyNative={call(s){const m=JSON.parse(s);setTimeout(()=>{if(m.c==='caps')__native({ev:'caps',tts:true,stt:true,os:'android',shell:2})},1)}};"
 S=dict(se=(320,568),nho=(360,640),ip=(393,852),max=(440,956),ngang=(852,393),ipad=(820,1180),ipadng=(1180,820))
-V={'home':"tab='home';render()",'npc':"tab='npc';render()",'me':"tab='me';render()",
+V={'home':"tab='home';render()",'npc':"tab='npc';render()",'me':"tab='me';render()",'pet':"P.pet.dogs.shiba=newDog('Shiba');P.pet.dogs.husky=newDog('Husky');P.pet.own=Object.keys(DECO);P.pet.deco={bowl:[150,440],kennel:[250,400],ball:[330,470],plant:[400,390],sofa:[900,400],lamp:[790,390],table:[1090,440],neon:[1010,130],counter:[1130,400],lights:[800,90]};tab='pet';render()",'shop':"shopView('dog')",'shopd':"shopView('deco')",'set':"settings()",'race':"GAMES[4].run()",'jump':"GAMES[5].run()",'dig':"GAMES[6].run()",'spell':"GAMES[7].run()",
  'card':"play([{t:'card',w:BANK[3].w[0]}],{title:'x',onEnd(){}})",
  'mcq':"play([{t:'mcq',kick:'Nghe bài “Thông báo sân bay”, chưa xem chữ',big:1,say:'x',q:'Which gate should passengers go to?',opts:['They thought it was impossible because he was busy','They wanted to join him','They were jealous']}],{title:'x',onEnd(){}})",
  'read':"play([{t:'mcq',kick:'Đọc bài',pass:UNITS[12].r.x,q:UNITS[12].r.q[2][0],opts:UNITS[12].r.q[2][1]}],{title:'x',onEnd(){}})",
@@ -18,10 +18,10 @@ with sync_playwright() as p:
         cx=b.new_context(viewport=dict(width=w,height=h)); cx.add_init_script(STUB); cx.route('https://**',lambda r:r.abort()); pg=cx.new_page(); pg.goto('file://'+R+'/www/index.html')
         pg.evaluate("open_('t');P.lv=P.flt='A1';P.bone=90;P.xp=9;save();start()")
         for v,js in V.items():
-            pg.evaluate("document.querySelectorAll('.play').forEach(x=>x.remove());playing=null"); pg.evaluate('()=>{'+js+'}'); pg.wait_for_timeout(700 if v=='ball' else 420); pg.screenshot(path=f'{O}/{n}-{v}.png')
+            pg.evaluate("document.querySelectorAll('.play').forEach(x=>x.remove());playing=null"); pg.evaluate('()=>{'+js+'}'); pg.wait_for_timeout(2400 if v=='race' else 900 if v in('ball','jump','pet') else 420); pg.screenshot(path=f'{O}/{n}-{v}.png')
             r=pg.evaluate("""()=>{const o=[],root=document.querySelector('.play')||document.querySelector('#app');if(document.documentElement.scrollWidth>innerWidth+1)o.push('tràn ngang');
-              for(const e of root.querySelectorAll('button,h1,h2,h3,p,input')){const r=e.getBoundingClientRect();if(!r.width||e.closest('.chips,.sky'))continue;if(r.right>innerWidth+1||r.left<-1)o.push('lệch: '+e.textContent.slice(0,24));if(e.tagName==='BUTTON'&&r.height<40&&!e.classList.contains('bub'))o.push('nút thấp '+Math.round(r.height)+': '+e.textContent.slice(0,20));if(e.scrollWidth>e.clientWidth+2&&e.tagName!=='INPUT')o.push('chữ tràn: '+e.textContent.slice(0,24))}
-              const st=root.querySelector('.stage'),f=root.querySelector('.foot');if(st&&f&&st.clientHeight<innerHeight*.34)o.push('vùng bài chỉ còn '+st.clientHeight+'px');return [...new Set(o)]}""")
+              for(const e of root.querySelectorAll('button,h1,h2,h3,p,input')){const r=e.getBoundingClientRect();if(!r.width||e.closest('.chips,.sky,.world,.track,.run,.dig,.fd'))continue;if(r.right>innerWidth+1||r.left<-1)o.push('lệch: '+e.textContent.slice(0,24));if(e.tagName==='BUTTON'&&r.height<40&&!e.classList.contains('bub'))o.push('nút thấp '+Math.round(r.height)+': '+e.textContent.slice(0,20));if(e.scrollWidth>e.clientWidth+2&&e.tagName!=='INPUT')o.push('chữ tràn: '+e.textContent.slice(0,24))}
+              const st=root.querySelector('.stage'),f=root.querySelector('.foot');if(st&&f&&st.clientHeight<innerHeight*.34&&!root.querySelector('.track,.run,.dig'))o.push('vùng bài chỉ còn '+st.clientHeight+'px');return [...new Set(o)]}""")
             if r: bad.append((n,v,r[:4]))
         cx.close()
     b.close()

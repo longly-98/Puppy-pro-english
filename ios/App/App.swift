@@ -20,7 +20,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 /// Vỏ iOS: mở giao diện trong thư mục www, nối giọng đọc và nhận dạng giọng nói của máy.
 final class WebController: UIViewController {
     /// Tăng số này mỗi khi sửa phần native, cùng với "shell" trong scripts/release.py
-    private let shell = 2
+    private let shell = 3
     private let store = UserDefaults.standard
     private var updated = false
     private var web: WKWebView!
@@ -121,7 +121,8 @@ final class WebController: UIViewController {
         guard let text = m["text"] as? String, let id = m["id"] as? Int else { return }
         let u = AVSpeechUtterance(string: text)
         let us = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "en-US" }
-        u.voice = us.first { $0.quality != .default } ?? AVSpeechSynthesisVoice(language: "en-US")
+        u.volume = Float(m["vol"] as? Double ?? 1)
+        u.voice = us.first { $0.identifier == m["voice"] as? String } ?? us.first { $0.quality != .default } ?? AVSpeechSynthesisVoice(language: "en-US")
         u.rate = AVSpeechUtteranceDefaultSpeechRate * Float(m["rate"] as? Double ?? 1)
         u.pitchMultiplier = Float(m["pitch"] as? Double ?? 1)
         ids[ObjectIdentifier(u)] = id
@@ -219,7 +220,13 @@ extension WebController: WKScriptMessageHandler {
         case "openUrl":
             if let s = m["url"] as? String, s.hasPrefix("https://github.com/longly-98/Puppy-pro-english/"), let u = URL(string: s) { UIApplication.shared.open(u) }
         case "bar": bar(dark: m["dark"] as? Bool ?? false)
-        case "caps": send(["ev": "caps", "os": "ios", "shell": shell, "tts": AVSpeechSynthesisVoice(language: "en-US") != nil, "stt": recognizer != nil])
+        case "caps": send(["ev": "caps", "os": "ios", "shell": shell, "tts": AVSpeechSynthesisVoice(language: "en-US") != nil, "stt": recognizer != nil, "voices": AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "en-US" }.map { ["id": $0.identifier, "name": $0.name] }])
+        case "buzz":
+            switch m["k"] as? String {
+            case "ok", "big": UINotificationFeedbackGenerator().notificationOccurred(.success)
+            case "no": UINotificationFeedbackGenerator().notificationOccurred(.error)
+            default: UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            }
         default: break
         }
     }

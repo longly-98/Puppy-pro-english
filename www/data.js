@@ -1,4 +1,4 @@
-/* Dữ liệu tĩnh: trình độ, lộ trình, bài xếp lớp, cặp âm khó, đồ chơi cho cún */
+/* Dữ liệu tĩnh: trình độ, lộ trình, bài xếp lớp, cặp âm khó, huy hiệu */
 var LEVELS = {
   A1: { n: 'Mới bắt đầu', toeic: '120–224', d: 'Chào hỏi, giới thiệu, gọi món, hỏi đường bằng câu ngắn.' },
   A2: { n: 'Sơ cấp', toeic: '225–549', d: 'Nói về quá khứ, kế hoạch, sức khỏe, hẹn gặp.' },
@@ -35,10 +35,6 @@ var PAIRS = [
   ['wash', 'watch', '/ʃ/ kéo dài, /tʃ/ bật'], ['work', 'walk', '/ɝ/ cuộn lưỡi, /ɔ/ thì không'],
   ['full', 'fool', '/ʊ/ ngắn, /u/ dài'], ['cheap', 'jeep', '/tʃ/ gió, /dʒ/ rung'],
   ['year', 'ear', 'Có âm /j/ ở đầu year'], ['worked', 'work', 'Đuôi -ed đọc /t/: worked']
-];
-var SHOP = [
-  { id: 'bow', n: 'Nơ đỏ', c: 40 }, { id: 'cap', n: 'Mũ lưỡi trai', c: 80 }, { id: 'glass', n: 'Kính mọt sách', c: 120 },
-  { id: 'phone', n: 'Tai nghe', c: 180 }, { id: 'scarf', n: 'Khăn ấm', c: 240 }, { id: 'crown', n: 'Vương miện', c: 500 }
 ];
 var BADGES = [
   ['first', '🐾', 'Bước chân đầu tiên', 'Xong 1 chặng', s => s.steps >= 1], ['unit', '🎾', 'Bắt được bóng', 'Xong trọn 1 bài', s => s.units >= 1],

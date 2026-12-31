@@ -1,5 +1,7 @@
 # Puppy Pro English
 
+**Tải cho Android:** [PuppyPro.apk](https://github.com/longly-98/Puppy-pro-english/raw/main/download/PuppyPro.apk) · **iPhone:** mở https://longly-98.github.io/Puppy-pro-english/ bằng Safari rồi Thêm vào MH chính
+
 App học tiếng Anh Mỹ giao tiếp và chuyên ngành cho người Việt. Chạy offline, không máy chủ, không quảng cáo.
 
 ## Công nghệ
@@ -13,6 +15,8 @@ Một bộ giao diện HTML/CSS/JS thuần (không framework, không bước bui
 | `www/` | Giao diện và logic, dùng chung cho Android, iOS, web |
 | `android/` | Vỏ WebView (1 tệp Java) và script đóng gói APK |
 | `ios/` | Vỏ WKWebView (1 tệp Swift), dự án tạo bằng XcodeGen |
+| `www/pet.js`, `www/house.js` | Giống cún, đồ ăn, trang phục, đồ trang trí, nhà cún, cửa hàng |
+| `www/audio.js`, `www/games.js`, `www/settings.js` | Âm thanh tổng hợp, trò chơi, cài đặt |
 | `scripts/` | Biên dịch giáo trình, kiểm thử, vẽ biểu tượng |
 
 Giọng đọc và nhận dạng giọng nói dùng dịch vụ có sẵn của máy, nên app rất nhẹ.
@@ -36,7 +40,7 @@ Chép một khối trong `content/`, đổi mã bài. Ký hiệu: `V` từ, `G` 
 python3 scripts/release.py 1.2.0 "Điểm mới"   # đóng dấu phiên bản, tính mã kiểm tệp
 git commit -am "1.2.0" && git push
 ```
-App đã cài tự thấy bản mới trong ngày, hoặc vào Tôi → Cập nhật app. App chỉ nhận tệp đúng mã kiểm; bản tải về hỏng thì tự quay lại bản đi kèm. Khi sửa mã Java hoặc Swift, tăng số `SHELL` ở cả ba nơi và đăng APK mới lên Releases, vì phần này phải cài lại.
+App đã cài tự thấy bản mới trong ngày, hoặc vào Tôi → Cập nhật app. App chỉ nhận tệp đúng mã kiểm; bản tải về hỏng thì tự quay lại bản đi kèm. Khi sửa mã Java hoặc Swift, tăng số `SHELL` ở cả ba nơi build APK mới rồi chép vào `download/`, vì phần này phải cài lại. Muốn có mục Releases thì chạy workflow Phát hành APK.
 
 ## Lưu ý
 - Tài khoản chỉ ở trên máy. Mật khẩu lưu dạng băm PBKDF2, tiến độ không mã hóa. Đăng nhập dùng để tách người học, không phải để bảo mật dữ liệu nhạy cảm. Bản web có thể tự sao lưu tiến độ lên Gist bí mật của người học (cần mã GitHub quyền gist), hoặc lưu ra tệp: xem `www/backup.js`.

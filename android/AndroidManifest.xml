@@ -3,6 +3,7 @@
     <!-- App học offline. INTERNET dùng để tải bản cập nhật từ GitHub; mọi địa chỉ khác bị chặn trong MainActivity. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <queries>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.puppypro.english">
-    <!-- App chạy hoàn toàn từ tệp có sẵn. INTERNET chỉ để WebView nạp tệp nội bộ qua địa chỉ https ảo; mọi địa chỉ khác bị chặn trong MainActivity. -->
+    <!-- App học offline. INTERNET dùng để tải bản cập nhật từ GitHub; mọi địa chỉ khác bị chặn trong MainActivity. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />

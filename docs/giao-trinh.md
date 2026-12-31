@@ -32,5 +32,12 @@ Từ đã học vào hệ ôn ngắt quãng: 1, 2, 4, 8, 16, 35, 70 ngày. Hiệ
 ## Ngành nghề
 IT 6 bài (stand-up, báo lỗi, review code, lấy yêu cầu, sự cố, phỏng vấn). Khách sạn–du lịch, logistics, kế toán–tài chính, bán hàng–CSKH mỗi ngành 2 bài.
 
-## Còn thiếu
-280 từ là phần lõi, chưa đủ cho cả lộ trình. Danh sách [NGSL-Spoken](https://newgeneralservicelist.com/ngsl-spoken) (721 từ, phủ khoảng 90% tiếng Anh nói) là mốc tốt cho đợt bổ sung tiếp theo. Danh sách này có giấy phép CC BY-SA 4.0, cần ghi nguồn khi dùng.
+## Phần nối dài
+Sau các bài soạn sẵn, mỗi trình độ và ngành có chuỗi bài tự ghép không có điểm cuối.
+
+- **Kho:** 1440 từ, 53 mẫu câu (hơn 170.000 câu khác nhau), 14 khung bài nghe, 11 khung hội thoại, 66 cặp phản xạ.
+- **Từ mới:** mỗi chủ đề 20 từ, vòng 1 dạy 10 từ, vòng 2 dạy 10 từ còn lại. Cộng tất cả là 151 bài (755 chặng) trước khi hết từ mới. Từ vòng 3, chủ đề quay lại để ôn bằng câu mới và dạng bài khó hơn.
+- **Lặp lại:** từ và mẫu câu trở lại sau 1, 2, 4, 8, 16, 35, 70 ngày. Câu từng làm sai trở lại nguyên văn sau 1, 3, 7, 21 ngày.
+- **Tươi mới:** app nhớ 500 câu gần nhất để tránh lặp sớm.
+
+Câu sinh theo mẫu nên đúng ngữ pháp nhưng đơn giản hơn câu do người viết. Chất giọng tự nhiên nằm ở 35 bài soạn tay, câu phản xạ và khung hội thoại; đó là chỗ nên bổ sung tiếp.

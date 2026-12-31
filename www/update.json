@@ -1,0 +1,24 @@
+{
+ "v": 2,
+ "name": "1.1.0",
+ "shell": 2,
+ "notes": [
+  "Lộ trình nối dài, học tới đâu có bài mới tới đó",
+  "Thêm 1160 từ và bộ sinh câu, bài nghe, hội thoại",
+  "Câu từng sai và từ sắp quên tự quay lại trong mỗi bài",
+  "Cập nhật ngay trong app"
+ ],
+ "files": {
+  "app.css": "79c35dee51301625acf5f48645e33329aa71b39dc1819d76f250953df2c19b95",
+  "app.js": "3b169998b24c6d656a18d239a9b5db55706f4ef19219e1395a751ca2dd67ee45",
+  "bank.js": "f45b00450e74b6989bec80b4a81f66cafa16031332f83050d43b491765980881",
+  "content.js": "ac39d70cb5453c801cde8a9db4e9fffafbcc49261c019dc3ed01860e4ede2147",
+  "core.js": "1d4d9fcfda365ea3048806ccf5a727e96cb3e862fe4a930a1c9a508195172bea",
+  "data.js": "06c1ccbfb2a7fa2c228f0ba3a8bc7f4ee471743ca992a8078bd800c97e82fcb7",
+  "gen.js": "4284ce58d2ec1c71aff19549442e93289a36ec1139d4cd9deb497d01f2f665ca",
+  "index.html": "19fae9b3d7754321d3ece0011ddc9e0097ec390346f8f6fb7b2192899b81c8d3",
+  "lesson.js": "d26e3bd8b0cbb679b1daeb0a6077b0efb0245218262a78832d0320779de90a50",
+  "path.js": "6c47cb6ec350ee794b05f17315d456c5230d9a669d6daf1aa00510c78113a4d9",
+  "ver.js": "8cc9565ab865602c2a5e3f7a9f10c033f1a6215def66c4538c3d934a54ae56d8"
+ }
+}

@@ -19,6 +19,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 /// Vỏ iOS: mở giao diện trong thư mục www, nối giọng đọc và nhận dạng giọng nói của máy.
 final class WebController: UIViewController {
+    /// Tăng số này mỗi khi sửa phần native, cùng với "shell" trong scripts/release.py
+    private let shell = 2
+    private let store = UserDefaults.standard
+    private var updated = false
     private var web: WKWebView!
     private let synth = AVSpeechSynthesizer()
     private var ids: [ObjectIdentifier: Int] = [:]
@@ -47,6 +51,7 @@ final class WebController: UIViewController {
         super.viewDidLoad()
         synth.delegate = self
         playMode()
+        pickVersion()
         web.load(URLRequest(url: URL(string: "puppy://app/index.html")!))
     }
 
@@ -58,6 +63,50 @@ final class WebController: UIViewController {
     private func bar(dark: Bool) {
         overrideUserInterfaceStyle = dark ? .dark : .light
         web.backgroundColor = dark ? UIColor(red: 0.051, green: 0.086, blue: 0.157, alpha: 1) : UIColor(red: 0.933, green: 0.957, blue: 0.984, alpha: 1)
+    }
+
+    // MARK: Cập nhật trong app. Bản tải về nằm ở Application Support/www, hỏng thì tự quay về bản đi kèm
+
+    private func dir(_ n: String) -> URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent(n, isDirectory: true)
+    }
+
+    private func bundled() -> Int {
+        guard let u = Bundle.main.resourceURL?.appendingPathComponent("www/update.json"), let d = try? Data(contentsOf: u),
+              let m = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return 0 }
+        return m["v"] as? Int ?? 0
+    }
+
+    private func pickVersion() {
+        let v = store.integer(forKey: "up.v"), tries = store.integer(forKey: "up.tries")
+        updated = v > bundled() && tries < 2
+        if updated { store.set(tries + 1, forKey: "up.tries") } else if v > 0 {
+            try? FileManager.default.removeItem(at: dir("www"))
+            store.removeObject(forKey: "up.v")
+            store.removeObject(forKey: "up.tries")
+        }
+    }
+
+    private static func safe(_ n: String) -> Bool { n.range(of: "^[a-z]+\\.(js|css|html)$", options: .regularExpression) != nil }
+
+    private func update(_ c: String, _ m: [String: Any]) {
+        let fm = FileManager.default, new = dir("www.new")
+        switch c {
+        case "upBegin":
+            try? fm.removeItem(at: new)
+            try? fm.createDirectory(at: new, withIntermediateDirectories: true)
+        case "upFile":
+            guard let n = m["name"] as? String, let t = m["text"] as? String, Self.safe(n) else { return }
+            do { try Data(t.utf8).write(to: new.appendingPathComponent(n)) } catch { try? fm.removeItem(at: new) }
+        default:
+            guard let v = m["v"] as? Int, fm.fileExists(atPath: new.appendingPathComponent("index.html").path) else { return }
+            try? fm.removeItem(at: dir("www"))
+            guard (try? fm.moveItem(at: new, to: dir("www"))) != nil else { return }
+            store.set(v, forKey: "up.v")
+            store.set(0, forKey: "up.tries")
+            pickVersion()
+            web.load(URLRequest(url: URL(string: "puppy://app/index.html")!))
+        }
     }
 
     // MARK: Giọng đọc
@@ -165,8 +214,12 @@ extension WebController: WKScriptMessageHandler {
         case "stop": synth.stopSpeaking(at: .immediate)
         case "hear": hear()
         case "unhear": finishHearing()
+        case "upBegin", "upFile", "upCommit": update(cmd, m)
+        case "booted": store.set(0, forKey: "up.tries")
+        case "openUrl":
+            if let s = m["url"] as? String, s.hasPrefix("https://github.com/longly-98/Puppy-pro-english/"), let u = URL(string: s) { UIApplication.shared.open(u) }
         case "bar": bar(dark: m["dark"] as? Bool ?? false)
-        case "caps": send(["ev": "caps", "os": "ios", "tts": AVSpeechSynthesisVoice(language: "en-US") != nil, "stt": recognizer != nil])
+        case "caps": send(["ev": "caps", "os": "ios", "shell": shell, "tts": AVSpeechSynthesisVoice(language: "en-US") != nil, "stt": recognizer != nil])
         default: break
         }
     }
@@ -189,9 +242,11 @@ extension WebController: WKUIDelegate, WKNavigationDelegate {
 extension WebController: WKURLSchemeHandler {
     func webView(_ w: WKWebView, start t: WKURLSchemeTask) {
         guard let url = t.request.url, let base = Bundle.main.resourceURL?.appendingPathComponent("www").standardizedFileURL else { return }
-        let file = base.appendingPathComponent(url.path).standardizedFileURL
+        let name = String(url.path.dropFirst()), fresh = dir("www").appendingPathComponent(name)
+        let useNew = updated && Self.safe(name) && FileManager.default.fileExists(atPath: fresh.path)
+        let file = useNew ? fresh : base.appendingPathComponent(url.path).standardizedFileURL
         let types = ["html": "text/html; charset=utf-8", "js": "text/javascript; charset=utf-8", "css": "text/css; charset=utf-8", "woff2": "font/woff2"]
-        let data = file.path.hasPrefix(base.path) ? try? Data(contentsOf: file) : nil
+        let data = useNew || file.path.hasPrefix(base.path) ? try? Data(contentsOf: file) : nil
         let head = ["Content-Type": types[file.pathExtension] ?? "text/plain; charset=utf-8", "Content-Length": String(data?.count ?? 0)]
         t.didReceive(HTTPURLResponse(url: url, statusCode: data == nil ? 404 : 200, httpVersion: "HTTP/1.1", headerFields: head)!)
         t.didReceive(data ?? Data())

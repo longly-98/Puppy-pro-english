@@ -9,7 +9,8 @@ CON = dict(B='b', CH='tʃ', D='d', DH='ð', F='f', G='ɡ', HH='h', JH='dʒ', K='
 ONSET = {'PR','PL','BR','BL','TR','DR','KR','KL','GR','GL','FR','FL','THR','SHR','SP','ST','SK','SM','SN','SL','SW','TW','KW','DW','PY','BY','KY','FY','MY','VY','HHY','GY','SPR','SPL','STR','SKR','SKW','SKY','SPY'}
 # Từ có nhiều cách đọc hoặc cần chọn đúng nghĩa
 FIX = {'live':'lɪv','content':'ˈkɑntɛnt','refund':'ˈriˌfʌnd','import':'ɪmˈpɔrt','estimate':'ˈɛstəmət','error':'ˈɛrɚ','server':'ˈsɝvɚ',
- 'refactor':'riˈfæktɚ','screenshot':'ˈskrinˌʃɑt','downtime':'ˈdaʊnˌtaɪm','stand-up':'ˈstændˌʌp','must-have':'ˈmʌstˌhæv','trade-off':'ˈtreɪdˌɔf','on':'ɑn','cough':'kɔf','advice':'ədˈvaɪs','probably':'ˈprɑbəbli','actually':'ˈæktʃuəli','immediately':'ɪˈmidiətli',
+ 'refactor':'riˈfæktɚ','screenshot':'ˈskrinˌʃɑt','downtime':'ˈdaʊnˌtaɪm','stand-up':'ˈstændˌʌp','must-have':'ˈmʌstˌhæv','trade-off':'ˈtreɪdˌɔf','on':'ɑn','usability':'ˌjuzəˈbɪləti','chatbot':'ˈtʃætˌbɑt','self-esteem':'ˌsɛlfəˈstim','barcode':'ˈbɑrˌkoʊd','toothache':'ˈtuˌθeɪk','influencer':'ˈɪnfluənsɚ','stomachache':'ˈstʌməkˌeɪk','consignee':'ˌkɑnsaɪˈni','onboarding':'ˈɑnˌbɔrdɪŋ','content':'ˈkɑntɛnt','record':'ˈrɛkɚd','present':'ˈprɛzənt','project':'ˈprɑdʒɛkt','export':'ɪkˈspɔrt',
+ 'cough':'kɔf','advice':'ədˈvaɪs','probably':'ˈprɑbəbli','actually':'ˈæktʃuəli','immediately':'ɪˈmidiətli',
  'headache':'ˈhɛdˌeɪk','passport':'ˈpæsˌpɔrt','password':'ˈpæsˌwɝd','backup':'ˈbækˌʌp','enjoy':'ɪnˈdʒɔɪ','discount':'ˈdɪskaʊnt','address':'əˈdrɛs','lead':'lid','for':'fɔr','a':'ə','to':'tu'}
 def ipa1(w):
     if w in FIX: return FIX[w]
@@ -85,7 +86,33 @@ for u in units:
     for v in u['v']: ws.setdefault(v[0], []).append(u['id'])
 for w, l in ws.items():
     if len(l) > 1: warn.append(f'từ "{w}" lặp ở {l}')
+# ---- Kho từ, phản xạ, đề viết ----
+bank, reply, essay, nth = [], [], [], {}
+for n, line in enumerate(open(ROOT+'/content/kho/1-tu-vung.txt', encoding='utf8'), 1):
+    line = line.strip()
+    if line.startswith('#'):
+        tr, ic, vi, en = opts(line[1:]); bank.append(dict(tr=tr, ic=ic, vi=vi, en=en, w=[]))
+    elif line:
+        for x in line.split(';'):
+            w, vi, c = x.split('=')
+            if w in ws or w in nth: warn.append(f'kho: "{w}" đã có, bỏ qua'); continue
+            nth[w] = 1
+            try: bank[-1]['w'].append([w, vi, c, '', ipa(w), form(w, c)])
+            except KeyError as e: errs.append(f'kho: thiếu phiên âm {e}')
+for b in bank:
+    if len(b['w']) < 12: errs.append(f"kho {b['vi']}: chỉ còn {len(b['w'])} từ")
+for line in open(ROOT+'/content/kho/2-phan-xa.txt', encoding='utf8'):
+    if line[0] != '#' and line.strip():
+        lv, a, b = opts(line); reply.append([lv, a.split(' = '), b.split(' = ')])
+for line in open(ROOT+'/content/kho/3-viet.txt', encoding='utf8'):
+    if line[0] != '#' and line.strip():
+        lv, q, kw, sm = opts(line); kw = kw.split(','); essay.append([lv, q, kw, sm])
+        for z in kw:
+            if z.lower() not in sm.lower(): errs.append(f'đề viết: mẫu thiếu "{z}": {q}')
 print('\n'.join(['LỖI '+e for e in errs]+['Lưu ý '+w for w in warn]))
 if errs: sys.exit(1)
 open(ROOT+'/www/content.js', 'w', encoding='utf8').write('/* Tự sinh bởi scripts/build_content.py. Sửa ở content/*.txt */\nvar UNITS='+json.dumps(units, ensure_ascii=False, separators=(',', ':'))+';\n')
+J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
+open(ROOT+'/www/bank.js', 'w', encoding='utf8').write('/* Tự sinh từ content/kho */\nvar BANK='+J(bank)+',REPLY='+J(reply)+',ESSAY='+J(essay)+';\n')
+print(len(bank), 'chủ đề,', sum(len(b['w']) for b in bank), 'từ kho,', len(reply), 'cặp phản xạ,', len(essay), 'đề viết')
 print(len(units), 'bài,', sum(len(u['v']) for u in units), 'từ,', sum(len(u['d']['t']) for u in units), 'lượt hội thoại')

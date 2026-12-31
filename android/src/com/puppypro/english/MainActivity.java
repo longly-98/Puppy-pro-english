@@ -25,7 +25,11 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Locale;
@@ -37,6 +41,9 @@ import org.json.JSONObject;
 /** Vỏ Android: mở giao diện trong assets, nối giọng đọc và nhận dạng giọng nói của máy. */
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
+    private static final String UPDATE_HOST = "raw.githubusercontent.com", RELEASES = "https://github.com/longly-98/Puppy-pro-english/";
+    /** Tăng số này mỗi khi sửa phần native, cùng với "shell" trong scripts/release.py */
+    private static final int SHELL = 2;
     private static final int ASK_HEAR = 1, ASK_WEB = 2;
     private WebView web;
     private FrameLayout root;
@@ -44,6 +51,7 @@ public class MainActivity extends Activity {
     private boolean ttsOk, ttsTried;
     private SpeechRecognizer sr;
     private PermissionRequest webAsk;
+    private boolean updated;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -82,17 +90,69 @@ public class MainActivity extends Activity {
             }
         });
         startTts();
+        pickVersion();
         web.loadUrl("https://" + HOST + "/index.html");
     }
 
-    /** Chỉ phục vụ tệp trong assets, chặn mọi kết nối khác. */
+    /* ---- Cập nhật trong app: bản tải về nằm ở files/www, hỏng thì tự quay về bản đi kèm APK ---- */
+    private File dir(String n) { return new File(getFilesDir(), n); }
+
+    private static void wipe(File d) {
+        File[] a = d.listFiles();
+        if (a != null) for (File f : a) f.delete();
+        d.delete();
+    }
+
+    private int bundled() {
+        try (InputStream in = getAssets().open("update.json")) {
+            byte[] b = new byte[in.available()];
+            int n = 0, r;
+            while (n < b.length && (r = in.read(b, n, b.length - n)) > 0) n += r;
+            return new JSONObject(new String(b, 0, n, "UTF-8")).getInt("v");
+        } catch (IOException | JSONException e) { return 0; }
+    }
+
+    private android.content.SharedPreferences prefs() { return getSharedPreferences("update", MODE_PRIVATE); }
+
+    private void pickVersion() {
+        int v = prefs().getInt("v", 0), tries = prefs().getInt("tries", 0);
+        // APK mới hơn bản đã tải, hoặc bản đã tải hai lần không mở lên được: bỏ bản đã tải
+        if (v > 0 && (v <= bundled() || tries >= 2)) { wipe(dir("www")); prefs().edit().clear().commit(); v = 0; }
+        updated = v > 0;
+        if (updated) prefs().edit().putInt("tries", tries + 1).commit();
+    }
+
+    private void update(String c, JSONObject m) throws JSONException {
+        if ("upBegin".equals(c)) { wipe(dir("www.new")); dir("www.new").mkdirs(); }
+        else if ("upFile".equals(c)) {
+            String n = m.getString("name");
+            if (!n.matches("[a-z]+\\.(js|css|html)")) return;
+            try (FileOutputStream o = new FileOutputStream(new File(dir("www.new"), n))) { o.write(m.getString("text").getBytes("UTF-8")); }
+            catch (IOException e) { wipe(dir("www.new")); }
+        } else {
+            if (!new File(dir("www.new"), "index.html").exists()) return;
+            wipe(dir("www"));
+            if (!dir("www.new").renameTo(dir("www"))) return;
+            prefs().edit().putInt("v", m.getInt("v")).putInt("tries", 0).commit();
+            pickVersion();
+            web.clearCache(true);
+            web.loadUrl("https://" + HOST + "/index.html");
+        }
+    }
+
+    /** Chỉ phục vụ tệp của app. Mạng chỉ mở cho kho cập nhật, chặn mọi kết nối khác. */
     private class Local extends WebViewClient {
         @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
             String scheme = r.getUrl().getScheme();
             if ("blob".equals(scheme) || "data".equals(scheme)) return null;
+            if ("https".equals(scheme) && UPDATE_HOST.equals(r.getUrl().getHost())) return null;
             String p = r.getUrl().getPath();
             if (HOST.equals(r.getUrl().getHost()) && p != null && p.length() > 1) {
-                try { return new WebResourceResponse(mime(p), p.endsWith(".woff2") ? null : "utf-8", getAssets().open(p.substring(1))); }
+                try {
+                    File f = new File(dir("www"), p.substring(1));
+                    InputStream in = updated && p.matches("/[a-z]+\\.(js|css|html)") && f.exists() ? new FileInputStream(f) : getAssets().open(p.substring(1));
+                    return new WebResourceResponse(mime(p), p.endsWith(".woff2") ? null : "utf-8", in);
+                }
                 catch (IOException e) { /* không có tệp: trả 404 bên dưới */ }
             }
             return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", Collections.<String, String>emptyMap(), new ByteArrayInputStream(new byte[0]));
@@ -125,6 +185,12 @@ public class MainActivity extends Activity {
         else if ("unhear".equals(c)) { if (sr != null) sr.stopListening(); }
         else if ("caps".equals(c)) caps();
         else if ("bar".equals(c)) bar(m.optBoolean("dark"));
+        else if (c.startsWith("up")) update(c, m);
+        else if ("booted".equals(c)) prefs().edit().putInt("tries", 0).apply();
+        else if ("openUrl".equals(c)) {
+            String u = m.getString("url");
+            if (u.startsWith(RELEASES)) try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(u))); } catch (RuntimeException e) { /* máy không có trình duyệt */ }
+        }
         else if ("ttsSettings".equals(c)) {
             try { startActivity(new Intent("com.android.settings.TTS_SETTINGS")); }
             catch (RuntimeException e) { startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS)); }
@@ -140,7 +206,7 @@ public class MainActivity extends Activity {
         } catch (JSONException e) { throw new IllegalStateException(e); }
     }
 
-    private void caps() { send("caps", "os", "android", "tts", ttsOk, "stt", SpeechRecognizer.isRecognitionAvailable(this)); }
+    private void caps() { send("caps", "os", "android", "shell", SHELL, "tts", ttsOk, "stt", SpeechRecognizer.isRecognitionAvailable(this)); }
 
     private void bar(boolean dark) {
         int c = dark ? 0xFF0D1628 : 0xFFEEF4FB;

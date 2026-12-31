@@ -1,0 +1,67 @@
+# Mỗi dòng: mức | câu nghe thấy = nghĩa | câu đáp đúng = nghĩa
+A1 | How's it going? = Dạo này thế nào? | Pretty good, thanks. And you? = Khá ổn, cảm ơn. Còn bạn?
+A1 | What time is it? = Mấy giờ rồi? | It's half past seven. = Bảy giờ rưỡi.
+A1 | Is this seat taken? = Ghế này có ai ngồi chưa? | No, go ahead and sit down. = Chưa, bạn cứ ngồi đi.
+A1 | How do you spell your last name? = Họ của bạn đánh vần thế nào? | It's N-G-U-Y-E-N. = Là N-G-U-Y-E-N.
+A1 | Where is the restroom? = Nhà vệ sinh ở đâu? | It's down the hall, on the left. = Ở cuối hành lang, bên trái.
+A1 | Do you speak English? = Bạn nói tiếng Anh không? | Just a little. I'm still learning. = Một chút thôi. Tôi vẫn đang học.
+A1 | How old is your daughter? = Con gái bạn mấy tuổi? | She just turned six. = Bé vừa tròn sáu tuổi.
+A1 | What do you do? = Bạn làm nghề gì? | I'm a nurse at a children's hospital. = Tôi là y tá ở bệnh viện nhi.
+A1 | Would you like tea or coffee? = Bạn uống trà hay cà phê? | Coffee, please. No sugar. = Cho tôi cà phê, không đường.
+A1 | Happy birthday! = Chúc mừng sinh nhật! | Oh, you remembered! Thank you! = Ồ, bạn nhớ à! Cảm ơn nhé!
+A1 | Whose umbrella is this? = Ô này của ai? | I think it's Emma's. = Tôi nghĩ của Emma.
+A1 | How much are these oranges? = Cam này bao nhiêu tiền? | They're two dollars a pound. = Hai đô một pound.
+A1 | What's the weather like? = Thời tiết thế nào? | It's cold and a little windy. = Lạnh và hơi có gió.
+A1 | Can you help me with this box? = Giúp tôi cái thùng này được không? | Sure. Wow, it's heavy! = Được chứ. Chà, nặng thật!
+A1 | How do you get to work? = Bạn đi làm bằng gì? | I usually take the bus. = Tôi thường đi xe buýt.
+A1 | Good night! = Chúc ngủ ngon! | Sleep well! See you in the morning. = Ngủ ngon nhé! Sáng mai gặp.
+A1 | What's your favorite food? = Món bạn thích nhất là gì? | I love my mom's noodle soup. = Tôi mê món phở mẹ nấu.
+A1 | Which bus goes downtown? = Xe buýt nào vào trung tâm? | Take number 12 from this stop. = Đi xe số 12 ở trạm này.
+A1 | Do you have any pets? = Bạn có nuôi con gì không? | Yes, a cat and two birds. = Có, một con mèo và hai con chim.
+A1 | I'm sorry I'm late. = Xin lỗi tôi đến muộn. | Don't worry. We haven't started yet. = Đừng lo. Bọn tôi chưa bắt đầu.
+A2 | How was your flight? = Chuyến bay của bạn thế nào? | Long, but I slept most of the way. = Dài, nhưng tôi ngủ gần hết đường.
+A2 | Could you turn the music down? = Vặn nhỏ nhạc giúp tôi được không? | Oh, sorry! Is this better? = Ôi, xin lỗi! Thế này được chưa?
+A2 | Do you mind if I open the window? = Tôi mở cửa sổ có phiền không? | Not at all. It's hot in here. = Không sao. Trong này nóng mà.
+A2 | What happened to your hand? = Tay bạn bị sao thế? | I burned it while I was cooking. = Tôi bị bỏng lúc nấu ăn.
+A2 | Are you ready to go? = Bạn sẵn sàng đi chưa? | Almost. Give me five minutes. = Gần xong. Cho tôi năm phút.
+A2 | I got the job! = Tôi được nhận việc rồi! | Congratulations! When do you start? = Chúc mừng! Khi nào bạn bắt đầu?
+A2 | My grandfather passed away last week. = Ông tôi mất tuần trước. | I'm so sorry for your loss. = Tôi xin chia buồn cùng bạn.
+A2 | Why didn't you answer my call? = Sao bạn không nghe máy? | My phone was on silent. Sorry! = Điện thoại tôi để im lặng. Xin lỗi!
+A2 | How long does it take to get there? = Đến đó mất bao lâu? | About twenty minutes by car. = Khoảng hai mươi phút đi ô tô.
+A2 | Would you like to leave a message? = Bạn muốn để lại lời nhắn không? | Yes, please tell her Nam called. = Có, nhắn giúp là Nam đã gọi.
+A2 | What size do you wear? = Bạn mặc cỡ nào? | Usually a medium. = Thường là cỡ M.
+A2 | I can't find my keys. = Tôi không tìm thấy chìa khóa. | Did you check your coat pocket? = Bạn xem túi áo khoác chưa?
+A2 | Let's eat out tonight. = Tối nay đi ăn ngoài đi. | Good idea. Are you in the mood for Thai? = Ý hay. Bạn có thèm đồ Thái không?
+A2 | Have you seen this movie? = Bạn xem phim này chưa? | Yes, twice. The ending is great. = Rồi, hai lần. Kết phim hay lắm.
+A2 | You look tired today. = Hôm nay trông bạn mệt. | I didn't sleep well last night. = Đêm qua tôi ngủ không ngon.
+A2 | How often do you exercise? = Bạn tập thể dục bao lâu một lần? | Three times a week, if I can. = Ba lần một tuần, nếu được.
+A2 | Can I pay by card? = Trả bằng thẻ được không? | I'm afraid we only take cash. = Rất tiếc, chỗ tôi chỉ nhận tiền mặt.
+A2 | What are you doing this weekend? = Cuối tuần này bạn làm gì? | Nothing special. Maybe some cleaning. = Không có gì đặc biệt. Chắc dọn nhà.
+A2 | I spilled coffee on your book. = Tôi làm đổ cà phê lên sách của bạn. | It's OK. It was an old one anyway. = Không sao. Sách cũ rồi mà.
+A2 | Do you know a good dentist? = Bạn biết nha sĩ nào giỏi không? | Yes, mine is great. I'll send you her number. = Có, nha sĩ của tôi giỏi lắm. Tôi gửi số cho.
+B1 | I've been so stressed lately. = Dạo này tôi căng thẳng quá. | Do you want to talk about it? = Bạn có muốn kể ra không?
+B1 | What do you think of the new manager? = Bạn thấy quản lý mới thế nào? | She seems fair, but it's too early to say. = Có vẻ công bằng, nhưng còn sớm để nói.
+B1 | Would you mind covering my shift on Friday? = Thứ Sáu bạn trực thay tôi được không? | I can do the morning, but not the evening. = Tôi trực được buổi sáng, buổi tối thì không.
+B1 | I'm thinking of quitting my job. = Tôi đang tính nghỉ việc. | Really? What made you decide that? = Thật à? Điều gì khiến bạn quyết định vậy?
+B1 | Do you know what time the bank closes? = Bạn biết mấy giờ ngân hàng đóng cửa không? | I'm not sure. I can look it up. = Tôi không chắc. Để tôi tra.
+B1 | How come you didn't join us last night? = Sao tối qua bạn không đi cùng? | I got stuck at work until nine. = Tôi kẹt ở chỗ làm đến chín giờ.
+B1 | This soup tastes a bit strange. = Món súp này vị hơi lạ. | You're right. Let's send it back. = Đúng rồi. Trả lại đi.
+B1 | What would you do in my place? = Ở vị trí tôi, bạn sẽ làm gì? | I'd talk to her before doing anything. = Tôi sẽ nói chuyện với cô ấy trước đã.
+B1 | I heard you're moving to Da Nang. = Nghe nói bạn chuyển vào Đà Nẵng. | Yes, my company is opening an office there. = Ừ, công ty tôi mở văn phòng ở đó.
+B1 | Can you keep a secret? = Bạn giữ bí mật được không? | Of course. I won't tell anyone. = Tất nhiên. Tôi sẽ không nói với ai.
+B1 | Are you used to the cold yet? = Bạn quen với cái lạnh chưa? | Not really. I still wear two sweaters. = Chưa hẳn. Tôi vẫn mặc hai áo len.
+B1 | Should we take a taxi or walk? = Mình đi taxi hay đi bộ? | Let's walk. It's only ten minutes away. = Đi bộ đi. Có mười phút thôi.
+B1 | I failed my driving test again. = Tôi lại trượt bằng lái rồi. | Don't give up. My brother needed four tries. = Đừng nản. Anh tôi thi bốn lần mới đậu.
+B1 | Could you tell me how this machine works? = Bạn chỉ tôi máy này dùng thế nào được không? | Sure. First, press this button and wait. = Được. Đầu tiên, nhấn nút này rồi đợi.
+B1 | You've lost weight, haven't you? = Bạn giảm cân phải không? | A little. I've been running every morning. = Một chút. Sáng nào tôi cũng chạy bộ.
+B1 | Why is the traffic so bad today? = Sao hôm nay kẹt xe thế? | There was an accident near the bridge. = Có tai nạn gần cây cầu.
+B2 | I don't think this plan will work. = Tôi không nghĩ kế hoạch này ổn. | What part worries you the most? = Phần nào khiến bạn lo nhất?
+B2 | We need to cut the budget by ten percent. = Ta phải cắt mười phần trăm ngân sách. | In that case, we should delay the launch. = Vậy thì nên lùi ngày ra mắt.
+B2 | Would it be possible to extend the deadline? = Có thể gia hạn được không? | By how much? A few days should be fine. = Thêm bao lâu? Vài ngày thì được.
+B2 | I feel like nobody listens to my ideas. = Tôi thấy chẳng ai nghe ý kiến của tôi. | I'm sorry you feel that way. Can you give me an example? = Tôi tiếc là bạn thấy vậy. Bạn cho ví dụ được không?
+B2 | How did the negotiation go? = Đàm phán sao rồi? | Better than expected. They accepted our price. = Tốt hơn mong đợi. Họ chấp nhận giá của ta.
+B2 | Do you see where I'm coming from? = Bạn hiểu ý tôi chứ? | I do, but I'd look at it differently. = Có, nhưng tôi nhìn vấn đề khác.
+B2 | You promised it would be done by today. = Bạn hứa hôm nay xong mà. | You're right, and I take full responsibility. = Đúng vậy, tôi xin nhận hoàn toàn trách nhiệm.
+B2 | Is there any evidence for that claim? = Có bằng chứng nào cho điều đó không? | Yes, two recent studies support it. = Có, hai nghiên cứu gần đây ủng hộ nó.
+B2 | Sorry to interrupt, but we're running out of time. = Xin lỗi ngắt lời, nhưng sắp hết giờ rồi. | No problem. I'll wrap up in one minute. = Không sao. Tôi sẽ kết thúc trong một phút.
+B2 | What's the biggest risk here? = Rủi ro lớn nhất ở đây là gì? | We depend too much on a single supplier. = Ta phụ thuộc quá nhiều vào một nhà cung cấp.

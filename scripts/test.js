@@ -1,8 +1,8 @@
 /* Kiểm tra bộ chấm câu trên toàn bộ giáo trình: node scripts/test.js */
 const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert');
-const c = { window: {}, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, crypto: globalThis.crypto, TextEncoder, setTimeout, clearTimeout, console };
+const c = { window: {}, Math, document: { querySelector: () => null }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, crypto: globalThis.crypto, TextEncoder, setTimeout, clearTimeout, console };
 c.window = c; vm.createContext(c);
-vm.runInContext(['content', 'data', 'core'].map(f => fs.readFileSync(path.join(__dirname, '../www', f + '.js'), 'utf8')).join('\n') + '\n;Object.assign(globalThis,{lint,align,same,toks,Auth,pbk,pbkJS,fresh,gain,grade,learn,due,setP:x=>{P=x},getP:()=>P,day})', c);
+vm.runInContext(['ver', 'content', 'bank', 'data', 'core', 'gen', 'lesson', 'path'].map(f => fs.readFileSync(path.join(__dirname, '../www', f + '.js'), 'utf8')).join('\n') + '\n;Object.assign(globalThis,{lint,align,same,toks,Auth,pbk,pbkJS,fresh,gain,grade,learn,due,setP:x=>{P=x},getP:()=>P,day,make,PAT,JOB,STORY,STORY_JOB,CHAT,CHAT_JOB,ACT,BANK,REPLY,ESSAY,genUnit,GSTEP,road,noteMiss,missDue,mix,themes,SHA,sent,VOCAB,word,isDone,NMAX:NAMES})', c);
 let n = 0, bad = 0;
 const clean = (s, at) => { n++; const l = c.lint(s); if (l.length) { bad++; console.log('BÁO NHẦM', at, s, l); } };
 for (const u of c.UNITS) {
@@ -14,6 +14,26 @@ catches.forEach(s => assert(c.lint(s).length, 'bỏ sót: ' + s));
 assert(c.same("I'm fine, thank you.", 'i am fine thank you')); assert(c.same('It costs $12.', 'it costs twelve dollars')); assert(c.same('at six thirty', 'at 6:30')); assert(c.same('twenty five', '25'));
 assert(!c.same('I go', 'I went')); assert(c.align('She works in a bank', 'she work in a bank').near[0][0] === 'works');
 assert(c.align('How are you today', 'how are you today').score === 1);
+/* ---- Bộ sinh ---- */
+c.setP(Object.assign(c.fresh(), { lv: 'A1' }));
+const all = new Set(), per = {}; let made = 0;
+for (const p of c.PAT) for (const t of ['gt', ...(p.act ? c.JOB : [])]) for (let i = 0; i < 4000; i++) {
+  const g = c.make(p, t); made++; if (!all.has(g.en)) { all.add(g.en); per[p.id] = (per[p.id] || 0) + 1; } else continue;
+  assert(!/undefined|NaN|null|\[|\]|\|/.test(g.en + g.vi + g.opts.join(' ')), g.en + g.vi); assert(new Set(g.opts.map(x => x.toLowerCase())).size === 3, p.id + ' lựa chọn trùng: ' + g.opts + ' ' + g.en);
+  assert(g.q.includes('___') && g.q.replace('___', g.opts[0]) === g.en, g.q); const l = c.lint(g.en); if (l.length && !/[ap]\.m\.$/.test(g.en)) { bad++; console.log('LỖI SINH', p.id, g.en, l); }
+}
+const txt = new Set(); for (let i = 0; i < 6000; i++) for (const f of [...c.STORY, ...c.STORY_JOB]) if (i < 400 || i % 9 === 0) { const s = f('A1'); if (txt.has(s.x)) continue; txt.add(s.x); assert(!/undefined|NaN/.test(JSON.stringify(s)) && s.q.length === 3, s.x); s.q.forEach(q => assert(new Set(q[1]).size === 3 && q[1].every(Boolean), s.t + JSON.stringify(q))); const l = c.lint(s.x.replace(/, \w+$/, '.')); if (l.length) { bad++; console.log('LỖI BÀI', s.t, l); } }
+const tk = new Set(); for (const f of [...c.CHAT, ...c.JOB.map(j => () => c.CHAT_JOB[tk.size % 3](c.ACT[j]))]) for (let i = 0; i < 500; i++) { const d = f(), k = JSON.stringify(d); if (tk.has(k)) continue; tk.add(k); assert(!/undefined|NaN/.test(k), k); d.t.forEach(t => [t[0], ...t[2]].forEach(x => { const l = c.lint(x); if (l.length) { bad++; console.log('LỖI THOẠI', x, l); } })); }
+for (const r of c.REPLY) { clean(r[1][0], 'reply'); clean(r[2][0], 'reply'); } for (const e of c.ESSAY) clean(e[3], 'essay');
+let steps = 0; for (const tr of Object.keys(c.themes)) for (const n of [0, 1, 2, 3, 13, 40, 77, 300]) { const u = c.genUnit(tr, n); assert(u.w.length >= 5 && u.pats[0] && u.pats[1], tr + n); for (let i = 0; i < 5; i++) { const L = c.GSTEP[i](u); if (L) { steps++; assert(L.length >= 7 && L.length <= 32, tr + n + i + ':' + L.length); L.forEach(e => { if (e.t === 'mcq') assert(new Set(e.opts).size === 3, JSON.stringify(e)); }); } } }
+{ // câu sai quay lại sau 1, 3, 7, 21 ngày rồi thôi
+  const P = c.getP(); P.miss = []; const g = c.sent('pas', 'gt'); c.noteMiss(g, false); assert(P.miss.length === 1 && c.missDue().length === 0); for (const w of [3, 7, 21]) { P.miss[0].d = c.day(); assert(c.missDue().length === 1); c.noteMiss(g, true); assert(P.miss[0].d === c.day() + w); } P.miss[0].d = c.day(); c.noteMiss(g, true); assert(P.miss.length === 0);
+  const a = []; for (let i = 0; i < 200; i++) a.push(c.sent('hab', 'gt').en); assert(new Set(a).size === 200, 'câu lặp quá gần');
+}
+const firstLoop = c.UNITS.length + c.BANK.length * 2;
+console.log(`Sinh thử ${made}: ${all.size} câu khác nhau từ ${c.PAT.length} mẫu (ít nhất ${Object.entries(per).sort((a, b) => a[1] - b[1]).slice(0, 4).map(x => x.join(' '))}); ${txt.size} bài nghe; ${tk.size} hội thoại; ${c.VOCAB.length} từ; ${firstLoop} bài (${firstLoop * 5} chặng) trước khi hết từ mới.`);
+/* ---- Tệp cập nhật phải khớp ---- */
+const up = JSON.parse(fs.readFileSync(path.join(__dirname, '../www/update.json'))); for (const [f, h] of Object.entries(up.files)) assert(c.SHA.sum(fs.readFileSync(path.join(__dirname, '../www', f), 'utf8')) === h, f + ' đã đổi: chạy python3 scripts/release.py'); assert(c.VER.n === up.v);
 (async () => {
   const r = await c.Auth.register('Lan_01', 'matkhau').catch(e => e); assert(r.code.length === 8, r);
   for (const pw of ['matkhau', 'Mật khẩu có dấu', 'x'.repeat(80)]) assert(await c.pbk(pw, 'abc123') === c.pbkJS(pw, 'abc123'), 'pbkJS lệch');

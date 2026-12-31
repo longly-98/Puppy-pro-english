@@ -1,6 +1,8 @@
 /* Các màn chính: đăng nhập, chọn trình độ, học, ôn, chơi, trò chuyện, hồ sơ */
 'use strict';
-let tab = 'home';
+let tab = 'home', showOld = false, upd = null;
+/** Mức kế tiếp nếu đã đi hết hai vòng từ mới của mức này */
+const upLevel = () => { const t = trOf(), i = LV.indexOf(t); return i >= 0 && i < 3 && isDone(`${t.toLowerCase()}~${themes[t].length * 2 - 1}`) ? LV[i + 1] : ''; };
 const app = $('#app');
 const setTheme = () => {
   const t = P ? P.theme : 'auto', r = document.documentElement; if (t === 'auto') delete r.dataset.t; else r.dataset.t = t;
@@ -60,27 +62,29 @@ function render() {
   app.innerHTML = `<main class="wrap stack l"></main><nav class="tabs"><div>${TABS.map(t => `<button data-tab="${t[0]}"${t[0] === tab ? ' aria-current="page"' : ''}>${ico(t[2])}${t[1]}${t[0] === 'rev' && n ? `<span class="dot">${n > 99 ? '99+' : n}</span>` : ''}</button>`).join('')}</div></nav>`;
   $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); scrollTo(0, 0); }); VIEW[tab]($('main'));
 }
-const trackUnits = () => { const t = TRACKS.find(x => x.id === P.tr), a = UNITS.filter(u => t.p.test(u.id)); return P.tr === 'gt' ? a.filter(u => u.lv === (P.flt || P.lv)) : a; };
-const nextStep = () => { let a = trackUnits(); if (P.tr === 'gt') a = [...a, ...UNITS.filter(u => /^[ab]\d/.test(u.id) && LV.indexOf(u.lv) > LV.indexOf(P.flt || P.lv))]; for (const u of a) { const d = P.done[u.id] || [], i = [0, 1, 2, 3, 4].findIndex(x => !d[x]); if (i >= 0) return [u, i]; } return null; };
+const nextStep = () => { const u = road(trOf(), 1).next[0], d = P.done[u.id] || []; return [u, [0, 1, 2, 3, 4].findIndex(x => !d[x])]; };
 const VIEW = {
   home(m) {
-    const ph = PHRASES[day() % PHRASES.length], nx = nextStep(), t = today(), h = new Date().getHours(), done = t >= P.goal;
+    const ph = PHRASES[day() % PHRASES.length], nx = nextStep(), tr = trOf(), R = road(tr), t = today(), h = new Date().getHours(), done = t >= P.goal;
     m.innerHTML = `<div class="row sp"><span class="stat" title="Chuỗi ngày">🔥 ${P.st}</span><button class="stat" data-shop style="min-height:44px">🦴 ${P.bone}</button><span class="stat">${t}/${P.goal} XP</span></div>
     <div class="hero"><div>${puppy(done ? 'yay' : h >= 23 || h < 5 ? 'zz' : 'hi')}</div><button class="say"><b>${ph[0]}${ico('snd')}</b><span class="mut">${ph[1]}</span></button></div>
     <div class="meter" role="progressbar" aria-label="Mục tiêu hôm nay" aria-valuenow="${t}" aria-valuemax="${P.goal}" style="margin-top:-20px"><i style="width:${Math.min(100, t / P.goal * 100)}%"></i></div>
-    ${nx ? `<button class="btn" data-next>${ico('go')}<span>${STEPS[nx[1]][0]}: ${nx[0].vi}</span></button>` : '<div class="card c">Bạn đã học hết phần này. Hãy chọn mức hoặc ngành khác, hoặc vào Ôn tập.</div>'}
+    ${upd ? `<button class="card row" data-up style="text-align:left"><span style="font-size:26px">✨</span><span class="grow"><b>Có bản ${esc(upd.name)}</b><br><span class="mut sm">Chạm để cập nhật, tiến độ được giữ nguyên</span></span>${ico('go')}</button>` : ''}
+    <button class="btn" data-next>${ico('go')}<span>${STEPS[nx[1]][0]}: ${nx[0].vi}</span></button>
+    ${upLevel() ? `<button class="card row" data-lvup style="text-align:left"><span style="font-size:26px">🎓</span><span class="grow"><b>Bạn đã học hết từ mới của mức ${tr}</b><br><span class="mut sm">Sang mức ${upLevel()}, hoặc ở lại để ôn với câu mới</span></span>${ico('go')}</button>` : ''}
     <div class="stack"><div class="chips" aria-label="Lộ trình">${TRACKS.map(x => `<button class="chip" data-tr="${x.id}" aria-pressed="${x.id === P.tr}">${x.ic} ${x.n}</button>`).join('')}</div>
     ${P.tr === 'gt' ? `<div class="chips" aria-label="Trình độ">${LV.map(l => `<button class="chip" data-lv="${l}" aria-pressed="${l === (P.flt || P.lv)}">${l} ${LEVELS[l].n}</button>`).join('')}</div>` : ''}</div>
-    <div class="stack">${trackUnits().map(u => { const d = P.done[u.id] || []; return `<section class="card unit"><div class="row"><span class="em">${u.ic}</span><div class="grow"><h3>${u.vi}</h3><p class="mut sm">${u.en}${P.tr === 'gt' ? '' : `, mức ${u.lv}`}</p></div></div><div class="path"><svg viewBox="0 0 400 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36C40 36 60 24 100 24S160 36 200 36 260 24 300 24 360 36 400 36"/></svg>${STEPS.map((s, i) => `<button class="node ${d[i] ? 'done' : nx && nx[0] === u && nx[1] === i ? 'next' : ''}" data-u="${u.id}" data-i="${i}"><span class="tb">${ico(s[1])}</span>${s[0]}<span class="stars"${d[i] ? ` aria-label="${d[i]} sao"` : ''}>${d[i] ? '★'.repeat(d[i]) : ''}</span></button>`).join('')}</div></section>`; }).join('')}</div>`;
-    $('.say', m).onclick = () => Voice.say(ph[0]); $('[data-shop]', m).onclick = shop; if (nx) $('[data-next]', m).onclick = () => startStep(...nx);
+    ${R.old.length ? `<button class="btn alt" data-old>${showOld ? 'Ẩn' : 'Xem lại'} ${R.old.length} bài đã xong</button>` : ''}
+    <div class="stack">${[...(showOld ? R.old : []), ...R.next].map(u => { const d = P.done[u.id] || []; return `<section class="card unit"><div class="row"><span class="em">${u.ic}</span><div class="grow"><h3>${u.no}. ${u.vi}</h3><p class="mut sm">${u.en}</p></div></div><div class="path"><svg viewBox="0 0 400 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 36C40 36 60 24 100 24S160 36 200 36 260 24 300 24 360 36 400 36"/></svg>${STEPS.map((s, i) => `<button class="node ${d[i] ? 'done' : nx[0].id === u.id && nx[1] === i ? 'next' : ''}" data-u="${u.id}" data-i="${i}"><span class="tb">${ico(s[1])}</span>${s[0]}<span class="stars"${d[i] ? ` aria-label="${d[i]} sao"` : ''}>${d[i] ? '★'.repeat(d[i]) : ''}</span></button>`).join('')}</div></section>`; }).join('')}</div><p class="mut c">Học tới đâu, bài mới hiện ra tới đó. Từ và câu cũ sẽ quay lại đúng lúc sắp quên.</p>`;
+    $('.say', m).onclick = () => Voice.say(ph[0]); $('[data-shop]', m).onclick = shop; $('[data-next]', m).onclick = () => startStep(...nx); const ob = $('[data-old]', m), ub = $('[data-up]', m), lb = $('[data-lvup]', m); if (ob) ob.onclick = () => { showOld = !showOld; const y = scrollY; render(); scrollTo(0, y); }; if (ub) ub.onclick = () => updateSheet(); if (lb) lb.onclick = () => { P.lv = P.flt = upLevel(); save(); render(); scrollTo(0, 0); };
     $$('[data-tr]', m).forEach(b => b.onclick = () => { P.tr = b.dataset.tr; save(); const y = scrollY; render(); scrollTo(0, y); }); $$('[data-lv]', m).forEach(b => b.onclick = () => { P.flt = b.dataset.lv; save(); const y = scrollY; render(); scrollTo(0, y); });
     $$('.chips', m).forEach(c => { const x = $('[aria-pressed=true]', c); if (x) c.scrollLeft = x.offsetLeft - 60; });
-    $$('.node', m).forEach(b => b.onclick = () => startStep(unit(b.dataset.u), +b.dataset.i));
+    $$('.node', m).forEach(b => b.onclick = () => startStep(getUnit(b.dataset.u), +b.dataset.i));
   },
   rev(m) {
     const d = due(), all = Object.keys(P.srs).filter(word);
     m.innerHTML = `<h1>Ôn tập</h1><div class="card row"><div style="width:92px;flex:none">${puppy(d.length ? 'hi' : 'yay')}</div><div class="grow stack"><p>${d.length ? `<b>${d.length} từ</b> đến lúc ôn. Nhớ lại đúng lúc sắp quên thì từ mới ở lại lâu.` : all.length ? 'Chưa có từ nào đến hạn. Bạn vẫn có thể luyện thêm.' : 'Học xong chặng Từ vựng đầu tiên, từ sẽ xuất hiện ở đây để ôn lại.'}</p>${all.length ? `<button class="btn" data-go>${d.length ? 'Ôn ngay' : 'Luyện thêm'}</button>` : ''}</div></div>
-    <div class="card"><button class="li" data-g><span style="font-size:24px">📐</span><span class="grow">Sổ tay ngữ pháp<br><span class="mut sm">${UNITS.length} điểm ngữ pháp, giải thích bằng tiếng Việt</span></span>${ico('go')}</button><button class="li" data-w><span style="font-size:24px">🔎</span><span class="grow">Tra từ trong app<br><span class="mut sm">${VOCAB.length} từ, có phiên âm Mỹ</span></span>${ico('go')}</button></div>
+    <div class="card"><button class="li" data-g><span style="font-size:24px">📐</span><span class="grow">Sổ tay ngữ pháp<br><span class="mut sm">${UNITS.length + PAT.length} mục, giải thích bằng tiếng Việt</span></span>${ico('go')}</button><button class="li" data-w><span style="font-size:24px">🔎</span><span class="grow">Tra từ trong app<br><span class="mut sm">${VOCAB.length} từ, có phiên âm Mỹ</span></span>${ico('go')}</button></div>
     ${all.length ? `<div class="stack"><h2>Từ của bạn (${all.length})</h2><div class="card">${all.sort((a, b) => P.srs[a][0] - P.srs[b][0]).slice(0, 60).map(k => { const w = word(k); return `<button class="li" data-k="${k}"><span class="grow"><b>${w[0]}</b> <span class="ipa sm">${w[4]}</span><br><span class="mut">${w[1]}</span></span><span class="pips" aria-label="Độ nhớ ${P.srs[k][0]} trên 6">${[1, 2, 3, 4, 5, 6].map(i => `<i class="${P.srs[k][0] >= i ? 'f' : ''}"></i>`).join('')}</span></button>`; }).join('')}</div></div>` : ''}`;
     const go = $('[data-go]', m); if (go) go.onclick = () => review(d.length ? d.slice(0, 15) : pick(all, 10), !d.length);
     $('[data-g]', m).onclick = grammarBook; $('[data-w]', m).onclick = dictBook; $$('[data-k]', m).forEach(b => b.onclick = () => Voice.say(word(b.dataset.k)[0]));
@@ -92,8 +96,8 @@ const VIEW = {
   npc(m) {
     const grp = [...LV.map(l => [`${LEVELS[l].n} (${l})`, UNITS.filter(u => u.lv === l && /^[ab]\d/.test(u.id))]), ...TRACKS.slice(1).map(t => [t.n, UNITS.filter(u => t.p.test(u.id))])];
     const first = P.tr === 'gt' ? LV.indexOf(P.lv) : LV.length + TRACKS.findIndex(t => t.id === P.tr) - 1; grp.unshift(...grp.splice(first, 1));
-    m.innerHTML = `<h1>Trò chuyện</h1><p class="mut">Mỗi nhân vật có một tình huống riêng. Trả lời khéo thì họ quý bạn hơn. Muốn thử sức thì bật “Tự nói”.</p>${grp.map(g => `<section class="stack"><h2>${g[0]}</h2><div class="card">${g[1].map(u => `<button class="li" data-u="${u.id}"><span style="font-size:34px;line-height:1">${u.d.e}</span><span class="grow"><b>${u.d.n}</b>${(P.done[u.id] || [])[3] ? ' ❤️' : ''}<br><span class="mut sm">${u.d.c}</span></span></button>`).join('')}</div></section>`).join('')}`;
-    $$('[data-u]', m).forEach(b => b.onclick = () => talk(unit(b.dataset.u), (P.done[b.dataset.u] || [])[3] > 0));
+    m.innerHTML = `<h1>Trò chuyện</h1><p class="mut">Mỗi nhân vật có một tình huống riêng. Trả lời khéo thì họ quý bạn hơn. Muốn thử sức thì bật “Tự nói”.</p><button class="btn" data-rnd>${ico('chat')}Gặp một người mới</button>${grp.map(g => `<section class="stack"><h2>${g[0]}</h2><div class="card">${g[1].map(u => `<button class="li" data-u="${u.id}"><span style="font-size:34px;line-height:1">${u.d.e}</span><span class="grow"><b>${u.d.n}</b>${(P.done[u.id] || [])[3] ? ' ❤️' : ''}<br><span class="mut sm">${u.d.c}</span></span></button>`).join('')}</div></section>`).join('')}`;
+    $('[data-rnd]', m).onclick = meet; $$('[data-u]', m).forEach(b => b.onclick = () => talk(unit(b.dataset.u), (P.done[b.dataset.u] || [])[3] > 0));
   },
   me(m) {
     const s = stats(), d0 = day(), mx = Math.max(P.goal, ...[0, 1, 2, 3, 4, 5, 6].map(i => P.hist[d0 - i] || 0)), nm = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], wd = new Date().getDay();
@@ -103,16 +107,18 @@ const VIEW = {
     <section class="card stack"><h2>Nhiệm vụ hôm nay</h2>${QUESTS().map(q => `<div><div class="row sp"><span>${q[2]}</span><span class="mut sm">${q[1] ? 'Xong, +10 🦴' : `${q[3]}/${q[4]}`}</span></div><div class="meter"><i style="width:${q[3] / q[4] * 100}%"></i></div></div>`).join('')}</section>
     <section class="stack"><div class="row sp"><h2>Tủ đồ của Cún</h2><span class="stat">🦴 ${P.bone}</span></div><div class="shop">${SHOP.map(x => `<button data-b="${x.id}" class="${P.wear === x.id ? 'on' : ''}">${puppy('hi', x.id, 1)}<b>${x.n}</b><span class="mut">${P.wear === x.id ? 'Đang đeo' : P.own.includes(x.id) ? 'Đeo thử' : '🦴 ' + x.c}</span></button>`).join('')}</div></section>
     <section class="stack"><h2>Huy hiệu</h2><div class="bd">${BADGES.map((b, i) => `<button data-bd="${i}" class="${P.bd.includes(b[0]) ? '' : 'lock'}" aria-label="${b[2]}">${b[1]}</button>`).join('')}</div></section>
-    <section class="card"><button class="li" data-a="lv"><span class="grow">Trình độ và mục tiêu</span><span class="mut">${P.lv}, ${P.goal} XP</span></button><button class="li" data-a="rate"><span class="grow">Tốc độ giọng đọc</span><span class="mut">${{ .8: 'Chậm', 1: 'Bình thường', 1.15: 'Nhanh' }[P.rate]}</span></button><button class="li" data-a="theme"><span class="grow">Giao diện</span><span class="mut">${{ auto: 'Theo máy', light: 'Sáng', dark: 'Tối' }[P.theme]}</span></button><button class="li" data-a="voice"><span class="grow">Giọng nói và micro</span>${ico('go')}</button><button class="li" data-a="bk"><span class="grow">Sao lưu, chuyển máy</span>${ico('go')}</button><button class="li" data-a="out"><span class="grow">Đăng xuất</span></button><button class="li" data-a="del" style="color:var(--red)"><span class="grow">Xóa tài khoản trên máy</span></button></section>`;
+    <section class="card"><button class="li" data-a="lv"><span class="grow">Trình độ và mục tiêu</span><span class="mut">${P.lv}, ${P.goal} XP</span></button><button class="li" data-a="rate"><span class="grow">Tốc độ giọng đọc</span><span class="mut">${{ .8: 'Chậm', 1: 'Bình thường', 1.15: 'Nhanh' }[P.rate]}</span></button><button class="li" data-a="theme"><span class="grow">Giao diện</span><span class="mut">${{ auto: 'Theo máy', light: 'Sáng', dark: 'Tối' }[P.theme]}</span></button><button class="li" data-a="voice"><span class="grow">Giọng nói và micro</span>${ico('go')}</button><button class="li" data-a="up"><span class="grow">Cập nhật app</span><span class="mut">${VER.name}</span></button><button class="li" data-a="bk"><span class="grow">Sao lưu, chuyển máy</span>${ico('go')}</button><button class="li" data-a="out"><span class="grow">Đăng xuất</span></button><button class="li" data-a="del" style="color:var(--red)"><span class="grow">Xóa tài khoản trên máy</span></button></section>`;
     const keep = () => { save(); const y = scrollY; render(); scrollTo(0, y); };
     $$('[data-b]', m).forEach(b => b.onclick = () => { const x = SHOP.find(z => z.id === b.dataset.b); if (P.wear === x.id) P.wear = ''; else if (P.own.includes(x.id)) P.wear = x.id; else if (P.bone >= x.c) { P.bone -= x.c; P.own.push(x.id); P.wear = x.id; toast(`Cún thích ${x.n.toLowerCase()} lắm!`); } else return toast(`Còn thiếu ${x.c - P.bone} xương. Học thêm vài chặng nhé.`); keep(); });
     $$('[data-bd]', m).forEach(b => b.onclick = () => { const x = BADGES[b.dataset.bd]; toast(`${x[2]}: ${x[3]}`); });
     const cyc = (a, v) => a[(a.indexOf(v) + 1) % a.length];
-    const A = { lv: onboard, rate() { P.rate = cyc([.8, 1, 1.15], P.rate); keep(); Voice.say('This is how fast I speak.'); }, theme() { P.theme = cyc(['auto', 'light', 'dark'], P.theme); keep(); }, voice: voiceHelp, bk: backup, out() { save(); KV.del('me'); U = P = null; setTheme(); auth('in'); },
+    const A = { lv: onboard, rate() { P.rate = cyc([.8, 1, 1.15], P.rate); keep(); Voice.say('This is how fast I speak.'); }, theme() { P.theme = cyc(['auto', 'light', 'dark'], P.theme); keep(); }, voice: voiceHelp, bk: backup, up: () => updateSheet(true), out() { save(); KV.del('me'); U = P = null; setTheme(); auth('in'); },
       async del() { if (await ask('Xóa tài khoản và toàn bộ tiến độ trên máy này? Không khôi phục được.', 'Xóa vĩnh viễn', 'Giữ lại')) { Auth.remove(U); U = P = null; auth(); } } };
     $$('[data-a]', m).forEach(b => b.onclick = () => A[b.dataset.a]());
   }
 };
+/** Tình huống ngẫu nhiên: tên, món, giờ, địa điểm mỗi lần một khác */
+const meet = () => { const d = chat(trOf()); talk({ d, once: 1 }, false); };
 const shop = () => { tab = 'me'; render(); $('.shop').scrollIntoView({ block: 'center' }); };
 /* ---------- Ôn tập, sổ tay ---------- */
 function review(keys, extra) {
@@ -120,7 +126,7 @@ function review(keys, extra) {
   play(list, { title: 'Ôn tập', onEnd: acc => { quest(); P.q.rev += keys.length; const rw = gain(keys.length * 2, 3); endScreen({ h: 'Ôn xong!', sub: `${keys.length} từ, đúng ${Math.round(acc * 100)}%`, st: 0, xp: keys.length * 2, bone: 3, rw, next: due().length ? ['Ôn tiếp', () => review(due().slice(0, 15))] : null }); } });
 }
 function grammarBook() {
-  sheet(`<div class="row sp"><h2>Sổ tay ngữ pháp</h2><button class="ib" data-c aria-label="Đóng">${ico('x')}</button></div><div>${UNITS.map((u, i) => `<button class="li" data-i="${i}"><span class="grow">${u.g[0]}</span><span class="mut sm">${/^[ab]\d/.test(u.id) ? u.lv : TRACKS.find(t => t.p.test(u.id)).ic}</span></button>`).join('')}</div>`, (v, c) => { $('[data-c]', v).onclick = c; $$('[data-i]', v).forEach(b => b.onclick = () => { const u = UNITS[b.dataset.i]; sheet(`<h2>${u.g[0]}</h2><ul class="note">${u.g[1].map(x => `<li>${x}</li>`).join('')}</ul><button class="btn" data-p>Luyện điểm này</button><button class="btn alt" data-x>Đóng</button>`, (w, cc) => { $('[data-x]', w).onclick = cc; $('[data-p]', w).onclick = () => { cc(); c(); startStep(u, 1); }; }); }); });
+  sheet(`<div class="row sp"><h2>Sổ tay ngữ pháp</h2><button class="ib" data-c aria-label="Đóng">${ico('x')}</button></div><div>${UNITS.map((u, i) => `<button class="li" data-i="${i}"><span class="grow">${u.g[0]}</span><span class="mut sm">${/^[ab]\d/.test(u.id) ? u.lv : TRACKS.find(t => t.p.test(u.id)).ic}</span></button>`).join('')}</div><h2>Mẫu câu</h2><div>${PAT.map(p => `<button class="li" data-p="${p.id}"><span class="grow">${p.n}</span><span class="mut sm">${p.lv}</span></button>`).join('')}</div>`, (v, c) => { $('[data-c]', v).onclick = c; $$('[data-p]', v).forEach(b => b.onclick = () => { const p = PATID[b.dataset.p], tr = LV.includes(trOf()) || !p.act ? p.lv : trOf(), g = uniq(4, () => make(p, tr)); sheet(`<h2>${p.n}</h2><p>${p.tip}</p><ul class="note">${g.map(x => `<li><b>${x.en}</b><br>${x.vi}</li>`).join('')}</ul><button class="btn" data-go>Luyện 8 câu mới</button><button class="btn alt" data-x>Đóng</button>`, (w, cc) => { $('[data-x]', w).onclick = cc; $('[data-go]', w).onclick = () => { cc(); c(); play(uniq(8, () => sent(p.id, tr)).map((x, i) => i < 3 ? sx.gap(x) : auto(x)), { title: p.n, onEnd: acc => { const rw = gain(12, 2); endScreen({ h: 'Xong rồi!', sub: `${p.n}, đúng ${Math.round(acc * 100)}%`, st: 0, xp: 12, bone: 2, rw }); } }); }; }); }); $$('[data-i]', v).forEach(b => b.onclick = () => { const u = UNITS[b.dataset.i]; sheet(`<h2>${u.g[0]}</h2><ul class="note">${u.g[1].map(x => `<li>${x}</li>`).join('')}</ul><button class="btn" data-p>Luyện điểm này</button><button class="btn alt" data-x>Đóng</button>`, (w, cc) => { $('[data-x]', w).onclick = cc; $('[data-p]', w).onclick = () => { cc(); c(); startStep(u, 1); }; }); }); });
 }
 function dictBook() {
   const nd = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase();
@@ -132,7 +138,7 @@ function voiceHelp() {
   sheet(`<h2>Giọng nói và micro</h2><p>Giọng đọc: <b>${Voice.ok() ? 'dùng được' : 'máy chưa có giọng tiếng Anh'}</b><br>Chấm phát âm: <b>${Voice.canHear() ? 'dùng được' : 'chưa có, app sẽ ghi âm để bạn tự nghe lại'}</b></p><p class="mut">Muốn học không cần mạng, hãy tải sẵn giọng đọc và gói nhận dạng “English (US)” trong cài đặt của máy. Chưa tải gói nhận dạng thì máy có thể gửi giọng nói lên dịch vụ của Google hoặc Apple để xử lý.</p><button class="btn" data-t>Nghe thử</button>${Nat.post && Nat.caps.os === 'android' ? '<button class="btn alt" data-s>Mở cài đặt giọng đọc</button>' : ''}<button class="btn txt" data-c>Đóng</button>`, (v, c) => { $('[data-t]', v).onclick = () => Voice.say("Hi! I'm your English buddy. Let's learn together."); const s = $('[data-s]', v); if (s) s.onclick = () => Nat.post({ c: 'ttsSettings' }); $('[data-c]', v).onclick = c; });
 }
 function backup() {
-  const enc = btoa(unescape(encodeURIComponent(JSON.stringify(P))));
+  const enc = btoa(unescape(encodeURIComponent(JSON.stringify({ ...P, miss: [], seen: [] }))));
   sheet(`<h2>Sao lưu, chuyển máy</h2><p>Chép đoạn mã dưới đây sang máy mới, tạo tài khoản ở đó rồi dán vào ô thứ hai.</p><textarea readonly style="min-height:80px" aria-label="Mã sao lưu">${enc}</textarea><button class="btn" data-cp>Chép mã</button><textarea style="min-height:80px" placeholder="Dán mã từ máy cũ" aria-label="Mã cần khôi phục"></textarea><button class="btn alt" data-in>Khôi phục từ mã này</button><button class="btn txt" data-c>Đóng</button>`, (v, c) => {
     const [a, b] = $$('textarea', v); $('[data-c]', v).onclick = c; $('[data-cp]', v).onclick = () => { a.select(); let ok; try { ok = document.execCommand('copy'); } catch (e) {} toast(ok ? 'Đã chép mã.' : 'Hãy giữ vào đoạn mã để chép.'); };
     $('[data-in]', v).onclick = async () => { let d; try { d = cleanP(JSON.parse(decodeURIComponent(escape(atob(b.value.trim()))))); } catch (e) { return toast('Mã không hợp lệ. Hãy chép lại toàn bộ đoạn mã.'); } if (await ask('Thay tiến độ hiện tại bằng dữ liệu trong mã?', 'Thay thế', 'Hủy')) { P = d; save(); c(); render(); toast('Đã khôi phục tiến độ.'); } };
@@ -145,11 +151,46 @@ function cleanP(d) {
   for (const k of ['xp', 'bone', 'st', 'best', 'last']) f[k] = num(d[k]); for (const k in f.n) f.n[k] = num((d.n || {})[k]);
   for (const k in d.hist || {}) if (/^\d+$/.test(k)) f.hist[k] = num(d.hist[k]); for (const g of GAMES) if ((d.hi || {})[g.id]) f.hi[g.id] = num(d.hi[g.id]);
   for (const u of UNITS) if (Array.isArray((d.done || {})[u.id])) f.done[u.id] = [0, 1, 2, 3, 4].map(i => Math.min(3, num(d.done[u.id][i])));
-  for (const k in d.srs || {}) if (/^[a-z0-9-]+:\d$/.test(k) && word(k) && Array.isArray(d.srs[k])) f.srs[k] = [Math.min(BOX.length - 1, num(d.srs[k][0])), num(d.srs[k][1])];
+  for (const k in d.done || {}) if (/^(a1|a2|b1|b2|it|ht|lg|kt|bh)~\d{1,4}$/.test(k) && Array.isArray(d.done[k])) f.done[k] = [0, 1, 2, 3, 4].map(i => Math.min(3, num(d.done[k][i])));
+  for (const k in d.ps || {}) if (PATID[k] && Array.isArray(d.ps[k])) f.ps[k] = [Math.min(BOX.length - 1, num(d.ps[k][0])), num(d.ps[k][1])];
+  for (const k in d.srs || {}) if ((/^[a-z0-9-]+:\d$/.test(k) || k.startsWith('b:')) && word(k) && Array.isArray(d.srs[k])) f.srs[k] = [Math.min(BOX.length - 1, num(d.srs[k][0])), num(d.srs[k][1])];
   f.own = SHOP.map(s => s.id).filter(x => (d.own || []).includes(x)); f.wear = f.own.includes(d.wear) ? d.wear : ''; f.bd = BADGES.map(b => b[0]).filter(x => (d.bd || []).includes(x)); f.rate = [.8, 1, 1.15].includes(d.rate) ? d.rate : 1; f.theme = ['auto', 'light', 'dark'].includes(d.theme) ? d.theme : 'auto'; return f;
 }
+/* ---------- Cập nhật trong app ---------- */
+const UPSRC = 'https://raw.githubusercontent.com/longly-98/Puppy-pro-english/main/www/', RELS = 'https://github.com/longly-98/Puppy-pro-english/releases/latest';
+const PWA = { reg: null };
+/** Tìm bản mới. Trả về thông tin bản mới, hoặc null nếu đang dùng bản mới nhất. */
+async function findUpdate() {
+  if (Nat.post) {
+    const r = await fetch(UPSRC + 'update.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const m = await r.json();
+    if (!Number.isInteger(m.v) || !Array.isArray(m.notes) || !m.files || !Object.entries(m.files).every(([f, h]) => /^[a-z]+\.(js|css|html)$/.test(f) && /^[0-9a-f]{64}$/.test(h))) throw 0;
+    return m.v > VER.n ? { name: String(m.name), notes: m.notes.map(String), files: m.files, v: m.v, shell: +m.shell || 1 } : null;
+  }
+  if (!PWA.reg) return null; await PWA.reg.update(); const w = PWA.reg.installing; if (w) await new Promise(k => w.addEventListener('statechange', () => { if (w.state !== 'installing') k(); }));
+  return PWA.reg.waiting ? { name: 'mới', notes: [], pwa: 1 } : null;
+}
+async function applyUpdate(m, step) {
+  if (m.pwa) { navigator.serviceWorker.addEventListener('controllerchange', () => location.reload()); PWA.reg.waiting.postMessage('go'); return; }
+  const fs = Object.entries(m.files), got = [];
+  for (const [f, h] of fs) { step(got.length / fs.length); const r = await fetch(UPSRC + f + '?h=' + h, { cache: 'no-store' }); if (!r.ok) throw 'net'; const t = await r.text(); if (SHA.sum(t) !== h) throw 'hash'; got.push([f, t]); }
+  save(); Nat.post({ c: 'upBegin' }); for (const [name, text] of got) Nat.post({ c: 'upFile', name, text }); Nat.post({ c: 'upCommit', v: m.v });
+}
+function updateSheet(look) {
+  sheet(`<h2>Cập nhật app</h2><p data-m>Đang dùng bản ${VER.name}.</p><div data-n></div><button class="btn" data-go hidden></button><button class="btn txt" data-c>Đóng</button>`, async (v, c) => {
+    const m = $('[data-m]', v), n = $('[data-n]', v), go = $('[data-go]', v); $('[data-c]', v).onclick = c;
+    if (look) { m.textContent = 'Đang tìm bản mới…'; try { upd = await findUpdate(); } catch (e) { m.textContent = 'Chưa kiểm tra được. Hãy bật mạng rồi thử lại.'; return; } }
+    if (!upd) { m.textContent = `Bạn đang dùng bản mới nhất (${VER.name}).`; return; }
+    m.textContent = `Có bản ${upd.name}. Bạn đang dùng ${VER.name}.`; n.innerHTML = upd.notes.length ? `<ul class="note">${upd.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; go.hidden = false;
+    if (upd.shell > (Nat.caps.shell || 1)) { // phần vỏ native đổi: phải cài lại app
+      n.append(el(`<p>${Nat.caps.os === 'android' ? 'Bản này cần cài lại APK. Tiến độ vẫn giữ nguyên khi cài đè.' : 'Bản này cần cài lại app trên iPhone. Hãy sao lưu trước trong mục Tôi.'}</p>`)); go.textContent = 'Mở trang tải'; go.onclick = () => Nat.post({ c: 'openUrl', url: RELS }); return;
+    }
+    go.textContent = 'Cập nhật ngay'; go.onclick = async () => { go.disabled = true; try { await applyUpdate(upd, p => { go.textContent = `Đang tải ${Math.round(p * 100)}%`; }); go.textContent = 'Đang mở lại app…'; } catch (e) { go.disabled = false; go.textContent = 'Thử lại'; m.textContent = e === 'hash' ? 'Bản mới đang được phát hành. Vài phút nữa thử lại nhé.' : 'Mất kết nối khi tải. App vẫn dùng bản cũ, chưa có gì thay đổi.'; } };
+  });
+}
+/** Mỗi ngày tự tìm bản mới một lần, không làm phiền khi mất mạng */
+const autoUpdate = async () => { if (KV.get('upd') === day() || navigator.onLine === false) return; try { upd = await findUpdate(); KV.set('upd', upd ? 0 : day()); if (upd && P && P.lv && tab === 'home' && !playing && !$('#layer').firstChild) render(); } catch (e) { /* sẽ thử lại lần mở sau */ } };
 /* ---------- Trò chơi ---------- */
-const gamePool = () => { const known = VOCAB.filter(x => P.srs[x.k]), t = TRACKS.find(x => x.id === P.tr), a = VOCAB.filter(x => P.tr === 'gt' ? /^[ab]\d/.test(x.k) && x.lv === (P.flt || P.lv) : t.p.test(x.k)); return [...new Map([...known, ...a].map(x => [x.w[0], x])).values()]; };
+const gamePool = () => { const known = VOCAB.filter(x => P.srs[x.k]), a = VOCAB.filter(x => x.tr === trOf()); return [...new Map([...known, ...a].map(x => [x.w[0], x])).values()]; };
 function gameEnd(id, score, unitTxt, again) {
   P.n.games++; const rec = score > (P.hi[id] || 0); if (rec) P.hi[id] = score; const xp = Math.min(20, 4 + score), bone = Math.min(6, 1 + (score / 4 | 0)), rw = gain(xp, bone);
   endScreen({ h: rec ? 'Kỷ lục mới!' : 'Hết giờ chơi!', sub: `${score} ${unitTxt}. Cao nhất: ${P.hi[id] || 0}`, st: 0, xp, bone, rw, again });
@@ -194,4 +235,7 @@ const GAMES = [
 if (window.visualViewport) visualViewport.addEventListener('resize', () => { const k = Math.max(0, innerHeight - visualViewport.height); document.documentElement.style.setProperty('--kb', (k > 80 ? k : 0) + 'px'); if (k > 80 && playing) scrollTo(0, 0); });
 /* Nút Back của Android */
 window.__back = () => { const top = $('#layer').lastElementChild; if (top) { if (!top.dataset.lock) top.close(); return ''; } if (playing) { playing.leave(); return ''; } if (P && P.lv && tab !== 'home') { tab = 'home'; render(); return ''; } return 'exit'; };
+if (!Nat.post && 'serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:' && !window.PP_NOSW) navigator.serviceWorker.register('sw.js').then(r => { PWA.reg = r; return autoUpdate(); }).catch(() => {});
 { const me = KV.get('me'); if (me && Auth.has(me)) { open_(me); start(); } else auth(); }
+if (Nat.post) { Nat.post({ c: 'booted' }); setTimeout(autoUpdate, 3000); }
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

@@ -15,8 +15,8 @@ async function pbk(pw, salt) {
   const e = new TextEncoder(), k = await crypto.subtle.importKey('raw', e.encode(pw.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
   return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: e.encode(salt), iterations: 150000 }, k, 256));
 }
-/** PBKDF2-SHA256 thuần JS, cho kết quả giống hệt crypto.subtle (kiểm trong scripts/test.js). */
-function pbkJS(pw, salt, iter = 150000) {
+/** SHA-256 thuần JS, dùng cho PBKDF2 dự phòng và kiểm tệp cập nhật */
+const SHA = (() => {
   const K = new Uint32Array(64), H0 = new Uint32Array(8), fr = x => (x - Math.floor(x)) * 4294967296 >>> 0;
   for (let n = 2, c = 0; c < 64; n++) { let p = true; for (let d = 2; d * d <= n; d++) if (n % d === 0) { p = false; break; } if (p) { if (c < 8) H0[c] = fr(Math.sqrt(n)); K[c++] = fr(Math.cbrt(n)); } }
   const W = new Int32Array(64), comp = (h, m) => {
@@ -28,7 +28,12 @@ function pbkJS(pw, salt, iter = 150000) {
   };
   const enc = new TextEncoder(), hash = (h, bytes, pre) => { const n = bytes.length, L = Math.ceil((n + 9) / 64) * 64, b = new Uint8Array(L), v = new DataView(b.buffer); b.set(bytes); b[n] = 128; v.setUint32(L - 4, (n + pre) * 8); for (let o = 0; o < L; o += 64) h = comp(h, Array.from({ length: 16 }, (_, i) => v.getInt32(o + i * 4))); return h; };
   const by = h => { const b = new Uint8Array(32), v = new DataView(b.buffer); h.forEach((x, i) => v.setInt32(i * 4, x)); return b; };
-  let key = enc.encode(pw.normalize('NFC')); const I = Int32Array.from(H0); if (key.length > 64) key = by(hash(I, key, 0));
+  const I = Int32Array.from(H0); return { comp, hash, by, I, enc, sum: t => hex(by(hash(I, enc.encode(t), 0)).buffer) };
+})();
+/** PBKDF2-SHA256, cho kết quả giống hệt crypto.subtle (kiểm trong scripts/test.js). */
+function pbkJS(pw, salt, iter = 150000) {
+  const { comp, hash, by, I, enc } = SHA;
+  let key = enc.encode(pw.normalize('NFC')); if (key.length > 64) key = by(hash(I, key, 0));
   const pad = x => { const b = new Uint8Array(64).fill(x); key.forEach((k, i) => b[i] ^= k); const v = new DataView(b.buffer); return comp(I, Array.from({ length: 16 }, (_, i) => v.getInt32(i * 4))); };
   const hi = pad(0x36), ho = pad(0x5c), s = enc.encode(salt), s1 = new Uint8Array(s.length + 4); s1.set(s); s1[s1.length - 1] = 1;
   const tail = h => [...h, 0x80000000 | 0, 0, 0, 0, 0, 0, 0, 96 * 8]; let u = comp(ho, tail(hash(hi, s1, 64))); const out = Int32Array.from(u);
@@ -68,7 +73,7 @@ const Auth = {
 /* ---------- Tiến độ ---------- */
 const day = (t = new Date()) => Math.floor((t.getTime() - t.getTimezoneOffset() * 60000) / 864e5);
 const BOX = [1, 2, 4, 8, 16, 35, 70]; // số ngày chờ ở mỗi hộp ôn tập
-const fresh = () => ({ v: 1, lv: '', tr: 'gt', goal: 40, xp: 0, bone: 0, st: 0, best: 0, last: 0, hist: {}, q: {}, done: {}, srs: {}, own: [], wear: '', n: { npc: 0, spoke: 0, games: 0 }, bd: [], rate: 1, theme: 'auto', hi: {} });
+const fresh = () => ({ v: 1, lv: '', tr: 'gt', goal: 40, xp: 0, bone: 0, st: 0, best: 0, last: 0, hist: {}, q: {}, done: {}, srs: {}, ps: {}, miss: [], seen: [], own: [], wear: '', n: { npc: 0, spoke: 0, games: 0 }, bd: [], rate: 1, theme: 'auto', hi: {} });
 let U = null, P = null;
 const save = () => { if (U) KV.set('d.' + U, P); };
 function open_(u) { U = u; P = Object.assign(fresh(), KV.get('d.' + u, {})); const d = day(); if (P.last && P.last < d - 1) P.st = 0; for (const k in P.hist) if (k < d - 60) delete P.hist[k]; save(); }
@@ -88,7 +93,7 @@ const QUESTS = () => [['xp', today() >= P.goal, `Đạt ${P.goal} XP`, Math.min(
 const stats = () => { const d = Object.values(P.done); return { steps: d.reduce((a, x) => a + x.filter(Boolean).length, 0), units: d.filter(x => x.filter(Boolean).length === 5).length, best: P.best, words: Object.keys(P.srs).length, npc: P.n.npc, spoke: P.n.spoke, games: P.n.games }; };
 /* Lặp lại ngắt quãng: đúng thì lên hộp, sai thì về hộp 0 */
 const unit = id => UNITS.find(u => u.id === id);
-const word = k => { const [id, i] = k.split(':'), u = unit(id); return u && u.v[i]; };
+const word = k => { if (k.startsWith('b:')) return Object.prototype.hasOwnProperty.call(BW, k.slice(2)) ? BW[k.slice(2)] : undefined; const [id, i] = k.split(':'), u = unit(id); return u && u.v[i]; };
 const learn = k => { if (!P.srs[k]) P.srs[k] = [0, day() + BOX[0]]; };
 const grade = (k, ok) => { const c = P.srs[k] || [0, 0], b = ok ? Math.min(c[0] + 1, BOX.length - 1) : 0; P.srs[k] = [b, day() + BOX[b]]; };
 const due = () => Object.keys(P.srs).filter(k => P.srs[k][1] <= day() && word(k)).sort((a, b) => P.srs[a][1] - P.srs[b][1]);
@@ -185,7 +190,8 @@ const Voice = {
       }
       const r = new SR(); r.lang = 'en-US'; r.maxAlternatives = 5; r.interimResults = true; let got = null;
       r.onresult = e => { const x = e.results[e.results.length - 1]; if (x.isFinal) got = [...x].map(a => a.transcript); else if (onPart) onPart(x[0].transcript); };
-      r.onerror = e => { Voice.cur = null; rej(e.error); }; r.onend = () => { Voice.cur = null; got ? res(got) : rej('no-speech'); };
+      r.onerror = e => { Voice.cur = null; rej(e.error); }; const w8 = setTimeout(() => { try { r.abort(); } catch (e) {} Voice.cur = null; rej('hung'); }, 12000); // iOS: web app đôi khi treo khi nhận dạng
+      r.onend = () => { clearTimeout(w8); Voice.cur = null; got ? res(got) : rej('no-speech'); };
       Voice.cur = r; try { r.start(); } catch (e) { rej(String(e)); }
     });
   },

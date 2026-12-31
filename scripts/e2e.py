@@ -17,7 +17,7 @@ def solve(pg, limit=60):
           if(btn('Xong')){btn('Xong').click();return 'essay-done'}
           {const x=window.__ex||{},O=A('.opt'),hit=t=>{const e=el('<i></i>');e.innerHTML=t;const o=O.find(z=>z.textContent.trim()===e.textContent.trim());if(!o)return 'STUCK '+x.t+' '+t;o.click();return x.t};
           if(x.t==='err'){A('.errb')[x.x[1].findIndex(p=>p[1])].click();return 'err'}
-          if(x.t==='ears'){O.find(o=>o.querySelector('[hidden]').textContent.trim()===x.opts[0]).click();return 'ears'}
+          if(x.t==='ears'){O.find(o=>o.querySelector('.et_').textContent.trim()===x.opts[0]).click();return 'ears'}
           if(x.t==='cloze'){x.d.g.forEach((g,i)=>{A('.gapb')[i].click();A('.opt').find(o=>o.textContent.trim()===g[0]).click()});btn('Kiểm tra').click();return 'cloze'}
           if(x.t==='xform'){S('textarea').value=x.x[3][0];btn('Kiểm tra').click();return 'xform'}
           if(x.t==='hfill'){S('input').value=x.w[5];btn('Kiểm tra').click();return 'hfill'}

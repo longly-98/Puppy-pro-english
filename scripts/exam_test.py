@@ -9,7 +9,7 @@ with sync_playwright() as p:
     SOLVE="""async([k,good])=>{const wait=(f,n=60)=>new Promise((r,j)=>{const t=setInterval(()=>{const v=f();if(v){clearInterval(t);r(v)}else if(--n<0){clearInterval(t);j('chờ quá lâu '+k)}},20)});
       let acc=null;const x=drillEx(k,'B1');play([x],{title:'x',retry:false,onEnd:a=>{acc=a}});const S=await wait(()=>document.querySelector('.play .stage>div'));const Q=s=>[...document.querySelectorAll('.play '+s)],by=t=>Q('.opt').find(o=>o.textContent.trim()===t);await wait(()=>Q('.opt,.errb,.gapb,textarea,input,.sq').length);
       if(x.t==='err'){const w=x.x[1].findIndex(p=>p[1]);Q('.errb')[good?w:(w?0:1)].click()}
-      else if(x.t==='ears'){const o=Q('.opt'),i=o.findIndex(e=>e.querySelector('[hidden]').textContent.trim()===x.opts[0]);o[good?i:(i?0:1)].click()}
+      else if(x.t==='ears'){const o=Q('.opt'),i=o.findIndex(e=>e.querySelector('.et_').textContent.trim()===x.opts[0]);o[good?i:(i?0:1)].click()}
       else if(x.t==='cloze'){for(let i=0;i<x.d.g.length;i++){Q('.gapb')[i].click();by(x.d.g[i][good?0:1]).click()}Q('.foot .btn')[0].click()}
       else if(x.t==='xform'){Q('textarea')[0].value=good?x.x[3][0]:x.x[2]+' banana';Q('.foot .btn')[0].click()}
       else if(x.t==='hfill'){Q('input')[0].value=good?x.w[5]:'zzz';Q('.foot .btn')[0].click()}

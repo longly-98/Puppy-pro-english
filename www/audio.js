@@ -2,12 +2,19 @@
 'use strict';
 const setOf = k => P && P.set ? P.set[k] : { mus: .35, sfx: .7, voi: 1, vib: 1, lm: 0, track: 'rand', trackH: 'rand' }[k];
 const Snd = {
-  c: null, sg: null, mg: null, nb: null,
+  c: null, sg: null, mg: null, nb: null, chk: 0,
+  /** Safari trên iPhone: mặc định Web Audio im theo nút gạt im lặng. Kiểu 'playback' thì vẫn kêu; lúc dùng micro trả về 'auto' */
+  sess(t) { try { if (navigator.audioSession && !Nat.post) navigator.audioSession.type = t; } catch (e) { /* máy không hỗ trợ */ } },
+  /** Gọi trong lần chạm: đánh thức bộ âm. Sau nửa giây mà đồng hồ âm thanh vẫn đứng im thì dựng bộ âm mới */
+  wake() {
+    if (Snd.hold || !Snd.init()) return; const c = Snd.c, t = c.currentTime, n = Date.now(); if (n - Snd.chk < 1500) return; Snd.chk = n;
+    setTimeout(() => { if (Snd.c !== c || Snd.hold || document.hidden || c.state === 'running' && c.currentTime > t) return; Snd.dead = true; }, 600); if (!Snd.dead) return; Snd.dead = false; Music.stop(); Music.on = ''; Music.buf.clear(); Snd.c = null; try { c.close(); } catch (e) { /* đã đóng */ } Snd.init(); mood();
+  },
   /** Mở sau lần chạm đầu tiên, theo quy định của trình duyệt */
   init() {
-    if (Snd.c) { if (Snd.c.state === 'suspended' && !Snd.hold) Snd.c.resume().catch(() => {}); return Snd.c; }
+    if (Snd.c && Snd.c.state === 'closed') Snd.c = null; if (Snd.c) { if (Snd.c.state !== 'running' && !Snd.hold) Snd.c.resume().catch(() => {}); return Snd.c; }
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
-    const c = Snd.c = new A(), lim = c.createDynamicsCompressor(); lim.connect(c.destination); Snd.sg = c.createGain(); Snd.mg = c.createGain(); Snd.sg.connect(lim); Snd.mg.connect(lim); Snd.mg.gain.value = 0;
+    Snd.sess('playback'); const c = Snd.c = new A(), lim = c.createDynamicsCompressor(); lim.connect(c.destination); Snd.sg = c.createGain(); Snd.mg = c.createGain(); Snd.sg.connect(lim); Snd.mg.connect(lim); Snd.mg.gain.value = 0;
     const n = Snd.nb = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; Snd.vol(); return c;
   },
   vol() { if (!Snd.c) return; const t = Snd.c.currentTime; Snd.sg.gain.setTargetAtTime(setOf('sfx') * 2, t, .02); Snd.mg.gain.setTargetAtTime(setOf('mus') * .75 * (document.documentElement.dataset.v ? .25 : 1), t, .15); },
@@ -91,10 +98,10 @@ const Music = {
   }
 };
 /** Chọn nhạc theo chỗ đang đứng. Trong bài học mặc định không có nhạc để dễ nghe. */
-function mood() { if (!P || document.hidden) return Music.play(''); Music.play(playing && playing.exam ? '' : !playing ? (tab === 'pet' ? 'pet' : 'home') : playing.end ? 'end' : playing.game ? 'game' : playing.shop ? 'pet' : playing.set ? 'home' : setOf('lm') && !IOSW ? 'home' : ''); }
+function mood() { if (!playing || playing.end || playing.game) Snd.quiet = false; if (!P || document.hidden) return Music.play(''); Music.play(playing && playing.exam ? '' : !playing ? (tab === 'pet' ? 'pet' : 'home') : playing.end ? 'end' : playing.game ? 'game' : playing.shop ? 'pet' : playing.set ? 'home' : setOf('lm') && !IOSW ? 'home' : ''); }
 /** Trước khi micro nghe: tắt hẳn âm để không lẫn vào giọng người học */
-const hush = on => { Snd.hold = on; if (!Snd.c) return; if (on) Snd.c.suspend().catch(() => {}); else Snd.c.resume().catch(() => {}); };
-document.addEventListener && (['pointerdown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, () => { if (!Snd.hold && (!Snd.c || Snd.c.state !== 'running')) { Snd.init(); mood(); } }, true)), document.addEventListener('visibilitychange', () => { if (!Snd.c) return; if (document.hidden) { Music.play(''); Snd.c.suspend().catch(() => {}); } else { Snd.init(); mood(); } }));
+const hush = on => { Snd.hold = on; if (!Snd.c) return; if (on) { Snd.sess('auto'); Snd.c.suspend().catch(() => {}); } else { Snd.sess('playback'); Snd.c.resume().catch(() => {}); } };
+document.addEventListener && (['pointerdown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, () => { if (Snd.hold) return; const off = !Snd.c || Snd.c.state !== 'running'; Snd.wake(); if (off) mood(); }, true)), document.addEventListener('visibilitychange', () => { if (!Snd.c) return; if (document.hidden) { Music.play(''); Snd.c.suspend().catch(() => {}); } else { Snd.init(); mood(); } }));
 /* ---------- Rung ---------- */
 let hapEl; const buzz = (k = 'tap') => {
   if (!setOf('vib')) return; const ms = { tap: 12, ok: [18, 40, 18], no: [60, 50, 60], big: [30, 40, 30, 40, 80] }[k];

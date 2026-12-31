@@ -172,8 +172,9 @@ const Voice = {
   ok() { return Nat.post ? Nat.caps.tts : !!window.speechSynthesis; },
   stop() { if (Nat.post) Nat.post({ c: 'stop' }); else if (window.speechSynthesis) speechSynthesis.cancel(); for (const k in Nat.wait) { Nat.wait[k](); delete Nat.wait[k]; } },
   /** Đọc câu tiếng Anh. slow=true đọc chậm. Trả về Promise khi đọc xong. */
-  say(text, slow, pitch = 1, who) {
-    const cv = Voice.cast ? Voice.cast(who) : { id: '', pitch: 1 }, vol = P && P.set ? P.set.voi : 1; pitch = Math.max(.5, Math.min(1.9, pitch * cv.pitch));
+  say(text, slow, pitch, who) { try { return Voice.say_(text, slow, pitch, who); } catch (e) { console.error(e); delete document.documentElement.dataset.v; return Promise.resolve(); } },
+  say_(text, slow, pitch = 1, who) {
+    let cv = { id: '', pitch: 1 }; try { if (Voice.cast) cv = Voice.cast(who); } catch (e) { console.error(e); } const vol = P && P.set ? P.set.voi : 1; pitch = Math.max(.5, Math.min(1.9, pitch * cv.pitch));
     Voice.stop(); const rate = (P ? P.rate : 1) * (slow ? 0.6 : 0.95) * (cv.rate || 1);
     text = text.replace(/___/g, ' ');
     document.documentElement.dataset.v = 1; // đang đọc: nút loa nhấp nháy

@@ -18,7 +18,7 @@ const lookup = w => {
   if (w.includes('-')) { const p = w.split('-').map(lookup); if (p.every(Boolean)) return [w, p.map(x => x[1].split(/[;,]/)[0]).join(' + '), '', '', '']; }
 };
 /* ---------- Bản dịch cả câu ---------- */
-const kEn = t => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), sents = t => t.split(/(?<=[.!?…]["”']?)\s+(?=["“'A-ZÀ-Ỹ0-9★])/);
+const kEn = t => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), sents = t => { const o = []; let p = 0, m; const re = /[.!?…]+["”']?(\s+)(?=["“'A-ZÀ-Ỹ0-9★])/g; while ((m = re.exec(t))) { o.push(t.slice(p, m.index + m[0].length - m[1].length)); p = m.index + m[0].length; } o.push(t.slice(p)); return o.filter(Boolean); };
 let RV = null; const rvAdd = (en, vi) => { if (en && vi) RV.set(kEn(en), [en, vi]); };
 /** Nhớ thêm một câu đang hiện trên màn hình cùng bản dịch của nó */
 const reg = (en, vi) => { rvAll(); rvAdd(en, vi); };
@@ -38,19 +38,17 @@ function sentAt(txt, i) {
   const S = sents(txt); let p = 0, n = 0; for (; n < S.length; n++) { const at = txt.indexOf(S[n], p); p = at + S[n].length; if (i <= p) break; } n = Math.min(n, S.length - 1); const s = S[n].trim(), v = viOf(s); if (v) return { s, v };
   const w = viOf(txt); if (w) { const T = sents(w); return T.length === S.length ? { s, v: T[n] } : { s: txt.trim(), v: w, all: 1 }; } return { s, v: '' };
 }
-/** Không có câu dịch sẵn thì ghép nghĩa từng từ */
-const gloss = t => [...new Set(t.match(/[A-Za-zé'’-]+/g) || [])].map(w => [w, lookup(w)]).filter(x => x[1]).map(([w, v]) => `${w}: ${v[1].split(/[;,]/)[0]}`);
 const WPop = {
   el: null, hl: null, on: '',
   close() { if (WPop.el) WPop.el.remove(); if (WPop.hl) WPop.hl.remove(); WPop.el = WPop.hl = null; WPop.on = ''; },
   /** Khung nhỏ cạnh từ: chọn dịch từ hoặc dịch câu. h: { w, rect, txt, i } */
   open(h) {
-    WPop.close(); const { w, rect } = h, v = lookup(w), S = sentAt(h.txt, h.i), one = kEn(S.s) === kEn(w); WPop.hl = el(`<i class="whl" aria-hidden="true"></i>`); Object.assign(WPop.hl.style, { left: rect.left - 3 + 'px', top: rect.top - 1 + 'px', width: rect.width + 6 + 'px', height: rect.height + 2 + 'px' });
+    WPop.close(); const { w, rect } = h, v = lookup(w), S = sentAt(h.txt, h.i), one = !S.v || kEn(S.s) === kEn(w); WPop.hl = el(`<i class="whl" aria-hidden="true"></i>`); Object.assign(WPop.hl.style, { left: rect.left - 3 + 'px', top: rect.top - 1 + 'px', width: rect.width + 6 + 'px', height: rect.height + 2 + 'px' });
     WPop.el = el(`<div class="wpop" role="dialog" aria-label="Dịch">${one ? '' : '<div class="wseg"><button data-m="w">Dịch từ</button><button data-m="s">Dịch câu</button></div>'}<div class="wb_"></div><s></s></div>`); document.body.append(WPop.hl, WPop.el); const p = WPop.el, B = $('.wb_', p);
     const place = () => { const W = p.offsetWidth, H = p.offsetHeight, c = rect.left + rect.width / 2, x = Math.max(8, Math.min(innerWidth - W - 8, c - W / 2)), ab = rect.top - 14, be = innerHeight - rect.bottom - 14, up = H + 6 <= ab || ab >= be; p.style.maxHeight = Math.max(120, up ? ab : be) + 'px'; const h_ = p.offsetHeight; p.style.left = x + 'px'; p.style.top = (up ? rect.top - h_ - 11 : rect.bottom + 11) + 'px'; p.classList.toggle('dn_', !up); $('s', p).style.left = Math.max(12, Math.min(W - 24, c - x - 7)) + 'px'; };
     const show = m => {
       $$('[data-m]', p).forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); const base = v && v[0].toLowerCase() !== w.toLowerCase() ? v[0] : '', say = m === 'w' ? w : S.s;
-      B.innerHTML = m === 'w' ? `<div class="row"><b>${esc(w)}</b>${base ? `<span class="sm mut">${esc(base)}</span>` : ''}<button class="rb" aria-label="Nghe">${ico('snd')}</button></div>${v && v[4] ? `<div class="ipa_">${esc(v[4])}</div>` : ''}<div class="mn_">${v ? esc(v[1]) : 'Tên riêng hoặc từ chưa có trong từ điển'}</div>` : `<div class="row"><span class="sm en_">${esc(S.s)}</span><button class="rb" aria-label="Nghe">${ico('snd')}</button></div><div class="mn_">${S.v ? esc(S.v) : `<span class="sm mut">Chưa có câu dịch sẵn. Nghĩa từng từ:</span><br>${gloss(S.s).map(esc).join('<br>')}`}</div>`;
+      B.innerHTML = m === 'w' ? `<div class="row"><b>${esc(w)}</b>${base ? `<span class="sm mut">${esc(base)}</span>` : ''}<button class="rb" aria-label="Nghe">${ico('snd')}</button></div>${v && v[4] ? `<div class="ipa_">${esc(v[4])}</div>` : ''}<div class="mn_">${v ? esc(v[1]) : 'Tên riêng hoặc từ chưa có trong từ điển'}</div>` : `<div class="row"><span class="sm en_">${esc(S.s)}</span><button class="rb" aria-label="Nghe">${ico('snd')}</button></div><div class="mn_">${esc(S.v)}</div>`;
       $('.rb', B).onclick = e => { e.stopPropagation(); Voice.say(say); }; p.scrollTop = 0; place();
     };
     $$('[data-m]', p).forEach(b => b.onclick = () => { sfx('tap'); show(b.dataset.m); }); show('w');
@@ -86,10 +84,10 @@ if (document.addEventListener) {
 /* ---------- Nút dịch tất cả: hiện nghĩa dưới từng câu và từng đáp án ---------- */
 const TRB = '.big,.errl,.opt,.sq,.bub,.wc>h2';
 function trAll(tb) {
-  const card = tb.dataset.dich === 'doc', c = card ? tb.closest('.doc,.card') : tb.closest('.stage,.rvc_,.foot,.ask_,.sheet') || tb.parentElement; if (!card && lockTr(tb)) return toast('Trả lời xong sẽ dịch được câu này.');
-  const on = tb.getAttribute('aria-pressed') !== 'true'; tb.setAttribute('aria-pressed', on); tb.lastElementChild.textContent = on ? 'Ẩn dịch' : card ? 'Dịch' : 'Dịch tất cả'; sfx('tap'); if (card) { c.classList.toggle('dich', on); return; }
-  $$('.doc,.card', c).concat(c.matches('.doc,.card') ? [c] : []).forEach(x => { if ($(':scope>.vi_t', x)) { x.classList.toggle('dich', on); const k = $('[data-dich=doc]', x); if (k) { k.setAttribute('aria-pressed', on); k.lastElementChild.textContent = on ? 'Ẩn dịch' : 'Dịch'; } } });
-  $$(TRB, c).forEach(x => { if (!on) { delete x.dataset.vx; return; } const k = x.cloneNode(true); $$('svg,.rb,.lt_,.vi_,.vi_t,[hidden],i', k).forEach(z => z.remove()); const t = k.textContent.replace(/\s+/g, ' ').trim(); if (!/[A-Za-z]{2}|^[AI]$/.test(t) || isVi(t) || /^[A-F]$/.test(t)) return; const v = viOf(t) || (S => S.length > 1 && S.every(viOf) ? S.map(viOf).join(' ') : '')(sents(t)) || gloss(t).map(z => t.includes(' ') ? z : z.replace(/^[^:]+: /, '')).join(' · '); if (v) x.dataset.vx = v; });
+  const doc = tb.dataset.dich === 'doc', q = tb.closest('.stage>div,.rvc_,.foot,.ask_'), card = doc && !q, c = card ? tb.closest('.doc,.card') : q || tb.closest('.sheet') || tb.parentElement; if (!card && lockTr(tb)) return toast('Trả lời xong sẽ dịch được câu này.');
+  const on = tb.getAttribute('aria-pressed') !== 'true'; tb.setAttribute('aria-pressed', on); tb.lastElementChild.textContent = on ? 'Ẩn dịch' : doc ? 'Dịch' : 'Dịch tất cả'; sfx('tap'); if (card) { c.classList.toggle('dich', on); return; }
+  $$('.doc,.card', c).concat(c.matches('.doc,.card') ? [c] : []).forEach(x => { if ($('.vi_t', x)) { x.classList.toggle('dich', on); const k = $('[data-dich=doc]', x); if (k) { k.setAttribute('aria-pressed', on); k.lastElementChild.textContent = on ? 'Ẩn dịch' : 'Dịch'; } } });
+  $$(TRB, c).forEach(x => { if (!on) { delete x.dataset.vx; return; } const k = x.cloneNode(true); $$('svg,.rb,.lt_,.vi_,.vi_t,[hidden],i', k).forEach(z => z.remove()); const t = k.textContent.replace(/\s+/g, ' ').trim(); if (!/[A-Za-z]{2}|^[AI]$/.test(t) || isVi(t) || /^[A-F]$/.test(t)) return; const v = viOf(t) || (S => S.length > 1 && S.every(viOf) ? S.map(viOf).join(' ') : '')(sents(t)) || (/^[A-Za-z'’-]+$/.test(t) && lookup(t) || [])[1]; if (v) x.dataset.vx = v; });
 }
 const trAllBtn = `<button class="trb all_" type="button" data-dich="all" aria-pressed="false">${ico('chat')}<span>Dịch tất cả</span></button>`;
 /** Nghĩa hiện kèm sau khi trả lời: câu hoàn chỉnh, hoặc đáp án đúng */
@@ -100,5 +98,5 @@ function afterVi(ex) {
 /* ---------- Đoạn văn có bản dịch ---------- */
 const trBtn = `<button class="trb" type="button" data-dich="doc" aria-pressed="false">${ico('chat')}<span>Dịch</span></button>`;
 /** Ghép từng đoạn với bản dịch của nó */
-const pv = (en, vi) => en.map((p, i) => `<p>${p}</p>${vi && vi[i] ? `<p class="vi_t">${esc(vi[i])}</p>` : ''}`).join('');
+const pv = (en, vi) => `<div class="docb">${en.map((p, i) => `<p>${p}</p>${vi && vi[i] ? `<p class="vi_t">${esc(vi[i])}</p>` : ''}`).join('')}</div>`;
 const trCard = (title, en, vi) => el(`<div class="card doc"><div class="row sp"><p class="kick">${esc(title)}</p>${trBtn}</div>${pv(en.map(esc), vi)}</div>`);

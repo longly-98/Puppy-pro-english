@@ -4,7 +4,7 @@ const FEMN = /^(Anna|Diana|Grace|Julia|Laura|Sophie|Rosie|Maria|Bà|Ms\.|Mrs\.|D
 /** Nhân vật là nữ hay nam, để chọn giọng */
 const sexOf = d => /👩|👵|♀/u.test(d.e) || FEMN.test(d.n) ? 'f' : 'm';
 /** Danh sách giọng Mỹ có trên máy: [mã, tên] */
-Voice.list = () => Nat.post ? (Nat.caps.voices || []).map(v => [v.id, v.name]) : (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^en[-_]US/i.test(v.lang)).map(v => [v.voiceURI, v.name]);
+Voice.list = () => Nat.post ? (Nat.caps.voices || []).map(v => [String(v.id || ''), String(v.name || v.id || '')]) : (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^en[-_]US/i.test(v.lang)).map(v => [v.voiceURI, v.name]);
 Object.assign(Auth, {
   async change(u, a, b) { if (b.length < 6) throw 'Mật khẩu mới cần ít nhất 6 ký tự.'; u = await Auth.check(u, a, 'hash'); const all = Auth.users(); all[u].hash = await pbk(b, all[u].salt); KV.set('users', all); },
   async rename(u, n, p) { n = Auth.norm(n); if (!/^[a-z0-9][a-z0-9_.]{2,19}$/.test(n)) throw 'Tên dài 3–20 ký tự, không dấu, không khoảng trắng.'; if (Auth.has(n)) throw 'Tên này đã có trên máy.'; await Auth.check(u, p, 'hash'); const all = Auth.users(); all[n] = all[u]; delete all[u]; KV.set('users', all); KV.set('d.' + n, P); KV.del('d.' + u); KV.set('me', n); U = n; }

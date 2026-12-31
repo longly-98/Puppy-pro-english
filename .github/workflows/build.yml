@@ -1,0 +1,30 @@
+name: Build
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/test.js
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends aapt apksigner zipalign dalvik-exchange libandroid-23-java
+      # Muốn bản mới cài đè được bản cũ thì phải ký cùng một khóa: đặt secrets KEYSTORE_B64 và KEYSTORE_PASS
+      - name: Build APK
+        env: { KEYSTORE_B64: "${{ secrets.KEYSTORE_B64 }}", STORE_PASS: "${{ secrets.KEYSTORE_PASS }}", VERSION_CODE: "${{ github.run_number }}" }
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/k.jks"; export KEYSTORE="$RUNNER_TEMP/k.jks" KEYSTORE_PASS="$STORE_PASS"; fi
+          ./android/build-apk.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: PuppyPro-android, path: dist/PuppyPro.apk }
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && cd ios && xcodegen
+      - run: xcodebuild -project ios/PuppyPro.xcodeproj -scheme PuppyPro -configuration Release -sdk iphoneos -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO build
+      - run: mkdir -p out/Payload && cp -R ios/build/Build/Products/Release-iphoneos/PuppyPro.app out/Payload/ && cd out && zip -qr PuppyPro-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: PuppyPro-ios-unsigned, path: out/PuppyPro-unsigned.ipa }

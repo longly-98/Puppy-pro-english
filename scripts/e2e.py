@@ -1,0 +1,89 @@
+"""Chạy thử app trên Chromium (FULL=1 để chạy cả 35 bài, khoảng 9 phút): python3 scripts/e2e.py [thư mục ảnh]. Cần playwright."""
+import sys, os, json, glob, re
+from playwright.sync_api import sync_playwright
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SH=sys.argv[1] if len(sys.argv)>1 else '/tmp/shots'; os.makedirs(SH,exist_ok=True)
+STUB="""window.__said=[];window.PuppyNative={call(s){const m=JSON.parse(s);setTimeout(()=>{if(m.c==='caps')__native({ev:'caps',tts:true,stt:true,os:'android'});if(m.c==='say'){__said.push(m.text);__native({ev:'tts',id:m.id})}if(m.c==='hear'){const t=document.querySelector('[data-w]');__native({ev:'stt',alts:[window.__speech||(t?t.textContent:'hello')]})}},1)}};"""
+errs=[]
+def solve(pg, limit=60):
+    """Trả lời đúng mọi bài trong màn làm bài đang mở"""
+    kinds=set()
+    for _ in range(limit):
+        if pg.locator('h1').count() and pg.locator('.play .stat').count(): return kinds
+        r=pg.evaluate("""()=>{const S=s=>document.querySelector('.play '+s),A=s=>[...document.querySelectorAll('.play '+s)];
+          const foot=S('.foot');if(foot.className.match(/ ok| no/)){const t=foot.className;[...foot.querySelectorAll('.btn')].pop().click();return 'next'+t}
+          const k=(S('.kick')||{}).textContent||'';const btn=t=>[...foot.querySelectorAll('.btn')].find(b=>b.textContent.includes(t));
+          if(btn('Đã nhớ')){btn('Đã nhớ').click();return 'card'} if(btn('Vào luyện tập')){btn('Vào luyện tập').click();return 'info'}
+          if(btn('Xong')){btn('Xong').click();return 'essay-done'}
+          if(k.startsWith('Ghép')){const L=A('[data-l]:not(.off)'),l=L[0];if(!l)return 'wait';l.click();S(`[data-r="${l.dataset.l}"]`).click();return 'match'}
+          if(k.startsWith('Xếp thành')){const vi=S('.big').textContent;const s=UNITS.flatMap(u=>[...u.s,...u.v.map(w=>[w[2],w[3]])]).find(x=>x[1]===vi);for(const w of s[0].replace(/[.,!?]/g,'').split(' ')){[...A('.pool .tile:not(.gone)')].find(t=>t.textContent===w).click()}btn('Kiểm tra').click();return 'order'}
+          if(k.startsWith('Điền')){const vi=A('.mut')[0].textContent;const v=UNITS.flatMap(u=>u.v).find(x=>x[3]===vi);S('input').value=v[5];btn('Kiểm tra').click();return 'type'}
+          if(k.startsWith('Nghe và chép')){S('textarea').value=__said[__said.length-1];btn('Kiểm tra').click();return 'dic'}
+          if(k.startsWith('Viết câu')){const vi=S('.big').textContent;S('textarea').value=UNITS.flatMap(u=>[...u.s,...u.v.map(w=>[w[2],w[3]])]).find(x=>x[1]===vi)[0];btn('Kiểm tra').click();return 'tr'}
+          if(k.startsWith('Đọc to')){S('.mic').click();return 'speak'}
+          if(k.startsWith('Viết tự do')){const q=S('.big').textContent;S('textarea').value=UNITS.find(u=>u.w[0]===q).w[2];btn('Kiểm tra').click();return 'essay'}
+          const O=A('.opt');const q=(S('.big')||{textContent:''}).textContent.replaceAll('____','___');let ans=null;
+          for(const u of UNITS){for(const x of u.q)if(x[0]===q)ans=x[1][0];for(const x of u.r.q)if(x[0]===q&&O.some(o=>o.textContent===x[1][0]))ans=x[1][0]}
+          if(!ans)for(const l of LV)for(const x of PLACE[l])if(x[0]===q)ans=x[1][0];
+          if(!ans){const V=UNITS.flatMap(u=>u.v);if(k.startsWith('Từ này')){const c=V.filter(x=>x[0]===q).map(x=>x[1]);ans=O.map(o=>o.textContent).find(t=>c.includes(t))}else if(k.startsWith('Tiếng Anh nói')){const c=V.filter(x=>x[1]===q).map(x=>x[0]);ans=O.map(o=>o.textContent).find(t=>c.includes(t))}else if(k.startsWith('Bạn nghe'))ans=__said[__said.length-1]}
+          const h=O.find(o=>o.textContent===ans);if(!h)return 'STUCK '+k+' | '+q;h.click();return 'mcq'}""")
+        if r.startswith('STUCK'): raise SystemExit(r)
+        if ' no' in r: raise SystemExit('Đáp án đúng bị chấm sai: '+pg.inner_text('.foot')+pg.inner_text('.stage'))
+        kinds.add(r.split()[0]); pg.wait_for_timeout(12)
+    raise SystemExit('Không kết thúc: '+pg.inner_text('.play'))
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None)
+    cx=b.new_context(viewport=dict(width=390,height=844),device_scale_factor=2,locale='vi-VN'); cx.add_init_script(STUB); pg=cx.new_page()
+    pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+    pg.goto('file://'+ROOT+'/www/index.html'); shot=lambda n,**k:(pg.wait_for_timeout(250),pg.screenshot(path=f'{SH}/{n}.png',**k))
+    shot('01-dang-nhap'); pg.fill('[name=u]','lan_98'); pg.fill('[name=p]','123'); pg.click('form .btn'); pg.wait_for_function("document.querySelector('.err').textContent"); 
+    pg.fill('[name=p]','puppy123'); pg.click('form .btn'); pg.wait_for_selector('.code'); code=pg.inner_text('.code'); pg.click('.sheet .btn')
+    shot('02-trinh-do'); pg.click('[data-test]'); solve(pg,40) if False else None
+    for _ in range(40):
+        if pg.locator('.play').count()==0: break
+        pg.evaluate("""()=>{const f=document.querySelector('.play .foot');if(/ ok| no/.test(f.className))return f.querySelector('.btn').click();const q=document.querySelector('.play .big').textContent.replaceAll('____','___');for(const l of LV)for(const x of PLACE[l])if(x[0]===q){const good=l==='A1'||l==='A2';[...document.querySelectorAll('.play .opt')].find(o=>(o.textContent===x[1][0])===good).click()}}"""); pg.wait_for_timeout(10)
+    assert 'B1' in pg.inner_text('h1'), pg.inner_text('#app'); shot('03-xep-lop')
+    pg.click('.btn.alt'); pg.click('[data-l=A1]'); shot('04-muc-tieu'); pg.click('.wrap>.btn'); shot('05-trang-chinh'); 
+    pg.evaluate("startStep(UNITS[0],0)"); shot('06-the-tu'); solve(pg); shot('07-ket-qua'); pg.click('.foot .btn.alt')
+    # làm mọi chặng của mọi bài
+    kinds=set(); n=pg.evaluate('UNITS.length'); do=range(n) if os.environ.get('FULL') else [3,21]
+    for ui in do:
+        for si in (0,1,2,4):
+            pg.evaluate(f"startStep(UNITS[{ui}],{si})"); kinds|=solve(pg)
+            pg.evaluate("document.querySelectorAll('.play').forEach(x=>x.remove());render()")
+        pg.evaluate(f"talk(UNITS[{ui}])")
+        for t in range(pg.evaluate(f'UNITS[{ui}].d.t.length')):
+            pg.wait_for_function(f"document.querySelectorAll('.play .foot .opt').length&&[...document.querySelectorAll('.play .foot .opt')].some(o=>o.textContent===UNITS[{ui}].d.t[{t}][2][0])")
+            if ui==3 and t==1:
+                pg.evaluate(f"[...document.querySelectorAll('.play .foot .opt')].find(o=>o.textContent===UNITS[{ui}].d.t[{t}][3][0][0]).click()"); shot('08-doi-dap')
+            pg.evaluate(f"[...document.querySelectorAll('.play .foot .opt')].find(o=>o.textContent===UNITS[{ui}].d.t[{t}][2][0]).click()")
+        pg.wait_for_selector('.play h1'); pg.evaluate("document.querySelectorAll('.play').forEach(x=>x.remove());render()")
+    print('đã chạy',len(do),'bài; dạng bài:',sorted(kinds),flush=True)
+    pg.evaluate('UNITS.forEach(u=>{P.done[u.id]=P.done[u.id]&&P.done[u.id].every(Boolean)?P.done[u.id]:[3,3,3,3,3];u.v.forEach((_,i)=>learn(u.id+":"+i))})')
+    st=pg.evaluate('stats()'); print(st); assert st['steps']==n*5 and st['units']==n
+    # tự nói với NPC
+    pg.evaluate("window.__speech=UNITS[0].d.t[0][2][0];talk(UNITS[0],true)"); pg.click('text=Nói >> nth=-1'); pg.wait_for_function("document.querySelectorAll('.play .npc').length===2"); shot('09-tu-noi'); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
+    # ảnh từng dạng bài
+    for nm,js in dict(nghe="startStep(UNITS[4],2)",).items(): pg.evaluate(js); shot('10-'+nm); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
+    pg.evaluate("play([STEPS[1][2](UNITS[1]).find(x=>x.t==='order')],{title:'x',onEnd(){}})"); pg.evaluate("[...document.querySelectorAll('.pool .tile')].slice(0,2).forEach(t=>t.click())"); shot('11-xep-cau'); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
+    pg.evaluate("window.__speech='she work in a bank';play([{t:'speak',en:'She works in a bank.',vi:'Cô ấy làm ở ngân hàng.'}],{title:'x',onEnd(){}})"); pg.click('.mic'); shot('12-noi'); assert 'âm cuối' in pg.inner_text('.play'); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
+    pg.evaluate("play([{t:'essay',w:UNITS[2].w}],{title:'x',onEnd(){}})"); pg.fill('textarea','I very like coffee and she go to work at eight'); pg.click('text=Kiểm tra'); shot('13-viet'); assert 'really like' in pg.inner_text('.play'); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
+    # ôn tập, trò chơi
+    pg.evaluate("for(const k in P.srs)P.srs[k][1]=day();tab='rev';render()"); shot('14-on-tap'); pg.click('[data-go]'); solve(pg); assert pg.evaluate("quest('rev')")>=10; pg.evaluate("document.querySelectorAll('.play').forEach(x=>x.remove());tab='game';render()"); shot('15-choi')
+    pg.evaluate("GAMES[0].run()"); pg.wait_for_timeout(2600); shot('16-bat-bong')
+    for _ in range(3):
+        pg.evaluate("[...document.querySelectorAll('.drop')].find(d=>VOCAB.some(v=>v.w[0]===d.textContent&&v.w[1]===document.querySelector('[data-q]').textContent)).dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}))")
+    assert ' 3' in pg.inner_text('[data-s]'), pg.inner_text('[data-s]')
+    pg.wait_for_selector('.play h1',timeout=60000); shot('17-het-game'); pg.evaluate("void playing.leave()")
+    pg.evaluate("GAMES[1].run()"); 
+    for _ in range(10): pg.locator('.play .opt').first.click(); pg.click('.play .foot .btn'); pg.wait_for_timeout(20)
+    pg.wait_for_selector('.play h1'); pg.evaluate("void playing.leave()"); pg.evaluate("GAMES[3].run()")
+    pg.evaluate("""async()=>{const c=[...document.querySelectorAll('.play .opt')],t=[];for(const x of c){if(x.classList.contains('y'))continue;x.click();const a=x.textContent;let done=false;for(const y of c){if(y===x||y.classList.contains('y'))continue;if(!x.classList.contains('sel')){x.click()}y.click();if(x.classList.contains('y')){done=true;break}await new Promise(r=>setTimeout(r,920))}}}"""); pg.wait_for_selector('.play h1'); pg.evaluate("void playing.leave()"); pg.evaluate("GAMES[2].run()"); pg.click('[data-y]'); shot('18-60-giay'); pg.evaluate("void playing.leave()")
+    pg.evaluate("tab='npc';render()"); shot('19-tro-chuyen'); pg.evaluate("P.bone=500;tab='me';render()"); pg.click('[data-b=glass]'); pg.evaluate('scrollTo(0,0)'); shot('20-ho-so',full_page=True)
+    # sao lưu, khôi phục, đăng nhập lại
+    pg.click('[data-a=bk]'); bk=pg.input_value('textarea >> nth=0'); pg.fill('textarea >> nth=1',bk); pg.click('[data-in]'); pg.click('.sheet .bad'); assert pg.evaluate('stats().units')==n
+    pg.click('[data-a=out]'); pg.fill('[name=p]','saimatkhau'); pg.click('form .btn'); pg.wait_for_function("document.querySelector('.err').textContent.includes('chưa đúng')")
+    pg.click('[data-go=re]'); pg.fill('[name=c]',code); pg.fill('[name=p]','moimoi99'); pg.click('form .btn'); pg.wait_for_selector('.tabs'); pg.reload(); pg.wait_for_selector('.tabs'); assert pg.evaluate('stats().units')==n and pg.evaluate("__back()")=='exit'
+    pg.evaluate("P.theme='dark';P.done={};P.wear='cap';tab='home';render()"); shot('21-toi'); pg.set_viewport_size(dict(width=320,height=640)); pg.evaluate("P.theme='light';P.tr='it';render()"); shot('22-man-nho')
+    ov=pg.evaluate("document.documentElement.scrollWidth>innerWidth"); assert not ov,'tràn ngang'
+    b.close()
+print('lỗi JS:',errs or 'không'); sys.exit(1 if errs else 0)

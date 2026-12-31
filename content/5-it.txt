@@ -1,0 +1,239 @@
+# it-1 | A2 | 🧍 | Họp stand-up hằng ngày | Daily stand-up
+V task = đầu việc = I finished two tasks yesterday. = Hôm qua tôi xong hai đầu việc.
+V blocker = vướng mắc = I have one blocker. = Tôi có một vướng mắc.
+V feature = tính năng = I'm working on the search feature. = Tôi đang làm tính năng tìm kiếm.
+V stuck = bị kẹt = I'm stuck on this error. = Tôi bị kẹt ở lỗi này.
+V ticket = phiếu công việc = I'll pick up a new ticket today. = Hôm nay tôi sẽ nhận phiếu mới.
+V almost done = gần xong = The login page is almost done. = Trang đăng nhập gần xong rồi.
+V waiting for = đang chờ = I'm waiting for the design. = Tôi đang chờ bản thiết kế.
+V team lead = trưởng nhóm = I'll ask the team lead. = Tôi sẽ hỏi trưởng nhóm.
+G Ba thì trong một báo cáo stand-up :: Hôm qua, dùng quá khứ đơn: Yesterday I fixed the login bug.//Hôm nay, dùng going to hoặc tiếp diễn: Today I'm going to write tests.//Vướng mắc, dùng hiện tại: I'm blocked by the API. I'm waiting for access.//Nói gọn trong 60 giây, không cần kể chi tiết kỹ thuật.
+Q Yesterday I ___ the payment page. | finished | finish | finishing > Yesterday dùng quá khứ đơn.
+Q Today I'm going to ___ some tests. | write | writing | wrote > Going to + nguyên mẫu.
+Q I'm blocked ___ the API team. | by | with | from > Bị chặn bởi: blocked by.
+Q I'm still waiting ___ the design. | for | to | on to > Wait for: chờ cái gì.
+S Yesterday I worked on the login page. = Hôm qua tôi làm trang đăng nhập.
+S I don't have any blockers. = Tôi không có vướng mắc nào.
+S I need some help with the database. = Tôi cần giúp về cơ sở dữ liệu.
+S It should be ready by tomorrow. = Chắc ngày mai là xong.
+D Priya 👩‍💻 | Priya điều hành stand-up sáng nay. Đến lượt bạn.
+N Good morning, everyone. What did you do yesterday? = Chào mọi người. Hôm qua bạn làm gì?
++ Yesterday I fixed the login bug and started the profile page.
+- Yesterday I fix the login bug. > Chuyện hôm qua: I fixed.
+N Nice work! What's the plan for today? = Tốt lắm! Hôm nay kế hoạch thế nào?
++ I'm going to finish the profile page and write some tests.
+- I going finish profile page. > Thiếu am và to: I'm going to finish the profile page.
+N Do you have any blockers? = Bạn có vướng mắc gì không?
++ Yes, one. I'm waiting for access to the test server.
+- Yes, I am blocker. > Bạn bị chặn: I'm blocked. Vật cản mới là blocker.
+N I'll ask DevOps right after this. Anything else? = Tôi sẽ hỏi DevOps ngay sau họp. Còn gì nữa không?
++ No, that's all from me. Thanks, Priya.
+- No, I am all. > Kết thúc lượt nói: That's all from me.
+R Stand-up notes
+T Tuesday, 9:15. Kevin finished the search feature, and it's ready for review. Today he's going to start the payment page. Mai fixed two small bugs yesterday. She is stuck because the test server is down. Priya will talk to the DevOps team this morning. Tom is on vacation until Thursday, so Kevin will answer client emails. The next release is on Friday.
+? What is ready for review? | The search feature | The payment page | The test server
+? Why is Mai stuck? | The server is down | She is on vacation | The design isn't ready
+? Who will answer client emails? | Kevin | Tom | Priya
+W Viết báo cáo stand-up: hôm qua, hôm nay, vướng mắc. | yesterday,today | Yesterday I finished the search page and fixed one bug. Today I'm going to write tests for it. I'm waiting for the new design, so I have one blocker.
+
+# it-2 | A2 | 🐛 | Báo lỗi (bug report) | Reporting a bug
+V bug = lỗi phần mềm = I found a bug in the app. = Tôi tìm thấy một lỗi trong ứng dụng.
+V crash = sập, văng = The app crashes when I log in. = Ứng dụng bị văng khi tôi đăng nhập.
+V expected = mong đợi = What was the expected result? = Kết quả mong đợi là gì?
+V reproduce = tái hiện lỗi = I can't reproduce the bug. = Tôi không tái hiện được lỗi.
+V screenshot = ảnh chụp màn hình = Can you send me a screenshot? = Gửi tôi ảnh chụp màn hình nhé?
+V click = nhấp = Click the button twice. = Nhấp nút hai lần.
+V error message = thông báo lỗi = What does the error message say? = Thông báo lỗi ghi gì?
+V version = phiên bản = Which version are you using? = Bạn đang dùng phiên bản nào?
+G Câu với when và câu mệnh lệnh :: Mô tả lỗi: hiện tại đơn + when. The app crashes when I tap Save.//Các bước tái hiện: động từ nguyên mẫu đứng đầu. Open the app. Tap Login. Enter a wrong password.//Mong đợi và thực tế: It should show an error, but it closes instead.
+Q The page ___ when I click Save. | freezes | freeze | freezing > The page là số ít: freezes.
+Q ___ the app and tap "Login". | Open | Opening | To open > Viết các bước bằng động từ nguyên mẫu.
+Q It ___ show a message, but nothing happens. | should | must to | has > Điều đáng lẽ xảy ra: should.
+Q The button ___ work on Android 14. | doesn't | don't | isn't > The button số ít: doesn't.
+S The app crashes every time I open it. = Ứng dụng văng mỗi lần tôi mở.
+S It works on my machine. = Trên máy tôi nó chạy.
+S What steps did you follow? = Bạn đã làm theo những bước nào?
+S It only happens on older phones. = Chỉ xảy ra trên điện thoại cũ.
+D Alex 🧑‍🔬 | Alex là tester. Bạn là lập trình viên và cần hỏi rõ về lỗi.
+N Hey, I found a bug on the checkout page. = Này, tôi tìm thấy lỗi ở trang thanh toán.
++ Thanks for reporting it. What happens exactly?
+- It works on my machine. Bye. > Câu này là trò đùa kinh điển của dân IT. Hãy hỏi thêm chi tiết.
+N The page freezes when I tap "Pay". = Trang bị đơ khi tôi nhấn "Pay".
++ Does it happen every time, or only sometimes?
+- Is it happen every time? > Động từ thường dùng Does: Does it happen every time?
+N Only when the cart is empty. = Chỉ khi giỏ hàng trống.
++ I see. Could you send me a screenshot and the app version?
+- I see. Send. > Nói rõ cần gì và lịch sự: Could you send me...?
+N Sure. It's version 2.4. How serious is it? = Được. Phiên bản 2.4. Có nghiêm trọng không?
++ It's not urgent, but it should be fixed before the release.
+- It's not urgent, but it should fix before the release. > Lỗi được sửa, dùng bị động: should be fixed.
+R Bug report 482
+T Title: App closes when the password is empty. Version: 3.1 on iPhone 13. Steps: Open the app. Tap "Log in". Leave the password empty. Tap "Continue". Expected result: The app should show the message "Please enter your password." Actual result: The app closes without any message. It happens every time on iPhone, but it doesn't happen on Android. A video is attached. Priority: high.
+? When does the app close? | When there is no password | When the password is wrong | When the video starts
+? Where does the bug happen? | Only on iPhone | Only on Android | On all phones
+? What should the app do? | Show a message | Close | Send an email
+W Viết báo lỗi ngắn: bước làm, mong đợi, thực tế. | should,when | The app freezes when I upload a photo. Open the profile page, tap the camera icon and choose a large photo. The app should show the new picture, but it stops responding.
+
+# it-3 | B1 | 🔍 | Review code | Code review
+V pull request = yêu cầu gộp code = I opened a pull request. = Tôi đã mở một pull request.
+V merge = gộp = Can we merge this today? = Hôm nay mình gộp cái này được không?
+V suggest = gợi ý = I suggest using a shorter name. = Tôi gợi ý dùng tên ngắn hơn.
+V refactor = tái cấu trúc = Let's refactor this function. = Hãy tái cấu trúc hàm này.
+V approve = duyệt = She approved my changes. = Cô ấy đã duyệt thay đổi của tôi.
+V branch = nhánh = Please create a new branch. = Hãy tạo nhánh mới.
+V confusing = khó hiểu = This name is a bit confusing. = Tên này hơi khó hiểu.
+V edge case = trường hợp biên = Did you test the edge cases? = Bạn đã kiểm thử các trường hợp biên chưa?
+G Góp ý lịch sự trong review :: Hỏi thay vì ra lệnh: Could we rename this? What do you think about splitting it?//suggest + V-ing: I suggest adding a test (không nói "I suggest you to add").//Tiền tố hay dùng: nit = góp ý nhỏ, không bắt buộc; LGTM = looks good to me.//Bình luận về code, đừng nhắm vào người: "This function is hard to read", không phải "You write bad code".
+Q I suggest ___ a unit test here. | adding | to add | add > Suggest + V-ing.
+Q What do you think about ___ this function? | splitting | split | to split > Sau giới từ about dùng V-ing.
+Q This code could ___ simpler. | be | is | being > Sau could là nguyên mẫu: be.
+Q "Nit" means the comment is ___. | minor | urgent | wrong > Nit là góp ý nhỏ, không bắt buộc sửa.
+S Looks good to me. = Tôi thấy ổn.
+S Could you add a comment here? = Bạn thêm chú thích ở đây được không?
+S I've fixed everything you mentioned. = Tôi đã sửa hết những gì bạn nêu.
+S Can you walk me through this part? = Bạn giải thích từng bước phần này cho tôi nhé?
+D Sofia 👩‍💻 | Sofia đang review pull request của bạn.
+N Hi! I looked at your pull request. Nice work overall. = Chào! Tôi xem pull request của bạn rồi. Nhìn chung tốt đấy.
++ Thanks for the quick review! Is there anything I should change?
+- Of course it's nice. > Cảm ơn người review và hỏi cần sửa gì sẽ chuyên nghiệp hơn.
+N This function is 200 lines long. What do you think about splitting it? = Hàm này dài 200 dòng. Bạn nghĩ sao nếu tách ra?
++ Good point. I'll split it into three smaller functions.
+- I suggest you to split it yourself. > Suggest + V-ing, và đây là code của bạn mà!
+N Great. Also, what happens if the list is empty? = Tốt. Với lại nếu danh sách rỗng thì sao?
++ I hadn't thought of that edge case. I'll add a check and a test.
+- It never happens, believe me. > Hãy ghi nhận trường hợp biên và bổ sung kiểm thử.
+N One small nit: "data2" is a bit confusing as a name. = Góp ý nhỏ: tên "data2" hơi khó hiểu.
++ You're right. How about "activeUsers"?
+- What about you don't look? > Đề xuất tên mới: How about "activeUsers"?
+N Much better! I'll approve it once that's done. = Hay hơn nhiều! Xong thì tôi duyệt.
++ Perfect. I'll let you know when it's ready to merge.
+- Perfect. I let you to know. > Let + người + nguyên mẫu: let you know.
+R How to review code kindly
+T A code review is a conversation, not an exam. Before you comment, try to understand what the author wanted to do. If something is unclear, ask a question: "Is there a reason we don't use the existing helper?" Sometimes there is a good one. Mark small suggestions with "nit" so the author knows they are optional. If you find a serious problem, explain why it matters, and suggest a solution. And don't forget to point out what was done well. Developers remember kind reviewers.
+? What should you do when something is unclear? | Ask a question | Reject the code | Rewrite it
+? What does "nit" tell the author? | The change is optional | The code is broken | The review is finished
+? What should you do with a serious problem? | Explain it and suggest a fix | Mark it as nit | Tell the manager
+W Viết 3 câu nhận xét cho pull request: khen, hỏi, gợi ý. | could,suggest | Nice work, the code is easy to follow. Could you explain why we need the second loop? I suggest adding a test for empty input.
+
+# it-4 | B1 | 📋 | Lấy yêu cầu từ khách | Client requirements
+V requirement = yêu cầu = Let's review the requirements. = Hãy xem lại các yêu cầu.
+V clarify = làm rõ = Could you clarify that point? = Bạn làm rõ điểm đó được không?
+V user = người dùng = How many users do you expect? = Bạn dự kiến có bao nhiêu người dùng?
+V scope = phạm vi = That's outside the scope. = Cái đó nằm ngoài phạm vi.
+V estimate = ước lượng = I'll send you an estimate. = Tôi sẽ gửi bạn bản ước lượng.
+V must-have = tính năng bắt buộc = Is this a must-have? = Cái này có bắt buộc không?
+V support = hỗ trợ = The app must support Vietnamese. = Ứng dụng phải hỗ trợ tiếng Việt.
+V phase = giai đoạn = We can do it in phase two. = Ta có thể làm ở giai đoạn hai.
+G Hỏi gián tiếp để làm rõ :: Câu hỏi gián tiếp lịch sự hơn và không đảo ngữ: Could you tell me how many users you have? (không phải "how many users do you have").//Xác nhận lại: So, if I understand correctly, you need...//Từ chối khéo: That's possible, but it would take an extra two weeks.
+Q Could you tell me who ___? | the users are | are the users | is the users > Câu hỏi gián tiếp không đảo ngữ.
+Q If I understand ___, you need two languages. | correctly | correct | correction > Bổ nghĩa cho động từ dùng trạng từ.
+Q That's possible, but it ___ take longer. | would | will be | is > Đề cập khả năng: would + nguyên mẫu.
+Q Do you know when they ___ it? | need | do need | are need > Không đảo ngữ, động từ thường.
+S Who is going to use this app? = Ai sẽ dùng ứng dụng này?
+S Let me repeat that to make sure I got it. = Để tôi nhắc lại cho chắc là tôi hiểu đúng.
+S Which feature is the most important to you? = Với bạn tính năng nào quan trọng nhất?
+S I'll get back to you by Wednesday. = Tôi sẽ phản hồi trước thứ Tư.
+D Mr. Collins 👨‍💼 | Ông Collins muốn làm app cho chuỗi phòng gym. Bạn đại diện đội phát triển.
+N We need an app for our gyms, and we need it fast. = Chúng tôi cần app cho chuỗi phòng gym, và cần gấp.
++ Sure. Could you tell me who is going to use it?
+- Could you tell me who is it going to use? > Câu hỏi gián tiếp giữ trật tự thường.
+N Our members. They should be able to book classes. = Hội viên của chúng tôi. Họ phải đặt được lớp.
++ Got it. Do they also need to pay in the app?
+- Got it. The end. > Hỏi tiếp để làm rõ phạm vi, ví dụ thanh toán.
+N Yes, and we also want video classes, chat, and a game. = Có, và chúng tôi muốn cả lớp video, chat và trò chơi.
++ Those are great ideas. Which of them are must-haves for the first version?
+- Impossible! Too many. > Thay vì từ chối, hãy cùng khách xếp ưu tiên.
+N Booking and payment, I guess. When can it be ready? = Chắc là đặt lớp và thanh toán. Khi nào xong?
++ I'll check with my team and send you an estimate by Wednesday.
+- Tomorrow, I promise! > Đừng hứa thời hạn khi chưa hỏi đội.
+N Sounds good. So what happens next? = Được. Vậy tiếp theo thế nào?
++ I'll send a summary today. Please correct me if I've missed anything.
+- Next is after now. > Nêu bước tiếp theo cụ thể: gửi bản tóm tắt.
+R From a project email
+T Hi all, thank you for joining the call. Here is what we agreed. The first version will include booking, payment, and a class calendar. Video classes and chat are outside the current scope, but we can discuss them for phase two. The app must work in English and Vietnamese. We still need to clarify one point: can members cancel a class for free, and if so, how late? Please reply by Friday so that we can finish the estimate.
+? Which feature is in the first version? | A class calendar | Chat | Video classes
+? What is still unclear? | The rule for canceling | The languages | The payment method
+? Why is Friday important? | To finish the estimate | The app will launch | The next call is then
+W Viết email tóm tắt yêu cầu của khách và hỏi 1 câu làm rõ. | need,could you | Hi Mr. Collins, thank you for the call today. You need an app where members can book classes and pay online. Could you tell me how many members you have? I will send you an estimate by Wednesday.
+
+# it-5 | B1 | 🚨 | Sự cố, triển khai | Incidents and deployment
+V deploy = triển khai = We deploy every Thursday. = Chúng tôi triển khai mỗi thứ Năm.
+V outage = sự cố ngừng dịch vụ = The outage lasted two hours. = Sự cố kéo dài hai tiếng.
+V server = máy chủ = The server is not responding. = Máy chủ không phản hồi.
+V roll back = quay lại bản cũ = We rolled back the update. = Chúng tôi đã quay lại bản trước.
+V root cause = nguyên nhân gốc = We found the root cause. = Chúng tôi đã tìm ra nguyên nhân gốc.
+V monitor = theo dõi = We're monitoring the system. = Chúng tôi đang theo dõi hệ thống.
+V backup = bản sao lưu = Do we have a backup? = Ta có bản sao lưu không?
+V downtime = thời gian ngừng hoạt động = There will be no downtime. = Sẽ không có gián đoạn.
+G Hiện tại hoàn thành để cập nhật tình hình :: Việc vừa xong, kết quả còn liên quan: We've found the problem. The team has restarted the server.//Đang làm: We're testing the fix now.//Chưa xong: We haven't found the cause yet.//Khi viết báo cáo sự cố, dùng bị động để không đổ lỗi: The wrong file was deployed.
+Q We ___ the root cause. It's a database issue. | have found | are find | founding > Vừa tìm ra, còn liên quan: have found.
+Q We haven't fixed it ___. | yet | already | still > Câu phủ định "chưa" dùng yet ở cuối.
+Q The update ___ rolled back at 2 p.m. | was | has | did > Có mốc 2 p.m. và bị động: was rolled back.
+Q The site has been down ___ ten o'clock. | since | for | from > Mốc thời gian dùng since.
+S The website is down right now. = Trang web đang sập.
+S We're looking into it. = Chúng tôi đang tìm hiểu.
+S Everything is back to normal. = Mọi thứ đã trở lại bình thường.
+S I'll keep you posted. = Tôi sẽ cập nhật cho bạn.
+D Rachel 👩‍🚒 | 2 giờ sáng, trang web sập. Rachel, trưởng nhóm trực, gọi cho bạn.
+N The site is down! What do we know so far? = Trang web sập rồi! Ta biết được gì rồi?
++ It's been down since 1:50. The database isn't responding.
+- It's down for 1:50. > Mốc thời gian: since 1:50.
+N Did anything change tonight? = Tối nay có thay đổi gì không?
++ Yes, we deployed an update at 1:45.
+- Yes, we have deployed at 1:45. > Có mốc giờ thì dùng quá khứ đơn: we deployed.
+N That's probably it. What do you suggest? = Chắc là do nó. Bạn đề xuất gì?
++ I suggest rolling back now and finding the root cause later.
+- I suggest sleep. > Nghe hấp dẫn, nhưng hãy đề xuất: rolling back.
+N Do it. How long will it take? = Làm đi. Mất bao lâu?
++ About five minutes. I'll keep you posted.
+- About five minutes. I'll post you. > "Cập nhật cho bạn": I'll keep you posted.
+N ... OK, I can see the site again! = ... OK, tôi thấy trang web lại rồi!
++ Great. I'll monitor it for an hour and write a report tomorrow.
+- Great. It was your fault. > Báo cáo sự cố tập trung vào nguyên nhân, không đổ lỗi.
+R Incident report
+T On March 9, our website was down for 35 minutes. The outage started at 1:50 a.m., five minutes after an update was deployed. The update contained a slow database query that blocked other requests. The team rolled back the change at 2:20, and the service returned to normal at 2:25. No customer data was lost. To prevent this, all database changes will be tested with a full-size copy of our data. We have also added an alert that warns us within one minute.
+? What caused the outage? | A slow query in an update | A broken cable | Too many customers
+? How was the problem solved? | The change was rolled back | A new server was bought | The data was deleted
+? What will be different now? | Better testing | Fewer updates | More staff at night
+W Viết thông báo sự cố cho khách hàng: chuyện gì, đang làm gì, khi nào cập nhật. | we,update | Our website is currently down. We have found the problem, and our team is working on a fix. We're sorry for the trouble. We will send another update in thirty minutes.
+
+# it-6 | B1 | 🎯 | Phỏng vấn IT | Tech interviews
+V developer = lập trình viên = I'm a backend developer. = Tôi là lập trình viên backend.
+V framework = khung phát triển = Which framework do you prefer? = Bạn thích khung nào hơn?
+V database = cơ sở dữ liệu = We moved to a new database. = Chúng tôi chuyển sang cơ sở dữ liệu mới.
+V solve = giải quyết = How did you solve it? = Bạn giải quyết thế nào?
+V performance = hiệu năng = I improved the app's performance. = Tôi đã cải thiện hiệu năng ứng dụng.
+V trade-off = sự đánh đổi = There's always a trade-off. = Lúc nào cũng có sự đánh đổi.
+V approach = cách tiếp cận = My approach was simple. = Cách làm của tôi đơn giản.
+V maintain = bảo trì = This code is hard to maintain. = Code này khó bảo trì.
+G Kể dự án theo STAR :: Situation (bối cảnh), Task (nhiệm vụ), Action (việc BẠN làm), Result (kết quả).//Dùng quá khứ đơn và nói "I" cho việc của mình: The app was slow. I had to fix it. I added a cache. Pages loaded twice as fast.//Suy nghĩ thành tiếng: Let me think out loud. First, I would...//Không biết thì nói: I haven't used it, but I've worked with something similar.
+Q I ___ a cache, and the app became faster. | added | have add | adding > Kể việc đã làm: quá khứ đơn.
+Q The page loaded twice as ___. | fast | faster | fastest > As + tính từ/trạng từ gốc: twice as fast.
+Q I haven't used Go, but I ___ with Rust. | have worked | work ever | am worked > Trải nghiệm: have worked.
+Q First, I ___ check the logs. | would | was | had > Tình huống giả định: I would check.
+S Let me think out loud for a moment. = Để tôi nói ra suy nghĩ một chút.
+S I've never used it, but I learn quickly. = Tôi chưa dùng bao giờ nhưng tôi học nhanh.
+S I was the only backend developer on the team. = Tôi là lập trình viên backend duy nhất trong nhóm.
+S What does your team work on? = Nhóm của bạn làm về gì?
+D Daniel 🧑‍💻 | Phỏng vấn online với Daniel, trưởng nhóm kỹ thuật một công ty ở Austin.
+N Welcome! Can you tell me about a project you're proud of? = Chào mừng! Kể tôi nghe một dự án bạn tự hào nhé?
++ Sure. Last year, I built a booking system that handles ten thousand users a day.
+- Sure. I very proud of many project. > I'm very proud of... và nên kể một dự án cụ thể.
+N Nice. What was the hardest part? = Hay đấy. Phần khó nhất là gì?
++ The search was slow, so I had to redesign the database.
+- The search was slow, so I must redesigned. > Bắt buộc trong quá khứ: had to redesign.
+N What was the result? = Kết quả thế nào?
++ Searches became five times faster, and customer complaints dropped.
+- The result is good result. > Đưa con số cụ thể: five times faster.
+N Have you ever used Kubernetes? = Bạn dùng Kubernetes bao giờ chưa?
++ Not in production, but I've used Docker for two years and I'm learning it now.
+- Yes, I know everything. > Trung thực kèm kinh nghiệm liên quan sẽ thuyết phục hơn.
+N Good answer. Any questions for me? = Trả lời tốt. Bạn hỏi gì tôi không?
++ Yes. How do you usually handle code reviews on your team?
+- Yes. What does your company do? > Nên tìm hiểu công ty trước, hỏi sâu hơn về cách làm việc.
+R Thinking out loud
+T In a technical interview, the final answer is only part of the score. Interviewers want to see how you think. Before writing any code, repeat the problem in your own words and ask about the limits: How big is the input? Can it be empty? Then describe a simple approach first, even if it's slow, and explain how you would improve it. If you get stuck, say what you have tried. A silent candidate with a perfect solution is often rated lower than one who communicates clearly.
+? What do interviewers want to see? | How you think | How fast you type | Your certificates
+? What should you do first? | Repeat the problem and ask questions | Write code at once | Give the perfect solution
+? What should you do if you get stuck? | Explain what you have tried | Stay silent | End the interview
+W Kể một dự án theo STAR trong 4 câu. | was,I | Our online store was very slow on weekends. I had to find the reason in one week. I checked the logs and added a cache for product pages. As a result, pages loaded three times faster and sales increased.

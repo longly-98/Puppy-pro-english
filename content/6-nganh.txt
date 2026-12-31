@@ -1,0 +1,327 @@
+# ht-1 | A2 | 🛎️ | Lễ tân: nhận phòng | Hotel check-in
+V reservation = đặt phòng = Do you have a reservation? = Quý khách có đặt phòng trước không?
+V check in = nhận phòng = You can check in at two. = Quý khách có thể nhận phòng lúc hai giờ.
+V floor = tầng = Your room is on the fifth floor. = Phòng của quý khách ở tầng năm.
+V key card = thẻ phòng = Here is your key card. = Đây là thẻ phòng của quý khách.
+V elevator = thang máy = The elevator is on your left. = Thang máy ở bên trái quý khách.
+V include = bao gồm = Breakfast is included. = Giá đã gồm bữa sáng.
+V guest = khách = The guest is waiting. = Khách đang đợi.
+V deposit = tiền đặt cọc = We need a small deposit. = Chúng tôi cần một khoản đặt cọc nhỏ.
+G May I, Could you, Would you like trong phục vụ :: Xin phép: May I see your passport, please?//Nhờ khách: Could you sign here, please?//Mời: Would you like some help with your bags?//Tránh "You must..." hoặc "Give me...". Thêm sir / ma'am khi cần trang trọng.
+Q ___ I see your passport, please? | May | Do | Am > May I...? là cách xin phép lịch sự.
+Q Would you like ___ a wake-up call? | to have | have | having > Would you like + to V.
+Q Breakfast is served ___ 6:30 ___ 10. | from / to | in / to | at / on > Từ... đến...: from... to...
+Q Your room is ___ the third floor. | on | in | at > Tầng dùng on.
+S Welcome to our hotel. = Chào mừng quý khách đến khách sạn.
+S May I have your name, please? = Cho tôi xin tên quý khách ạ?
+S The Wi-Fi password is on the card. = Mật khẩu Wi-Fi ghi trên thẻ.
+S Please let us know if you need anything. = Cần gì xin quý khách cứ báo.
+D Mrs. Brown 👵 | Bạn là lễ tân. Bà Brown vừa đến sau chuyến bay dài.
+N Hello. I have a reservation under the name Brown. = Xin chào. Tôi có đặt phòng tên Brown.
++ Welcome, Mrs. Brown. May I see your passport, please?
+- Give me your passport. > Quá cộc với khách: May I see your passport, please?
+N Here it is. I'm so tired. Is my room ready? = Đây. Tôi mệt quá. Phòng xong chưa?
++ Yes, it is. You're in room 508, on the fifth floor.
+- Yes, you are 508. > Khách ở phòng 508: You're in room 508.
+N Is breakfast included? = Có bao gồm bữa sáng không?
++ Yes, it is. It's served from six thirty to ten in the restaurant.
+- Yes, breakfast is eating at six. > Bữa sáng được phục vụ: is served.
+N Lovely. My bags are quite heavy. = Tuyệt. Hành lý của tôi khá nặng.
++ Would you like some help with them?
+- Yes, they are heavy. > Khách đang ngỏ ý nhờ. Hãy đề nghị giúp.
+N Yes, please. You're very kind. = Vâng, cảm ơn. Cậu tốt quá.
++ My pleasure. Enjoy your stay with us!
+- My pleasure. Go away safely! > Chúc khách: Enjoy your stay!
+R Guest information
+T Welcome to the Riverside Hotel! Check-in is from 2 p.m., and check-out is before noon. Breakfast is served on the ground floor from 6:30 to 10. The pool on the roof is open until 9 p.m., and towels are free. If you need a taxi or a tour, please call the front desk by pressing 0. Smoking is not allowed in the rooms. We hope you enjoy your stay!
+? When should guests leave the room on the last day? | Before noon | Before 2 p.m. | At 10 a.m.
+? Where is the pool? | On the roof | On the ground floor | Next to the front desk
+? How can guests order a taxi? | Press 0 | Go outside | Send an email
+W Viết tin nhắn chào khách: giờ nhận phòng, bữa sáng, Wi-Fi. | welcome,you | Welcome to our hotel! You can check in from two o'clock. Breakfast is included and is served from six thirty to ten. The Wi-Fi password is on your key card.
+
+# ht-2 | B1 | 🏝️ | Hướng dẫn tour, xử lý khách phàn nàn | Tours and guest problems
+V tour guide = hướng dẫn viên = Our tour guide is very friendly. = Hướng dẫn viên của chúng tôi rất thân thiện.
+V local = địa phương = You should try the local food. = Bạn nên thử món địa phương.
+V traditional = truyền thống = This is a traditional dress. = Đây là trang phục truyền thống.
+V temple = đền, chùa = The temple was built in 1070. = Ngôi đền được xây năm 1070.
+V entrance fee = phí vào cửa = The entrance fee is two dollars. = Phí vào cửa là hai đô.
+V souvenir = quà lưu niệm = Where can I buy souvenirs? = Tôi mua quà lưu niệm ở đâu?
+V convenient = thuận tiện = The location is very convenient. = Vị trí rất thuận tiện.
+V immediately = ngay lập tức = I'll send someone immediately. = Tôi sẽ cho người đến ngay.
+G Xử lý phàn nàn theo LAST :: Listen (lắng nghe), Apologize (xin lỗi), Solve (giải quyết), Thank (cảm ơn).//I'm so sorry about that. → I'll send someone right away. → Thank you for letting us know.//Giới thiệu di tích dùng bị động quá khứ: It was built in... It was used as...
+Q The temple ___ built in 1070. | was | is | has > Công trình được xây trong quá khứ: was built.
+Q I'm sorry ___ the noise. | about | of | with > Sorry about + danh từ.
+Q Thank you for ___ us know. | letting | let | to let > Sau giới từ for dùng V-ing.
+Q It's ___ to visit in the morning. | better | more better | best than > Better là đủ.
+S Please follow me and watch your step. = Mời theo tôi và cẩn thận bước chân.
+S We'll meet back here at eleven thirty. = Ta tập trung lại đây lúc 11 rưỡi.
+S I'm so sorry about that. = Tôi rất xin lỗi về việc đó.
+S I'll take care of it right away. = Tôi sẽ lo việc đó ngay.
+D Mr. Hughes 😤 | Ông Hughes gọi xuống quầy lễ tân. Ông đang bực.
+N The air conditioner in my room is not working! It's so hot! = Máy lạnh phòng tôi không chạy! Nóng quá!
++ I'm so sorry about that, Mr. Hughes. I'll send someone up right away.
+- Really? Open the window. > Theo LAST: xin lỗi trước, rồi giải quyết.
+N How long will that take? I need to sleep. = Mất bao lâu? Tôi cần ngủ.
++ He'll be there in ten minutes. If it can't be fixed, we'll move you to another room.
+- I don't know. > Đưa mốc thời gian và phương án dự phòng.
+N Fine. By the way, I also want to visit a temple tomorrow. = Được. À, mai tôi cũng muốn thăm một ngôi đền.
++ I recommend the Temple of Literature. It was built almost a thousand years ago.
+- I recommend you going Temple of Literature. It built long ago. > I recommend + địa điểm, và was built.
+N What's the best time to go? = Đi lúc nào thì tốt nhất?
++ Early in the morning, before it gets hot and crowded.
+- At the hottest time. > Hãy gợi ý lúc mát và vắng.
+N All right. You've been very helpful. = Được rồi. Cậu giúp được nhiều lắm.
++ Thank you for your patience, Mr. Hughes. Sleep well!
+- Finally! > Bước cuối của LAST là Thank: cảm ơn khách.
+R The Old Quarter walk
+T Our walk starts at the lake at eight in the morning, before the streets get busy. Each street in the Old Quarter was named after the product that was sold there: silk, paper, or silver. We'll stop at a family workshop where traditional masks are still made by hand. After that, you'll try egg coffee, which was invented in the 1940s when milk was hard to find. Please wear comfortable shoes and keep your bag in front of you. The tour ends at eleven near the market.
+? How did the streets get their names? | From the products sold there | From famous people | From the lake
+? Why was egg coffee invented? | There wasn't enough milk | Eggs were expensive | Tourists asked for it
+? What should visitors wear? | Comfortable shoes | A mask | Traditional clothes
+W Giới thiệu một địa điểm du lịch cho khách trong 3–4 câu. | was,you should | Hoi An is an old town in central Vietnam. It was an important port hundreds of years ago. You should walk around in the evening because the lanterns are beautiful. Don't forget to try the local noodles.
+
+# lg-1 | A2 | 📦 | Giao nhận hàng | Shipping basics
+V shipment = lô hàng = Your shipment is ready. = Lô hàng của bạn đã sẵn sàng.
+V warehouse = kho hàng = The boxes are in the warehouse. = Các thùng hàng ở trong kho.
+V container = thùng công-ten-nơ = We need two containers. = Chúng tôi cần hai công-ten-nơ.
+V invoice = hóa đơn thương mại = Please send me the invoice. = Vui lòng gửi tôi hóa đơn.
+V deliver = giao hàng = We deliver on weekdays. = Chúng tôi giao hàng ngày thường.
+V quantity = số lượng = Please check the quantity. = Vui lòng kiểm tra số lượng.
+V weight = trọng lượng = What's the total weight? = Tổng trọng lượng là bao nhiêu?
+V port = cảng = The ship arrived at the port. = Tàu đã cập cảng.
+G Giới từ thời gian và số lượng :: by Friday = muộn nhất là thứ Sáu. until Friday = kéo dài đến thứ Sáu. on Friday = vào thứ Sáu.//How many + đếm được: How many boxes? How much + không đếm được: How much space?//ETA = estimated time of arrival (giờ đến dự kiến).
+Q We need the goods ___ Friday at the latest. | by | until | in > Hạn chót dùng by.
+Q How ___ boxes are there? | many | much | any > Boxes đếm được: How many.
+Q The ship will arrive ___ June 5. | on | in | at > Ngày cụ thể dùng on.
+Q The warehouse is open ___ 6 p.m. | until | by | on > Kéo dài đến: until.
+S When will the shipment arrive? = Khi nào lô hàng đến?
+S Can you track my order? = Bạn tra giúp đơn hàng của tôi được không?
+S Two boxes are missing. = Thiếu hai thùng.
+S The truck will leave at seven. = Xe tải sẽ đi lúc bảy giờ.
+D Hans 👷 | Hans quản lý kho ở Rotterdam. Anh gọi hỏi về lô hàng của bạn.
+N Hi, this is Hans. I'm calling about shipment 77. = Chào, tôi là Hans. Tôi gọi về lô hàng 77.
++ Hi, Hans. How can I help you with it?
+- Hi, I am Hans. > Hans là người gọi mà! Hãy hỏi mình giúp được gì.
+N When will it arrive at our port? = Khi nào hàng đến cảng của chúng tôi?
++ It left Hai Phong yesterday. The ETA is June 28.
+- It leave Hai Phong yesterday. > Hôm qua: It left.
+N OK. How many boxes are there? = OK. Có bao nhiêu thùng?
++ There are 240 boxes in one container.
+- Have 240 box. > There are 240 boxes.
+N We need the invoice before it arrives. = Chúng tôi cần hóa đơn trước khi hàng đến.
++ No problem. I'll email it to you by the end of the day.
+- No problem. I'll email it until the end of the day. > Hạn chót dùng by, không dùng until.
+N Perfect. Thanks for your quick help! = Tuyệt. Cảm ơn bạn hỗ trợ nhanh!
++ You're welcome. I'll let you know if anything changes.
+- You welcome. > Thiếu 're: You're welcome.
+R Delivery update
+T Dear customer, your order of 50 office chairs left our warehouse in Dong Nai this morning. The total weight is 600 kilograms, and the goods are packed in 25 boxes. The truck will arrive at your office on Thursday between 9 and 11 a.m. Please check the quantity before you sign the delivery form. If a box is damaged, take a photo and call our driver team at once. The invoice is attached to this email.
+? How many boxes are there? | 25 | 50 | 600
+? What should the customer do before signing? | Check the quantity | Pay the driver | Call the warehouse
+? What if a box is damaged? | Take a photo and call | Send it back | Open it
+W Viết email báo khách: hàng đã gửi, ngày đến, số thùng. | shipment,arrive | Dear Mr. Hans, your shipment left Hai Phong port yesterday. There are 240 boxes in one container. It will arrive on June 28. Please find the invoice attached.
+
+# lg-2 | B1 | 🚢 | Trễ hàng, hải quan | Delays and customs
+V customs = hải quan = The goods are held at customs. = Hàng bị giữ ở hải quan.
+V freight = cước, hàng vận chuyển = Air freight is more expensive. = Cước hàng không đắt hơn.
+V supplier = nhà cung cấp = Our supplier is in Thailand. = Nhà cung cấp của chúng tôi ở Thái Lan.
+V document = chứng từ = One document is missing. = Thiếu một chứng từ.
+V damaged = hư hỏng = Some goods were damaged. = Một số hàng bị hư hỏng.
+V insurance = bảo hiểm = Insurance covers the damage. = Bảo hiểm chi trả thiệt hại.
+V import = nhập khẩu = We import machines from Germany. = Chúng tôi nhập máy từ Đức.
+V in advance = trước = Please book two weeks in advance. = Vui lòng đặt trước hai tuần.
+G Nêu nguyên nhân và kết quả :: because + câu: because the port was closed. because of / due to + danh từ: due to bad weather.//so (nên), as a result (kết quả là).//Báo tin xấu: nêu tin + lý do + giải pháp. Unfortunately, the shipment is delayed due to a storm. We've booked another ship.
+Q The ship is late ___ the storm. | because of | because | so > Trước danh từ dùng because of.
+Q The delay was ___ to a missing document. | due | cause | because > Cụm: due to.
+Q One box was missing, ___ we contacted the port. | so | because | due to > Kết quả: so.
+Q The goods ___ held at customs since Monday. | have been | are | were been > Since Monday: have been held.
+S Unfortunately, there has been a delay. = Rất tiếc, đã có sự chậm trễ.
+S Which documents do you need? = Bạn cần những chứng từ nào?
+S We can send part of the order by air. = Chúng tôi có thể gửi một phần đơn bằng đường hàng không.
+S We'll cover the extra cost. = Chúng tôi sẽ chịu chi phí phát sinh.
+D Karen 👩‍💼 | Hàng của Karen kẹt ở hải quan. Bạn phải gọi báo tin.
+N Hi! Please tell me my shipment is on time. = Chào! Làm ơn nói với tôi là hàng đến đúng hạn đi.
++ Unfortunately, it has been held at customs due to a missing document.
+- It's late because of missing. > Because of cần danh từ rõ: a missing document.
+N Oh no. How long will the delay be? = Ôi không. Trễ bao lâu?
++ We expect three to four days once we send the right form.
+- Maybe forever. > Đưa ước tính cụ thể để khách lên kế hoạch.
+N But my store opens on Monday! What can we do? = Nhưng thứ Hai cửa hàng tôi khai trương! Làm sao đây?
++ We could send fifty units by air so that you have stock for the opening.
+- Open it on Friday. > Hãy đề xuất cách giải quyết phía bạn làm được.
+N That helps. Who will pay for that? = Vậy thì đỡ. Ai trả khoản đó?
++ It was our mistake, so we'll cover the extra cost.
+- It was our mistake, so you pay. > Lỗi bên mình thì nên nhận chi phí.
+N I appreciate that. Please keep me updated. = Tôi rất cảm kích. Cập nhật cho tôi nhé.
++ Of course. I'll call you tomorrow morning with the flight number.
+- Of course. I'll update you out. > Keep you updated, hoặc nói rõ: I'll call you tomorrow.
+R Why shipments get stuck
+T When a shipment is held at customs, the reason is usually simple: the paperwork doesn't match the goods. The invoice says 200 units, but there are 210 in the container. Or the description is too general, such as "parts" instead of "bicycle brakes." To avoid delays, check every number twice and use clear descriptions. Send documents to your customs agent at least a week in advance. It's also wise to buy insurance, because even perfect paperwork can't stop a storm.
+? What is the usual reason for delays? | Paperwork that doesn't match | Bad weather | Slow ships
+? Which description is better? | "Bicycle brakes" | "Parts" | "Goods"
+? Why buy insurance? | Some problems can't be prevented | Customs requires it | It is cheap
+W Viết email báo khách hàng bị trễ: lý do và giải pháp. | due to,we | Dear Karen, unfortunately, your shipment is delayed due to a missing document. We have already sent the correct form to customs. We can send fifty units by air at our cost. I will update you tomorrow.
+
+# kt-1 | A2 | 🧮 | Kế toán căn bản | Accounting basics
+V account = tài khoản = Which account should I use? = Tôi nên dùng tài khoản nào?
+V payment = khoản thanh toán = We received your payment. = Chúng tôi đã nhận thanh toán của bạn.
+V expense = chi phí = Travel is our biggest expense. = Đi lại là chi phí lớn nhất của chúng tôi.
+V profit = lợi nhuận = The profit was small this month. = Tháng này lợi nhuận ít.
+V tax = thuế = Does the price include tax? = Giá đã gồm thuế chưa?
+V due = đến hạn = The payment is due on Friday. = Khoản thanh toán đến hạn vào thứ Sáu.
+V total = tổng cộng = The total is 950 dollars. = Tổng cộng là 950 đô.
+V monthly = hằng tháng = I write the monthly report. = Tôi viết báo cáo hằng tháng.
+G Đọc số tiền, phần trăm :: $1,250 = one thousand two hundred fifty dollars. $4.75 = four seventy-five hoặc four dollars and seventy-five cents.//Tiếng Anh dùng dấu phẩy cho hàng nghìn, dấu chấm cho số lẻ, ngược với Việt Nam: 1,250.50.//15% = fifteen percent (không thêm s). 2 triệu = two million (không thêm s).
+Q $2,000,000 is two ___ dollars. | million | millions | billion > Sau số đếm cụ thể, million không thêm s.
+Q The invoice is due ___ May 10. | on | in | at > Ngày cụ thể dùng on.
+Q How much ___ the total cost? | is | are | does > The total cost số ít: is.
+Q We ___ your payment yesterday. | received | receive | have received > Yesterday: quá khứ đơn.
+S Could you send me the receipt? = Bạn gửi tôi biên lai được không?
+S The numbers don't match. = Các con số không khớp.
+S We haven't received the payment yet. = Chúng tôi chưa nhận được thanh toán.
+S I'll check it and get back to you. = Tôi sẽ kiểm tra rồi báo lại bạn.
+D Nina 👩‍💼 | Nina ở phòng mua hàng hỏi bạn, kế toán, về một khoản thanh toán.
+N Hi! Did we pay the invoice from GreenPaper? = Chào! Mình thanh toán hóa đơn của GreenPaper chưa?
++ Let me check. No, not yet. It's due on Friday.
+- Let me check. No, it dues Friday. > Due là tính từ: It's due on Friday.
+N OK. How much is it? = OK. Bao nhiêu tiền?
++ It's one thousand two hundred fifty dollars, including tax.
+- It's one point two five zero dollars. > Dấu phẩy trong 1,250 là hàng nghìn, không phải số lẻ.
+N Hmm, I think the price should be lower. = Hmm, tôi nghĩ giá phải thấp hơn.
++ Could you send me the order? I'll compare the numbers.
+- You think wrong. > Hãy đề nghị đối chiếu số liệu.
+N Sure, I'll email it now. = Được, tôi gửi email ngay.
++ Thanks. If the numbers don't match, I'll call the supplier.
+- Thanks. If the numbers don't same, I call. > Số không khớp: don't match.
+N Great, thank you so much! = Tuyệt, cảm ơn bạn nhiều!
++ No problem. I'll get back to you this afternoon.
+- No problem. I'll get your back. > "Báo lại bạn" là get back to you.
+R A payment reminder
+T Dear Mr. Ford, this is a friendly reminder about invoice 3306. The total is $2,480, including tax, and it was due on April 15. We haven't received your payment yet. Maybe the invoice was lost, so I have attached a copy. You can pay by bank transfer or by card. If you have already paid, please ignore this message. If you have any questions, call our office between 8 and 5. Best regards, Hanh
+? What is the message about? | A late payment | A new price | A lost card
+? What is attached? | A copy of the invoice | A receipt | A contract
+? What should Mr. Ford do if he has paid? | Ignore the message | Call the bank | Pay again
+W Viết email nhắc thanh toán lịch sự: số hóa đơn, số tiền, hạn. | invoice,due | Dear Ms. Lee, this is a reminder about invoice 512. The total is $900, and it was due on May 2. Could you please check it? Thank you.
+
+# kt-2 | B1 | 📈 | Báo cáo tài chính | Financial reporting
+V revenue = doanh thu = Revenue grew by eight percent. = Doanh thu tăng tám phần trăm.
+V quarter = quý = We had a strong first quarter. = Quý một của chúng tôi rất tốt.
+V forecast = dự báo = The forecast looks positive. = Dự báo có vẻ tích cực.
+V loss = khoản lỗ = The company made a loss. = Công ty bị lỗ.
+V cash flow = dòng tiền = Cash flow is a problem. = Dòng tiền đang là vấn đề.
+V audit = kiểm toán = The audit starts next week. = Tuần sau bắt đầu kiểm toán.
+V reduce = cắt giảm = We need to reduce costs. = Chúng ta cần cắt giảm chi phí.
+V steady = ổn định = Sales remained steady. = Doanh số giữ ổn định.
+G Mô tả xu hướng :: Động từ: rise/rose, grow/grew, fall/fell, drop/dropped, remain steady.//Mức độ: slightly (nhẹ), steadily (đều), sharply (mạnh). Costs rose sharply.//by = chênh bao nhiêu: rose by 5%. to = lên đến: rose to $2 million. from... to...: rose from 10 to 12.
+Q Sales rose ___ 10%, from 100 to 110. | by | to | at > Mức chênh lệch dùng by.
+Q Costs fell ___ last month. | sharply | sharp | sharper > Bổ nghĩa cho động từ dùng trạng từ.
+Q Revenue ___ from $1 million to $2 million last year. | grew | grown | growed > Grow → grew.
+Q Profit increased ___ $50,000 in May, up from $40,000. | to | by | of > Con số cuối cùng dùng to.
+S Revenue was higher than we expected. = Doanh thu cao hơn chúng tôi dự kiến.
+S Costs went up because of higher rent. = Chi phí tăng vì tiền thuê cao hơn.
+S Let me explain the main changes. = Để tôi giải thích các thay đổi chính.
+S We're on track to reach our target. = Chúng ta đang đúng tiến độ đạt mục tiêu.
+D Mr. Grant 🧓 | Giám đốc Grant hỏi bạn về kết quả quý trước buổi họp.
+N Give me the short version. How was the quarter? = Nói ngắn gọn thôi. Quý vừa rồi thế nào?
++ Revenue grew by eight percent, but profit fell slightly.
+- Revenue grew to eight percent. > Mức tăng dùng by: grew by eight percent.
+N Why did profit fall if we sold more? = Sao bán nhiều hơn mà lợi nhuận giảm?
++ Mainly because shipping costs rose sharply in February.
+- Mainly because shipping costs rose sharp. > Trạng từ: sharply.
+N How sharply are we talking? = Tăng mạnh cỡ nào?
++ They went from forty thousand to sixty thousand dollars.
+- Very very sharp. > Sếp cần con số: from... to...
+N That's a lot. What do you recommend? = Nhiều đấy. Bạn đề xuất gì?
++ We could compare three new suppliers and reduce the cost by next quarter.
+- I recommend to panic. > Recommend + V-ing, và đừng hoảng!
+N Good. Will we still reach our yearly target? = Tốt. Ta vẫn đạt mục tiêu năm chứ?
++ Yes, we're on track, as long as sales remain steady.
+- Yes, we are on the train. > "Đúng tiến độ" là on track.
+R Third-quarter summary
+T Revenue rose from $4.0 million to $4.6 million in the third quarter, mainly thanks to our new online store. Operating costs remained steady, except for marketing, which increased by 12 percent. As a result, profit reached $700,000, the highest figure in two years. However, cash flow is still a concern, because several large customers pay after 90 days. We recommend offering a small discount to customers who pay within 30 days. The forecast for the fourth quarter is positive.
+? Why did revenue grow? | The new online store | Lower costs | A discount
+? Which cost went up? | Marketing | Rent | Shipping
+? What is the solution for cash flow? | Reward customers who pay early | Close the store | Borrow money
+W Mô tả kết quả kinh doanh tháng này trong 3 câu, có xu hướng và lý do. | by,because | Revenue grew by five percent this month because we opened a new store. Costs rose slightly. Overall, profit remained steady, and we are on track to reach our target.
+
+# bh-1 | A2 | 🎧 | Chăm sóc khách hàng | Customer support
+V customer = khách hàng = The customer is waiting on line two. = Khách đang đợi ở đường dây số hai.
+V discount = giảm giá = We offer a ten percent discount. = Chúng tôi giảm giá mười phần trăm.
+V product = sản phẩm = This product is new. = Sản phẩm này mới.
+V return = trả lại = You can return it within 30 days. = Bạn có thể trả lại trong vòng 30 ngày.
+V free = miễn phí = Delivery is free today. = Hôm nay miễn phí giao hàng.
+V password = mật khẩu = I forgot my password. = Tôi quên mật khẩu.
+V email address = địa chỉ email = Can you spell your email address? = Bạn đánh vần địa chỉ email được không?
+V patience = sự kiên nhẫn = Thank you for your patience. = Cảm ơn bạn đã kiên nhẫn chờ.
+G Câu lịch sự và câu xử lý tình huống :: Chưa nghe rõ: Sorry, could you repeat that? (không nói "What?").//Cần thời gian: Just a moment, please. Let me check that for you.//Không làm được: I'm afraid we can't do that, but we can...//Dùng "I'm afraid" để báo tin không vui một cách nhẹ nhàng.
+Q Let me ___ that for you. | check | to check | checking > Let me + nguyên mẫu.
+Q I'm ___ it's out of stock. | afraid | scared | fear > "Rất tiếc là": I'm afraid.
+Q Could you ___ your name, please? | spell | spelling | to spell > Could + nguyên mẫu.
+Q You can return it ___ 30 days. | within | until | since > Trong vòng: within.
+S How can I help you today? = Hôm nay tôi giúp gì được cho bạn?
+S Just a moment, please. = Xin chờ một chút.
+S I'm afraid it's out of stock. = Rất tiếc, hàng đã hết.
+S Is there anything else I can help you with? = Tôi còn giúp gì được bạn nữa không?
+D Betty 👩‍🦳 | Betty không rành công nghệ. Bà gọi vì không đăng nhập được.
+N Hello? My account doesn't work! = A lô? Tài khoản của tôi không vào được!
++ I'm sorry to hear that. May I have your name, please?
+- What? > Xin lỗi và hỏi thông tin: May I have your name, please?
+N It's Betty Wilson. I think I forgot my password. = Tôi là Betty Wilson. Chắc tôi quên mật khẩu.
++ No problem, Mrs. Wilson. Let me help you with that.
+- Oh, you forgot again? > Tránh làm khách thấy ngại.
+N Oh, thank you, dear. What do I do? = Ôi, cảm ơn cháu. Tôi làm gì đây?
++ First, tap "Forgot password". Then type your email address.
+- First, you tapping forgot. > Hướng dẫn bằng nguyên mẫu: tap, type.
+N I did it! But there's no email. = Tôi làm rồi! Nhưng không thấy email.
++ It can take a minute. Could you also check your spam folder?
+- Wait more. > Giải thích và gợi ý: Could you also check...?
+N There it is! You're wonderful! = Nó đây rồi! Cháu giỏi quá!
++ I'm happy to help. Is there anything else I can do for you?
+- Yes, I'm wonderful. > Vui đấy, nhưng hãy hỏi khách còn cần gì không.
+R Return policy
+T You can return most products within 30 days. The item must be clean and in its original box, and you need the receipt. We don't accept returns on food or underwear. Send your request in the app, and we will email you a free shipping label. After we receive the item, we will return your money in five days. If the product was broken when it arrived, you don't have to send it back. Just send us a photo.
+? What do you need for a return? | The receipt | A photo | A phone call
+? Which item can't be returned? | Food | Shoes | A phone
+? What should you do with a product that arrived broken? | Send a photo | Send it back | Fix it
+W Trả lời khách hỏi mua món đã hết hàng: xin lỗi, khi nào có, gợi ý khác. | sorry,you | Hi Anna, thank you for your message. I'm sorry, but this bag is out of stock. We will have more next week. Would you like to see a similar one in blue?
+
+# bh-2 | B1 | 💰 | Bán hàng, marketing | Sales and marketing
+V campaign = chiến dịch = Our campaign starts on Monday. = Chiến dịch của chúng ta bắt đầu thứ Hai.
+V target = mục tiêu, nhắm đến = We target young parents. = Chúng tôi nhắm đến các cha mẹ trẻ.
+V benefit = lợi ích = What's the main benefit? = Lợi ích chính là gì?
+V brand = thương hiệu = It's a well-known brand. = Đó là một thương hiệu nổi tiếng.
+V trial = dùng thử = Start your free trial today. = Bắt đầu dùng thử miễn phí hôm nay.
+V compete = cạnh tranh = We can't compete on price. = Chúng tôi không cạnh tranh về giá được.
+V launch = ra mắt = We launched the app in June. = Chúng tôi ra mắt ứng dụng vào tháng Sáu.
+V customer review = đánh giá của khách = Customer reviews build trust. = Đánh giá của khách tạo niềm tin.
+G Nói về lợi ích: so that, help, make :: help + người + động từ nguyên mẫu: It helps you save time.//make + người + tính từ hoặc động từ: It makes work easier.//so that + câu: We send reminders so that you never forget.//Bán hàng tốt là nói lợi ích (you save an hour) chứ không chỉ tính năng (it has a timer).
+Q This app helps you ___ money. | save | saving | saved > Help + người + nguyên mẫu.
+Q It makes your work ___. | easier | easily | to easy > Make + tân ngữ + tính từ.
+Q We offer a free trial ___ you can test it. | so that | because of | despite > Mục đích: so that.
+Q We should focus ___ young customers. | on | in | at > Focus on.
+S What problem are you trying to solve? = Bạn đang cố giải quyết vấn đề gì?
+S It saves our customers two hours a day. = Nó giúp khách hàng tiết kiệm hai tiếng mỗi ngày.
+S Would you like to try it for free? = Bạn muốn dùng thử miễn phí không?
+S I understand. When would be a better time? = Tôi hiểu. Lúc nào thì tiện hơn ạ?
+D Ms. Rivera 👩‍🍳 | Cô Rivera có ba quán cà phê. Bạn giới thiệu phần mềm xếp ca làm.
+N I only have five minutes. What are you selling? = Tôi chỉ có năm phút. Anh/chị bán gì?
++ Thanks for your time. May I ask how you plan your staff schedule now?
+- Our software has 200 features! > Hỏi về nhu cầu của khách trước khi kể tính năng.
+N On paper. It takes me hours every Sunday. = Trên giấy. Chủ nhật nào cũng mất hàng giờ.
++ That sounds tiring. Our app helps you do it in about ten minutes.
+- Our app helps you doing it. > Help + người + nguyên mẫu: helps you do it.
+N Hmm. But my staff aren't good with technology. = Hmm. Nhưng nhân viên tôi không rành công nghệ.
++ I understand. That's why we made it very simple. They just get a message with their hours.
+- They should learn. > Ghi nhận lo ngại rồi trả lời bằng lợi ích.
+N And the price? = Còn giá?
++ It's thirty dollars a month per store, and the first month is free.
+- It's cheap, don't worry. > Nói giá rõ ràng tạo niềm tin hơn.
+N I need to think about it. = Tôi cần suy nghĩ thêm.
++ Of course. Would you like to start the free trial so that you can test it this Sunday?
+- Think fast! > Tránh gây áp lực. Hãy mời dùng thử.
+R Selling the hole
+T There's an old saying in marketing: people don't want a drill, they want a hole in the wall. In other words, customers care about results, not machines. Compare two ads for the same headphones. The first says, "40-hour battery." The second says, "Fly from Hanoi to New York and back without charging." The feature is the same, but the second ad makes you see your own life with the product. Before you launch a campaign, ask one question: how does this make our customer's day better?
+? What do customers really want? | A result | A machine | A low price
+? Why is the second ad better? | It shows a real-life benefit | It's shorter | It gives more numbers
+? What should you ask before a campaign? | How the product improves the customer's day | How much it costs | Who the competitors are
+W Viết quảng cáo 3 câu cho một sản phẩm, nói về lợi ích. | you,help | Tired of cold coffee? Our cup keeps your drink hot for six hours, so you can enjoy it all morning. It will help you slow down on busy days. Try it free for thirty days!

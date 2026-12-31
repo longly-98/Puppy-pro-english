@@ -1,0 +1,8 @@
+android/build/
+android/keys/
+dist/
+ios/build/
+ios/*.xcodeproj
+ios/Info.plist
+__pycache__/
+.DS_Store

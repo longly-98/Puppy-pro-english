@@ -1,0 +1,163 @@
+# b2-1 | B2 | 🤝 | Họp và thương lượng | Meetings and negotiation
+V agenda = nội dung cuộc họp = Let's go over the agenda. = Hãy điểm qua nội dung cuộc họp.
+V propose = đề xuất = I'd like to propose a different plan. = Tôi muốn đề xuất một kế hoạch khác.
+V compromise = thỏa hiệp = We reached a compromise. = Chúng tôi đã đi đến thỏa hiệp.
+V priority = ưu tiên = Quality is our top priority. = Chất lượng là ưu tiên số một.
+V budget = ngân sách = That's outside our budget. = Khoản đó vượt ngân sách của chúng tôi.
+V concern = mối lo ngại = I have a concern about the timeline. = Tôi lo về tiến độ.
+V flexible = linh hoạt = We can be flexible on price. = Chúng tôi có thể linh hoạt về giá.
+V follow up = theo dõi, liên hệ lại = I'll follow up by email. = Tôi sẽ liên hệ lại qua email.
+G Nói giảm nhẹ và đề nghị có điều kiện :: Người Mỹ hay làm mềm lời phản đối: I'm not sure that would work. I see your point, but...//Đề nghị có điều kiện: If you could lower the price, we would order more.//Cũng dùng as long as (miễn là), provided that (với điều kiện): We can agree as long as the date doesn't change.
+Q If you ___ deliver by May, we would sign today. | could | can | will > Đề nghị mềm: If you could..., we would...
+Q We can accept that ___ the quality stays the same. | as long as | as far as | so that > As long as nghĩa là miễn là.
+Q I see your ___, but I'm a little worried about the cost. | point | view point | eye > Cụm cố định: I see your point.
+Q Would you mind ___ that again? | explaining | to explain | explain > Would you mind + V-ing.
+S Could we go back to the first point? = Ta quay lại ý đầu tiên được không?
+S Let me make sure I understand you correctly. = Để tôi chắc là mình hiểu đúng ý bạn.
+S That's a fair point, but it might take too long. = Ý đó hợp lý, nhưng có thể mất nhiều thời gian quá.
+S Let's agree on the next steps. = Hãy thống nhất các bước tiếp theo.
+D Victor 🧑‍💼 | Victor là nhà cung cấp. Bạn muốn giá tốt hơn mà vẫn giữ quan hệ.
+N We can offer you the full order at nine dollars a unit. = Chúng tôi có thể chào cả đơn giá chín đô một chiếc.
++ Thanks, Victor. I appreciate that, but it's a little above our budget.
+- Too expensive. Lower it. > Quá thẳng. Cảm ơn trước rồi nêu vấn đề về ngân sách.
+N I understand. What price did you have in mind? = Tôi hiểu. Bạn nghĩ mức giá nào?
++ If you could do eight dollars, we'd be able to order twenty percent more.
+- If you will do eight dollars, we order more. > Đề nghị mềm: If you could..., we'd...
+N Eight is difficult. Our costs have gone up this year. = Tám thì khó. Chi phí năm nay của chúng tôi tăng.
++ I see your point. Could we meet in the middle at eight fifty?
+- That's your problem. > Thừa nhận khó khăn của họ rồi đề xuất mức ở giữa.
+N That might work, as long as you pay within thirty days. = Có thể được, miễn là bạn thanh toán trong ba mươi ngày.
++ That sounds reasonable. Let me confirm with my finance team.
+- OK, I promise everything. > Đừng hứa vội. Xin xác nhận nội bộ là cách an toàn.
+N Of course. Shall we talk again on Thursday? = Tất nhiên. Thứ Năm nói chuyện tiếp nhé?
++ Thursday works. I'll follow up with a short summary by email today.
+- Thursday works. I will follow you home. > Liên hệ lại là follow up, không phải follow you!
+R Silence is a tool
+T In a negotiation, most people talk too much. They name a price, get nervous, and immediately explain or lower it before the other side has even answered. Experienced negotiators do the opposite: they make a clear offer and then stop talking. The silence can feel uncomfortable, but it gives the other person time to think and often encourages them to respond with useful information. The same idea works when you listen. If you wait two seconds after someone finishes, they'll frequently add the detail that really matters.
+? What mistake do many people make? | They lower the price too soon | They never name a price | They listen too much
+? Why is silence useful? | The other side may share more | It shows anger | It ends the meeting
+? What should you do after someone finishes speaking? | Wait a moment | Answer at once | Change the topic
+W Viết email tóm tắt cuộc họp: 2 điều đã thống nhất và 1 việc tiếp theo. | agreed,will | Hi Victor, thank you for your time today. We agreed on a price of $8.50 and payment within thirty days. I will confirm the final quantity with my finance team by Thursday. Please let me know if I missed anything.
+
+# b2-2 | B2 | 📊 | Thuyết trình | Giving presentations
+V audience = khán giả = Know your audience. = Hãy hiểu khán giả của bạn.
+V overview = tổng quan = Let me give you a quick overview. = Để tôi trình bày tổng quan nhanh.
+V increase = tăng = Sales increased by ten percent. = Doanh số tăng mười phần trăm.
+V decrease = giảm = Costs decreased last year. = Chi phí năm ngoái giảm.
+V significant = đáng kể = We saw a significant change. = Chúng tôi thấy một thay đổi đáng kể.
+V however = tuy nhiên = However, there is one problem. = Tuy nhiên, có một vấn đề.
+V therefore = vì vậy = Therefore, we need more staff. = Vì vậy, chúng ta cần thêm người.
+V conclusion = kết luận = In conclusion, the plan is working. = Tóm lại, kế hoạch đang hiệu quả.
+G Mệnh đề quan hệ và từ nối :: who (người), which/that (vật), where (nơi chốn) để ghép hai câu: This is the tool that saves us time.//Lỗi hay gặp là lặp chủ ngữ: không nói "The man who he called me".//Từ nối: however (tuy nhiên), therefore (vì vậy), in addition (ngoài ra). Không dùng although và but trong cùng một câu!
+Q The customers ___ use the app are mostly young. | who | which | where > Customers là người, dùng who.
+Q Although it was expensive, ___ it was worth it. | (không thêm gì) | but | so > Đã có although thì không dùng but.
+Q This is the chart ___ shows our growth. | that | who | what > Vật dùng that hoặc which.
+Q Costs went up. ___, profits fell. | As a result | However | Although > Kết quả: As a result.
+S Today I'd like to talk about three things. = Hôm nay tôi muốn nói về ba điều.
+S As you can see from this chart, sales went up. = Như bạn thấy trên biểu đồ này, doanh số đã tăng.
+S I'll come back to that question at the end. = Tôi sẽ quay lại câu hỏi đó ở phần cuối.
+S That brings me to my next point. = Điều đó dẫn tới ý tiếp theo của tôi.
+D Linda 👩‍🏫 | Bạn vừa trình bày xong kết quả quý. Linda đặt câu hỏi.
+N Thanks, that was clear. Why did sales go up in March? = Cảm ơn, rất rõ. Vì sao doanh số tháng Ba tăng?
++ Good question. The main reason was the campaign that we launched in February.
+- Because we are the best. > Hãy đưa một lý do cụ thể.
+N I see. But the chart also shows fewer new customers. = Tôi hiểu. Nhưng biểu đồ cũng cho thấy khách mới ít hơn.
++ That's right. However, the customers who stayed spent more.
+- Although fewer customers, but spent more. > Không dùng although với but.
+N Interesting. Do you expect that to continue? = Thú vị đấy. Bạn nghĩ điều đó có tiếp tục không?
++ It's hard to say for sure, but the early numbers look promising.
+- Yes, one hundred percent sure forever. > Với dự đoán, nên nói thận trọng.
+N What would you do with a bigger budget? = Có ngân sách lớn hơn thì bạn sẽ làm gì?
++ I'd invest in customer support, which is our biggest weakness right now.
+- I will buy a car. > Hãy trả lời theo hướng công việc.
+N Makes sense. Could you send me the slides? = Hợp lý. Gửi tôi bản trình bày nhé?
++ Absolutely. I'll send them right after this meeting.
+- Absolutely not. > Absolutely nghĩa là chắc chắn rồi, thêm not thì thành từ chối thẳng.
+R One idea per slide
+T A slide that contains ten bullet points is not a slide; it's a document. When people see a lot of text, they start reading, and when they are reading, they stop listening to you. Therefore, good presenters limit each slide to a single idea. They put the message in the title, use one chart or picture that supports it, and keep the details for a handout. In addition, they practice out loud, which is the only way to find sentences that look fine on paper but are hard to say.
+? Why is too much text a problem? | People read instead of listening | It takes time to write | It looks expensive
+? What should the title contain? | The main message | The date | The speaker's name
+? Why practice out loud? | To find sentences that are hard to say | To speak louder | To remember the chart
+W Viết phần mở đầu bài thuyết trình 3–4 câu: chào, chủ đề, cấu trúc. | today,first | Good morning, everyone, and thank you for coming. Today I'd like to talk about how we can improve customer service. First, I'll give you a quick overview of the problem. Then I'll present two solutions, and finally we'll have time for questions.
+
+# b2-3 | B2 | 📰 | Tin tức, thuật lại lời | News and reported speech
+V according to = theo (nguồn) = According to the report, prices fell. = Theo báo cáo, giá đã giảm.
+V claim = khẳng định, cho rằng = They claim it's completely safe. = Họ cho rằng nó hoàn toàn an toàn.
+V evidence = bằng chứng = There's no evidence for that. = Không có bằng chứng cho điều đó.
+V source = nguồn = Always check the source. = Luôn kiểm tra nguồn tin.
+V issue = vấn đề = Housing is a serious issue. = Nhà ở là một vấn đề nghiêm trọng.
+V affect = ảnh hưởng đến = How does this affect you? = Việc này ảnh hưởng đến bạn thế nào?
+V increasingly = ngày càng = Work is increasingly remote. = Công việc ngày càng làm từ xa nhiều.
+V convince = thuyết phục = You've convinced me. = Bạn thuyết phục được tôi rồi.
+G Câu tường thuật :: Thuật lại lời người khác thì thường lùi thì: "I am tired" → She said (that) she was tired.//"I will call" → He said he would call.//Câu hỏi thuật lại không đảo ngữ: He asked where I lived (không phải "where did I live").//say + điều gì; tell + người + điều gì: She told me..., She said that...
+Q She said she ___ busy. | was | is being | be > Lùi thì: am → was.
+Q He ___ me that the store was closed. | told | said | spoke > Có người nghe (me) ngay sau thì dùng told.
+Q They asked me where I ___. | worked | did work | do work > Câu hỏi tường thuật không đảo ngữ.
+Q He said he ___ send it later. | would | will to | can to > Will lùi thành would.
+S I read that remote work is increasing. = Tôi đọc thấy làm việc từ xa đang tăng.
+S I'm not convinced that's true. = Tôi chưa tin điều đó là đúng.
+S It depends on how you look at it. = Còn tùy cách bạn nhìn nhận.
+S She told me that the meeting had been canceled. = Cô ấy bảo tôi cuộc họp đã bị hủy.
+D Olivia 👩‍💻 | Olivia gửi bạn một tin gây sốc cô ấy thấy trên mạng.
+N Did you see this? It says coffee will disappear in five years! = Bạn thấy chưa? Bảo là năm năm nữa cà phê biến mất!
++ Really? Where did you read that?
+- You are wrong. > Hỏi nguồn trước khi phản bác sẽ dễ nghe hơn.
+N A friend posted it. She said scientists had proved it. = Một người bạn đăng. Cô ấy nói các nhà khoa học đã chứng minh.
++ Did she say which scientists? I'd like to check the source.
+- Did she said which scientists? > Sau did là nguyên mẫu: Did she say.
+N Hmm, no. But it does sound possible, doesn't it? = Ừm, không. Nhưng nghe cũng có lý mà nhỉ?
++ Partly. I read that the weather is affecting farms, but "disappear" seems too strong.
+- No, it sounds. > Nêu phần bạn đồng ý, rồi nói phần còn nghi ngờ.
+N So you think the title is exaggerated? = Vậy bạn nghĩ tiêu đề phóng đại?
++ Probably. Titles like that are written to get clicks.
+- Probably. Titles write themselves. > Tiêu đề được viết ra: are written (bị động).
+N Good point. I'll read the article before I share it. = Có lý. Tôi sẽ đọc bài trước khi chia sẻ.
++ Good idea. Send me the link if you find the original study.
+- Good idea. Send to me it. > Send me the link hoặc send it to me.
+R The four-day week
+T Several companies have tested a four-day work week, and many of them reported that their employees were happier and just as productive. Supporters claim that people waste less time when they have less of it. Critics, however, say the idea doesn't suit every industry. A hospital or a restaurant can't simply close on Fridays. One manager told a local newspaper that her team had loved the change, but that customers had complained about slower replies. The evidence so far is encouraging, but it's far from complete.
+? What did many companies report? | Happier workers with the same results | Lower salaries | Fewer customers
+? What do critics say? | It doesn't fit every industry | It costs too much | Workers dislike it
+? What did customers complain about? | Slower replies | Higher prices | Bad products
+W Thuật lại một cuộc nói chuyện gần đây bằng 3 câu, dùng said/told. | said,told | Yesterday my friend told me that she had found a new job. She said that the salary was lower, but the work was more interesting. I said I was happy for her.
+
+# b2-4 | B2 | 💬 | Góp ý, chuyện khó nói | Feedback and hard conversations
+V feedback = góp ý, phản hồi = Can I give you some feedback? = Tôi góp ý với bạn chút được không?
+V honest = thành thật = Thank you for being honest. = Cảm ơn bạn đã thẳng thắn.
+V misunderstanding = hiểu lầm = I think there's been a misunderstanding. = Tôi nghĩ có sự hiểu lầm.
+V handle = xử lý = You handled it well. = Bạn xử lý việc đó tốt.
+V avoid = tránh = Let's avoid this next time. = Lần sau hãy tránh chuyện này.
+V support = hỗ trợ = How can I support you? = Tôi có thể hỗ trợ bạn thế nào?
+V upset = buồn, bực = I didn't mean to upset you. = Tôi không cố ý làm bạn buồn.
+V appreciate = trân trọng = I appreciate your patience. = Tôi rất trân trọng sự kiên nhẫn của bạn.
+G should have, could have, would have :: Nói về quá khứ đã lỡ: should have + V3 = đáng lẽ nên. I should have called you.//could have + V3 = đã có thể (nhưng không). You could have asked me.//Khi góp ý, nói "I" thay vì "You": "I felt confused" dễ nghe hơn "You confused me".//Nói nhanh nghe như "should've", "could've". Không viết "should of".
+Q I'm sorry. I ___ told you earlier. | should have | should of | must > Đáng lẽ nên: should have + V3.
+Q You could have ___ me for help. | asked | ask | asking > Could have + V3.
+Q We ___ have left so late. We missed the train. | shouldn't | couldn't | mustn't > Đáng lẽ không nên.
+Q I didn't mean ___ rude. | to be | being | be > Mean + to V: có ý định.
+S Do you have a minute to talk? = Bạn có rảnh nói chuyện một chút không?
+S I should have told you sooner. = Đáng lẽ tôi nên nói với bạn sớm hơn.
+S I can see why you're upset. = Tôi hiểu vì sao bạn buồn.
+S What could we do differently next time? = Lần sau mình có thể làm khác đi thế nào?
+D Marcus 🧑‍🔧 | Đồng nghiệp Marcus gửi báo cáo muộn hai lần. Bạn cần nói chuyện với anh ấy.
+N Hey, you wanted to talk? = Này, bạn muốn nói chuyện à?
++ Yes, thanks for making time. It's about the last two reports.
+- Yes. You are always late! > Tránh always và you. Nêu sự việc cụ thể trước.
+N Oh. Yeah, they were a bit late. I'm sorry about that. = À. Ừ, hơi muộn một chút. Tôi xin lỗi.
++ I appreciate that. When they're late, I can't finish my part on time. Is everything OK?
+- You should has told me. > Should have, không phải should has.
+N Honestly, I've had too much work since Amy left. = Thật ra từ khi Amy nghỉ, tôi quá tải.
++ I didn't know that. I should have asked you earlier.
+- I should asked you earlier. > Should have + V3: should have asked.
+N It's fine. I could have said something too. = Không sao. Tôi cũng đáng ra nên lên tiếng.
++ What if we split the report? I could take the data section.
+- That's life. Work harder. > Đề xuất một cách hỗ trợ cụ thể sẽ hiệu quả hơn.
+N That would really help. Thank you. = Vậy thì đỡ quá. Cảm ơn bạn.
++ Great. Let's check in next Friday and see how it's going.
+- Great. Let's check in to the hotel. > "Check in" ở đây là cập nhật tình hình với nhau.
+R Feedback that works
+T "Good job" feels nice, but it teaches nothing. Useful feedback describes a specific action and its effect: "You called the client before they noticed the problem, and that kept their trust." The same structure works for criticism. Instead of saying, "You're careless," you could say, "There were three wrong numbers in the table, so I had to redo it." The first sentence attacks a person; the second describes something that can be fixed. Finally, ask a question. People are far more likely to change when the solution is partly their own.
+? What is wrong with "Good job"? | It isn't specific | It's rude | It's too long
+? What should criticism describe? | An action and its effect | A person's character | The company's rules
+? Why should you end with a question? | People follow ideas they helped create | It saves time | It sounds formal
+W Viết lời góp ý 3–4 câu cho đồng nghiệp: điều tốt, điều cần sửa, đề xuất. | could,next time | I really liked how clear your slides were. The meeting ran twenty minutes over, so some people had to leave early. Next time, we could send the details before the meeting. I'm happy to help you prepare.

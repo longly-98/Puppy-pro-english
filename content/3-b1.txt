@@ -1,0 +1,199 @@
+# b1-1 | B1 | 💼 | Phỏng vấn xin việc | Job interviews
+V experience = kinh nghiệm = I have three years of experience. = Tôi có ba năm kinh nghiệm.
+V responsible for = chịu trách nhiệm = I was responsible for sales. = Tôi phụ trách mảng bán hàng.
+V strength = điểm mạnh = What are your strengths? = Điểm mạnh của bạn là gì?
+V improve = cải thiện = I want to improve my skills. = Tôi muốn nâng cao kỹ năng.
+V challenge = thử thách = I'm looking for a new challenge. = Tôi đang tìm một thử thách mới.
+V deadline = hạn chót = I always meet my deadlines. = Tôi luôn hoàn thành đúng hạn.
+V salary = lương = What are your salary expectations? = Bạn mong muốn mức lương bao nhiêu?
+V apply = ứng tuyển = Why did you apply for this job? = Vì sao bạn ứng tuyển công việc này?
+G Hiện tại hoàn thành và quá khứ đơn :: have/has + V3: trải nghiệm, hoặc việc kéo dài đến bây giờ. I've worked here for three years (vẫn đang làm).//Quá khứ đơn: việc đã kết thúc, có mốc thời gian. I worked there in 2022.//for + khoảng thời gian (for two years); since + mốc bắt đầu (since 2023).//Không nói "I have worked there in 2022".
+Q I ___ here since 2023. | have worked | worked | am working > Từ 2023 đến nay: hiện tại hoàn thành.
+Q I ___ my last job in March. | left | have left | leave > Có mốc in March: quá khứ đơn.
+Q She has been a manager ___ five years. | for | since | from > Khoảng thời gian dùng for.
+Q Have you ever ___ a team? | led | lead | leaded > Lead → led → led.
+S Tell me a little about yourself. = Hãy giới thiệu đôi chút về bản thân.
+S I'm good at working under pressure. = Tôi làm việc tốt khi chịu áp lực.
+S I've worked with customers from many countries. = Tôi từng làm việc với khách từ nhiều nước.
+S When can you start? = Khi nào bạn có thể bắt đầu?
+D Ms. Turner 👩‍💼 | Bạn phỏng vấn vị trí nhân viên văn phòng với cô Turner.
+N Thanks for coming in. Could you tell me about yourself? = Cảm ơn bạn đã đến. Bạn giới thiệu về mình nhé?
++ Sure. I've worked in customer service for three years, and I enjoy solving problems.
+- Sure. I'm single and I like sleeping. > Nhà tuyển dụng muốn nghe về kinh nghiệm và kỹ năng.
+- Sure. I work in customer service since three years. > Dùng have worked... for three years.
+N What did you like most about your last job? = Bạn thích nhất điều gì ở công việc trước?
++ I liked helping people, and I learned a lot from my team.
+- Nothing. My boss was terrible. > Tránh nói xấu công ty cũ khi phỏng vấn.
+N Can you give me an example of a challenge you faced? = Cho tôi ví dụ về một khó khăn bạn từng gặp?
++ Once we lost a big order. I called the customer, apologized, and found a solution in one day.
+- I never have any challenge. > Câu trả lời này thiếu thuyết phục. Hãy kể tình huống, việc bạn làm và kết quả.
+N Impressive. Do you have any questions for me? = Ấn tượng đấy. Bạn có câu hỏi nào cho tôi không?
++ Yes. What does a typical day look like in this role?
+- No, I don't care. > Luôn chuẩn bị ít nhất một câu hỏi về công việc.
+R Five minutes early
+T Interviewers often decide how they feel about you in the first few minutes, so small things matter. Arrive five minutes early, but not thirty. Learn the interviewer's name and use it once or twice. When you talk about your experience, tell a short story: what the problem was, what you did, and how it ended. If you don't understand a question, ask politely. Nobody has ever lost a job because they said, "Could you repeat that, please?"
+? How early should you arrive? | A few minutes | Half an hour | An hour
+? What is a good way to describe experience? | Tell a short story | List every job | Speak very fast
+? What should you do if you don't understand? | Ask them to repeat | Stay quiet | Change the topic
+W Viết đoạn giới thiệu bản thân 3–4 câu cho buổi phỏng vấn, có dùng "have worked" và "for/since". | have worked,for | My name is Thu, and I have worked in marketing for four years. I am responsible for social media at a small company. I'm good at writing and working with a team. Now I'm looking for a new challenge.
+
+# b1-2 | B1 | ☕ | Tán gẫu và nêu ý kiến | Small talk and opinions
+V actually = thật ra = Actually, I've never tried it. = Thật ra tôi chưa thử bao giờ.
+V agree = đồng ý = I totally agree with you. = Tôi hoàn toàn đồng ý với bạn.
+V opinion = ý kiến = In my opinion, it's too long. = Theo tôi thì nó dài quá.
+V recommend = giới thiệu, gợi ý = Can you recommend a good book? = Bạn giới thiệu cuốn sách hay được không?
+V guess = đoán = I guess you're right. = Chắc bạn nói đúng.
+V probably = có lẽ = It'll probably rain later. = Lát nữa có lẽ trời mưa.
+V depend on = tùy vào = It depends on the price. = Còn tùy vào giá.
+V catch up = hàn huyên, cập nhật tin nhau = Let's catch up over coffee. = Mình đi cà phê hàn huyên nhé.
+G Câu hỏi đuôi và cách đồng tình :: Câu hỏi đuôi để bắt chuyện: It's cold today, isn't it? You don't smoke, do you? Vế trước khẳng định thì đuôi phủ định và ngược lại.//Đồng tình: "I love it." → "So do I" hoặc "Me too."//"I don't like it." → "Neither do I" hoặc "Me neither."//agree là động từ: I agree, không nói "I am agree".
+Q It's a beautiful day, ___? | isn't it | is it | doesn't it > Vế trước khẳng định với is nên đuôi là isn't it.
+Q "I don't like horror movies." "Me ___." | neither | too | either so > Đồng tình với câu phủ định: Me neither.
+Q I ___ with you. | agree | am agree | agreeing > Agree là động từ, không cần am.
+Q You've been here before, ___ you? | haven't | don't | aren't > You've = you have nên đuôi là haven't.
+S What have you been up to lately? = Dạo này bạn thế nào, làm gì rồi?
+S That's a good point, but I'm not sure. = Ý hay đấy, nhưng tôi không chắc.
+S To be honest, I didn't like it. = Nói thật là tôi không thích.
+S It was great catching up with you. = Nói chuyện với bạn vui lắm.
+D Grace 👩‍🦱 | Bạn gặp Grace bên máy pha cà phê ở công ty.
+N Morning! This coffee machine is so slow, isn't it? = Chào! Máy pha cà phê này chậm ghê nhỉ?
++ Ha, it really is! I think it's older than me.
+- Yes, it isn't. > Đồng ý thì nói Yes, it is.
+N Right? So, did you see that new series everyone's talking about? = Đúng không? À, bạn xem bộ phim mới ai cũng nói chưa?
++ Actually, I haven't. Is it any good?
+- No. Goodbye. > Hãy giữ câu chuyện bằng một câu hỏi lại.
+N I loved it, but my husband thought it was boring. = Tôi mê luôn, còn chồng tôi thấy chán.
++ I guess it depends on your taste. What's it about?
+- Your husband is wrong. > Với chuyện sở thích, nói nhẹ hơn: It depends on your taste.
+N It's about a family that runs a bakery. You should try it! = Về một gia đình mở tiệm bánh. Bạn nên xem thử!
++ Sounds fun! I'll check it out this weekend.
+- I will check out it. > Đại từ đứng giữa: check it out.
+R Why small talk matters
+T Many people think small talk is a waste of time. After all, who really cares about the weather? But a chat about the rain or the weekend is not about information. It's a way of saying, "I'm friendly, and I have time for you." In the United States, people often make small talk with strangers in elevators and stores. Safe topics are food, travel, movies, and pets. It's better to avoid questions about age, salary, or politics when you don't know someone well.
+? What is the real purpose of small talk? | To show friendliness | To get information | To save time
+? Which topic is safe? | Pets | Salary | Politics
+? Where do Americans often make small talk? | In elevators | Only at home | Only at work
+W Bạn bè hỏi: "City life or country life?" Viết 3–4 câu nêu ý kiến và lý do. | because,think | I think city life is more exciting because there are more jobs and things to do. However, the countryside is quieter and healthier. It depends on your age. To be honest, I'd like to have a small house near a city.
+
+# b1-3 | B1 | 🛠️ | Phàn nàn, xử lý sự cố | Complaints and solutions
+V complain = phàn nàn = I'd like to complain about the noise. = Tôi muốn phàn nàn về tiếng ồn.
+V refund = hoàn tiền = Can I get a refund? = Tôi được hoàn tiền không?
+V broken = hỏng = The air conditioner is broken. = Máy lạnh bị hỏng.
+V replace = thay thế = We can replace it for free. = Chúng tôi có thể đổi miễn phí.
+V apologize = xin lỗi = We apologize for the mistake. = Chúng tôi xin lỗi vì sai sót.
+V manager = quản lý = May I speak to the manager? = Tôi nói chuyện với quản lý được không?
+V warranty = bảo hành = Is it still under warranty? = Nó còn bảo hành không?
+V fix = sửa = Can you fix it by tomorrow? = Trước ngày mai bạn sửa xong được không?
+G Câu bị động :: Khi người làm không quan trọng, hoặc để lịch sự (không đổ lỗi): be + V3.//Hiện tại: The room is cleaned daily. Quá khứ: My order was delivered late.//Tương lai: It will be fixed today.//"Bị/được" trong tiếng Việt thường thành câu bị động: My phone was stolen = điện thoại của tôi bị trộm.
+Q My package ___ last week. | was sent | sent | is send > Gói hàng được gửi: was sent.
+Q The room ___ every day. | is cleaned | cleans | is cleaning > Thói quen, bị động hiện tại.
+Q Your money will ___ within three days. | be returned | returned | return > Will + be + V3.
+Q My bike ___ stolen yesterday. | was | is | has > Yesterday nên dùng was.
+S There's a problem with my order. = Đơn hàng của tôi có vấn đề.
+S This isn't what I ordered. = Đây không phải món tôi đặt.
+S What can you do about it? = Bên bạn xử lý thế nào?
+S I appreciate your help. = Tôi rất cảm ơn sự giúp đỡ của bạn.
+D Carl 🧑‍💼 | Tai nghe bạn mua online bị hỏng. Bạn gọi cho Carl ở bộ phận chăm sóc khách hàng.
+N Thank you for calling SoundHub. How can I help? = Cảm ơn bạn đã gọi SoundHub. Tôi giúp gì được ạ?
++ Hi. I bought some headphones last week, but the left side doesn't work.
+- Your company is a joke! > Bắt đầu bằng vấn đề cụ thể thì được giúp nhanh hơn.
+N I'm sorry to hear that. Do you have your order number? = Tôi rất tiếc. Bạn có mã đơn hàng không?
++ Yes, it's 4-0-7-1-9.
+- Yes, I am order number 40719. > Nói "It's 40719" hoặc "My order number is 40719".
+N Thanks. Would you like a replacement or a refund? = Cảm ơn. Bạn muốn đổi hàng hay hoàn tiền?
++ I'd prefer a replacement, please. How long will it take?
+- I'd prefer replace. > Sau I'd prefer cần danh từ hoặc to V: a replacement.
+N It will be delivered in three to five days. = Hàng sẽ được giao trong ba đến năm ngày.
++ That's fine. Do I have to pay for shipping?
+- That's fine. Shipping me pay? > Câu hỏi đủ: Do I have to pay for shipping?
+N No, it's free. Is there anything else? = Không, miễn phí ạ. Bạn cần gì nữa không?
++ No, that's all. Thanks for your help, Carl.
+- No, you did nothing. > Kết thúc lịch sự: That's all. Thanks for your help.
+R A two-star review
+T We stayed at the Lakeview Hotel for two nights in June. The location is wonderful, and breakfast was served on a sunny terrace. Unfortunately, our room wasn't ready until five, and the shower was broken. We told the front desk, and a man was sent to fix it, but he came the next morning. The manager apologized and gave us a free dinner, which was very kind. We might come back, but only if the bathrooms are updated.
+? What did the guests like? | The location | The shower | The check-in time
+? When was the shower fixed? | The next morning | Right away | Never
+? What did the manager offer? | A free dinner | A refund | A bigger room
+W Viết email ngắn phàn nàn về một món hàng lỗi: vấn đề và điều bạn muốn. | bought,would like | Hello, I bought a rice cooker from your store on May 3, but it was broken when it arrived. I would like a refund or a replacement. I have attached a photo and the receipt. Thank you.
+
+# b1-4 | B1 | 📖 | Kể chuyện | Telling stories
+V suddenly = đột nhiên = Suddenly, the lights went out. = Đột nhiên đèn tắt.
+V happen = xảy ra = What happened next? = Chuyện gì xảy ra tiếp theo?
+V realize = nhận ra = I realized I had no money. = Tôi nhận ra mình không có tiền.
+V scared = sợ = I was so scared. = Tôi sợ lắm.
+V luckily = may mắn thay = Luckily, nobody was hurt. = May mà không ai bị thương.
+V embarrassed = xấu hổ, ngượng = I felt really embarrassed. = Tôi ngượng chín mặt.
+V notice = để ý thấy = Nobody noticed my mistake. = Không ai để ý lỗi của tôi.
+V finally = cuối cùng = We finally got home at midnight. = Cuối cùng chúng tôi về nhà lúc nửa đêm.
+G Quá khứ tiếp diễn với when / while :: Bối cảnh đang diễn ra: was/were + V-ing. Việc xen vào: quá khứ đơn.//I was walking home when it started to rain.//While I was cooking, the phone rang.//Từ nối kể chuyện: first, then, suddenly, luckily, in the end.//Phân biệt: I was bored (tôi thấy chán) và The movie was boring (phim chán).
+Q I ___ when the phone rang. | was sleeping | slept | am sleeping > Việc đang diễn ra thì điện thoại reo.
+Q While we were driving, we ___ a bear. | saw | were seeing | see > Hành động xen vào: quá khứ đơn.
+Q I was so ___ during the speech. | bored | boring | bore > Cảm xúc của người dùng đuôi -ed.
+Q They ___ playing soccer when it rained. | were | was | did > They đi với were.
+S You won't believe what happened to me. = Bạn sẽ không tin chuyện xảy ra với tôi đâu.
+S I was walking home when I heard a noise. = Tôi đang đi bộ về thì nghe tiếng động.
+S It turned out to be my neighbor's cat. = Hóa ra đó là con mèo nhà hàng xóm.
+S In the end, everything was fine. = Cuối cùng mọi chuyện đều ổn.
+D Noah 🧑‍🚀 | Bạn đến buổi hẹn muộn một tiếng. Hãy kể cho Noah nghe chuyện gì đã xảy ra.
+N There you are! What happened to you? = Cậu đây rồi! Có chuyện gì thế?
++ You won't believe it! I was riding here when my motorbike stopped.
+- You won't believe! I am ride here and motorbike stop. > Kể chuyện quá khứ: I was riding... when my motorbike stopped.
+N Oh no! Did you run out of gas? = Ôi! Hết xăng à?
++ That's what I thought, but the tank was full.
+- Yes, my gas ran me. > Cụm đúng: I ran out of gas.
+N So what did you do? = Rồi cậu làm gì?
++ While I was looking at it, an old man came over to help.
+- While I looked it, an old man was come. > While I was looking at it, an old man came over.
+N That's so kind. Could he fix it? = Tốt bụng quá. Ông ấy sửa được không?
++ Yes! It turned out he used to be a mechanic.
+- Yes! He uses to be a mechanic. > "Từng là" dùng used to be.
+N What a lucky day! Come on, the food is getting cold. = Hên ghê! Vào đi, đồ ăn nguội mất.
++ I'm sorry I made you wait. Dinner is on me!
+- I'm sorry. Dinner is on the table me. > "Để tớ mời" là Dinner is on me.
+R The wrong wedding
+T Last summer, I was invited to a coworker's wedding. I was running late, so I hurried into the hotel, found a seat, and started clapping. While the band was playing, I noticed that I didn't know anyone. Then the bride walked in, and she was a complete stranger! I was at the wrong wedding. I was so embarrassed that I wanted to disappear. Luckily, the bride's grandmother laughed and gave me some cake. My coworker's wedding was on the second floor.
+? Why was the writer in the wrong place? | He was in a hurry | He had no invitation | He was hungry
+? When did he understand his mistake? | When he saw the bride | When he ate cake | When the music stopped
+? How did the grandmother react? | She laughed | She got angry | She cried
+W Kể một chuyện buồn cười hoặc đáng nhớ trong 4 câu, có dùng "when" hoặc "while". | was,when | Last year I was giving a presentation when my phone rang. My ringtone was a children's song. Everyone laughed, and I was so embarrassed. In the end, it helped people relax.
+
+# b1-5 | B1 | 🧭 | Kế hoạch, điều kiện | Plans and conditions
+V goal = mục tiêu = My goal is to speak confidently. = Mục tiêu của tôi là nói tự tin.
+V save = tiết kiệm = I'm saving money for a trip. = Tôi đang để dành tiền đi du lịch.
+V decision = quyết định = It was a hard decision. = Đó là một quyết định khó.
+V afford = đủ tiền chi trả = I can't afford a new car. = Tôi không đủ tiền mua xe mới.
+V unless = trừ khi = We'll go unless it rains. = Chúng ta sẽ đi trừ khi trời mưa.
+V risk = rủi ro = It's worth the risk. = Rủi ro đó đáng để thử.
+V advice = lời khuyên = Can I ask you for some advice? = Tôi xin bạn vài lời khuyên được không?
+V give up = bỏ cuộc = Don't give up now! = Đừng bỏ cuộc lúc này!
+G Câu điều kiện loại 1 và 2 :: Loại 1, có thể xảy ra: If + hiện tại đơn, will + động từ. If I save enough, I'll buy a car.//Loại 2, tưởng tượng: If + quá khứ đơn, would + động từ. If I had more time, I would learn Japanese.//Lời khuyên: If I were you, I would...//Không đặt will ngay sau if: không nói "If it will rain".
+Q If it ___ tomorrow, we'll stay home. | rains | will rain | rained > Sau if (loại 1) dùng hiện tại đơn.
+Q If I ___ you, I would take the job. | were | am | will be > Lời khuyên: If I were you.
+Q If I had more money, I ___ travel the world. | would | will | am > Loại 2 dùng would.
+Q She gave me some good ___. | advice | advices | advises > Advice không đếm được, không thêm s.
+S What would you do if you were me? = Nếu là tôi, bạn sẽ làm gì?
+S I'm thinking about changing jobs. = Tôi đang nghĩ đến việc đổi việc.
+S If I were you, I'd wait a little longer. = Nếu là bạn, tôi sẽ đợi thêm chút nữa.
+S Let me know if you change your mind. = Nếu đổi ý thì cho tôi biết nhé.
+D Coach Ray 🧢 | Coach Ray giúp mọi người đặt mục tiêu. Hôm nay đến lượt bạn.
+N So, what's one goal you'd like to reach this year? = Vậy năm nay bạn muốn đạt mục tiêu gì?
++ I'd like to speak English confidently at work.
+- I like speak English confident at work. > I'd like to speak... confidently (trạng từ).
+N Great goal. What will happen if you reach it? = Mục tiêu hay. Đạt được thì sẽ thế nào?
++ If I speak better, I'll be able to work with foreign clients.
+- If I will speak better, I can foreign clients. > Không dùng will sau if.
+N And what usually stops you? = Điều gì thường cản trở bạn?
++ I'm afraid of making mistakes, so I stay quiet.
+- I'm afraid make mistakes. > Afraid of + V-ing.
+N If you weren't afraid, what would you do differently? = Nếu không sợ, bạn sẽ làm gì khác đi?
++ I would ask more questions in meetings.
+- I will ask more questions if I would. > Tình huống tưởng tượng: I would ask...
+N Then ask one question tomorrow. Just one. Deal? = Vậy mai hỏi một câu thôi. Chỉ một. Chốt nhé?
++ Deal! I'll let you know how it goes.
+- Deal! I let you to know. > Let + người + động từ nguyên mẫu: let you know.
+R The two-minute rule
+T Most people fail to reach their goals because they start too big. If you decide to study English for two hours every night, you will probably stop after a week. Try the two-minute rule instead. Make the first step so small that it feels silly: open the app, read one sentence, say it out loud. If you do that every day, it becomes a habit, and habits don't need motivation. Once you have started, you'll often continue for much longer than two minutes.
+? Why do many people fail? | They start with goals that are too big | They have no teacher | They sleep too much
+? What is the two-minute rule? | Make the first step very small | Study only on weekends | Speak for two hours
+? What often happens after you start? | You keep going | You get tired | You forget the goal
+W Viết 3–4 câu về một mục tiêu và điều sẽ xảy ra nếu bạn đạt được. | if,will | My goal is to save five thousand dollars this year. If I save enough, I will take a cooking course. If I had more free time, I would start a small bakery.

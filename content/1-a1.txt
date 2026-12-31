@@ -1,0 +1,228 @@
+# a1-1 | A1 | 👋 | Chào hỏi, làm quen | Meeting people
+V hello = xin chào = Hello, I'm Lan. = Xin chào, tôi là Lan.
+V name = tên = My name is Minh. = Tên tôi là Minh.
+V meet = gặp, làm quen = Nice to meet you. = Rất vui được gặp bạn.
+V from = đến từ = I'm from Da Nang. = Tôi đến từ Đà Nẵng.
+V live = sống = I live in Hanoi. = Tôi sống ở Hà Nội.
+V job = công việc = What's your job? = Bạn làm nghề gì?
+V student = học sinh, sinh viên = She is a student. = Cô ấy là sinh viên.
+V friend = bạn bè = This is my friend, Emma. = Đây là bạn tôi, Emma.
+G Động từ to be: am / is / are :: Tiếng Việt nói "Tôi mệt", tiếng Anh phải có động từ be: "I am tired".//I → am, he/she/it → is, you/we/they → are.//Nói nhanh thì rút gọn: I'm, he's, they're. Phủ định thêm not: He isn't, they aren't.
+Q I ___ from Vietnam. | am | is | are > Chủ ngữ I luôn đi với am.
+Q They ___ my friends. | are | is | am > They là số nhiều, dùng are.
+Q She ___ a student. | is | are | be > She đi với is.
+Q ___ you from Hanoi? | Are | Is | Do > Câu hỏi với be: đưa Are lên trước you.
+S How are you today? = Hôm nay bạn thế nào?
+S I'm fine, thank you. = Tôi khỏe, cảm ơn bạn.
+S Where are you from? = Bạn đến từ đâu?
+S See you tomorrow! = Hẹn gặp bạn ngày mai!
+D Emma 👩‍🦰 | Emma vừa chuyển đến cạnh nhà bạn. Hãy làm quen nhé.
+N Hi there! I'm Emma, your new neighbor. = Chào bạn! Tôi là Emma, hàng xóm mới của bạn.
++ Hi Emma! Nice to meet you. I'm Minh.
+- Hi Emma! I name Minh. > "Name" là danh từ. Nói "I'm Minh" hoặc "My name is Minh".
+- Goodbye, Emma. > Goodbye là lời tạm biệt, chưa đúng lúc.
+N Nice to meet you too! Are you from this city? = Tôi cũng vậy! Bạn là người ở thành phố này à?
++ No, I'm from Hue. I live here now.
+- No, I from Hue. > Thiếu động từ be: I'm from Hue.
+N Oh, great! What's your job? = Ồ hay quá! Bạn làm nghề gì?
++ I'm a student. How about you?
+- I'm student. > Nghề nghiệp số ít cần a/an: I'm a student.
+N I'm a teacher. Well, see you around! = Tôi là giáo viên. Vậy hẹn gặp lại nhé!
++ See you! Have a nice day!
+- See you yesterday! > Yesterday là hôm qua. Nói "See you!" hoặc "See you tomorrow!".
+R A new neighbor
+T My name is Emma. I'm from Texas, but I live in Hanoi now. I'm a teacher at a small school. My students are very friendly. Minh is my neighbor. He's a student and he's from Hue. We are good friends now.
+? Where does Emma live now? | In Hanoi | In Texas | In Hue
+? What is Emma's job? | She is a teacher | She is a student | She is a doctor
+? Who is Minh? | Her neighbor | Her student | Her brother
+W Viết 2–3 câu giới thiệu bản thân: tên, quê, nghề. | name,from | My name is Lan. I'm from Can Tho. I'm an office worker and I live in Ho Chi Minh City.
+
+# a1-2 | A1 | 👨‍👩‍👧 | Gia đình của tôi | My family
+V mother = mẹ = My mother is a nurse. = Mẹ tôi là y tá.
+V father = bố = His father is very funny. = Bố anh ấy rất vui tính.
+V sister = chị, em gái = I have two sisters. = Tôi có hai chị em gái.
+V brother = anh, em trai = Her brother is tall. = Anh trai cô ấy cao.
+V married = đã kết hôn = Are you married? = Bạn kết hôn chưa?
+V child = đứa trẻ, con = They have one child. = Họ có một đứa con.
+V old = già, tuổi = How old is your son? = Con trai bạn mấy tuổi?
+V together = cùng nhau = We live together. = Chúng tôi sống cùng nhau.
+G Sở hữu: my, his, her và 's :: Từ chỉ sở hữu đứng TRƯỚC danh từ: my mother (mẹ tôi).//my, your, his (của anh ấy), her (của cô ấy), our, their.//Với tên người, thêm 's: Lan's brother = anh trai của Lan. Nhớ đọc rõ âm /s/ hoặc /z/ ở cuối.
+Q This is ___ sister. Her name is Hoa. | my | I | me > Trước danh từ dùng tính từ sở hữu my.
+Q ___ brother is a driver. | Lan's | Lan | Lans > Thêm 's sau tên để nói "của Lan".
+Q John has a dog. ___ dog is big. | His | Her | He > John là nam nên dùng His.
+Q She ___ two children. | has | have | is > She đi với has.
+S Do you have any children? = Bạn có con không?
+S My parents live in the countryside. = Bố mẹ tôi sống ở quê.
+S She is my best friend's sister. = Cô ấy là em gái của bạn thân tôi.
+S There are five people in my family. = Gia đình tôi có năm người.
+D Bà Rosa 👵 | Bà Rosa ngồi cạnh bạn trên xe buýt và chỉ vào ảnh trong điện thoại bạn.
+N What a lovely photo! Is that your family? = Ảnh đẹp quá! Gia đình cháu à?
++ Yes, it is. This is my mother and this is my father.
+- Yes. This is mother my. > Từ sở hữu đứng trước: my mother.
+N They look so happy. Do you have any brothers or sisters? = Trông họ hạnh phúc quá. Cháu có anh chị em không?
++ Yes, I have one sister.
+- Yes, I have one sisters. > Một người thì không thêm s: one sister.
+N How old is she? = Em ấy bao nhiêu tuổi?
++ She's fifteen years old.
+- She has fifteen years old. > Nói tuổi dùng be: She is fifteen.
+N She's very cute. Oh, this is my stop. Bye! = Em ấy dễ thương quá. Ồ, đến trạm của bà rồi. Tạm biệt!
++ Bye! It was nice talking to you.
+- Bye! I am nice. > Nói "It was nice talking to you" để khen cuộc trò chuyện.
+R Sunday dinner
+T Every Sunday, my family has dinner together. My mother cooks fish and my father makes soup. My brother's wife brings fruit. They have two children, and the children are very noisy! After dinner, we drink tea and talk. I love Sundays.
+? Who makes soup? | The father | The mother | The brother
+? How many children does the brother have? | Two | One | Three
+? What do they do after dinner? | Drink tea and talk | Watch a movie | Go shopping
+W Viết 2–3 câu về gia đình bạn. | family,have | There are four people in my family. My mother is a teacher. I have one brother and he is ten years old.
+
+# a1-3 | A1 | ⏰ | Một ngày của tôi | My daily routine
+V wake up = thức dậy = I wake up at six. = Tôi thức dậy lúc sáu giờ.
+V breakfast = bữa sáng = She eats breakfast at home. = Cô ấy ăn sáng ở nhà.
+V work = làm việc = He works in a bank. = Anh ấy làm ở ngân hàng.
+V usually = thường = I usually walk to school. = Tôi thường đi bộ đến trường.
+V never = không bao giờ = He never drinks coffee. = Anh ấy không bao giờ uống cà phê.
+V busy = bận = I'm busy on Mondays. = Tôi bận vào thứ Hai.
+V early = sớm = The bus comes early. = Xe buýt đến sớm.
+V tired = mệt = I'm tired after work. = Tôi mệt sau giờ làm.
+G Thì hiện tại đơn :: Nói thói quen hằng ngày. I/you/we/they + động từ nguyên mẫu: I work.//he/she/it + động từ thêm s: She works. Đây là lỗi người Việt hay quên nhất!//Phủ định: I don't work / She doesn't work. Câu hỏi: Do you...? / Does she...?
+Q She ___ coffee every morning. | drinks | drink | drinking > She thì động từ thêm s.
+Q He ___ like fish. | doesn't | don't | isn't > He đi với doesn't, động từ sau giữ nguyên.
+Q ___ you work on Saturdays? | Do | Does | Are > Câu hỏi với you dùng Do.
+Q I ___ late for work. | am never | never am | don't never > Trạng từ never đứng sau be.
+S What time do you get up? = Bạn dậy lúc mấy giờ?
+S I go to bed at eleven. = Tôi đi ngủ lúc mười một giờ.
+S She doesn't work on weekends. = Cô ấy không làm việc cuối tuần.
+S What do you do in the evening? = Buổi tối bạn làm gì?
+D Jake 🏃 | Jake rủ bạn chạy bộ buổi sáng. Hãy kể về lịch của bạn.
+N Hey! Do you want to run with me in the morning? = Này! Sáng chạy bộ với tớ không?
++ Maybe! What time do you run?
+- Maybe! What time you run? > Câu hỏi cần trợ động từ: What time do you run?
+N I run at five thirty. What time do you usually get up? = Tớ chạy lúc 5 rưỡi. Cậu thường dậy lúc mấy giờ?
++ I usually get up at seven.
+- I usually gets up at seven. > I đi với get, không thêm s.
+N Seven? That's late! What about Saturday? = Bảy giờ? Muộn thế! Thứ Bảy thì sao?
++ Saturday is good. I don't work on Saturdays.
+- Saturday is good. I no work on Saturday. > Phủ định dùng don't: I don't work.
+N Awesome! See you on Saturday at six. = Tuyệt! Hẹn cậu sáu giờ thứ Bảy.
++ OK, six is fine. See you then!
+- OK, I am six. > "I am six" nghĩa là tôi sáu tuổi!
+R Jake's morning
+T Jake is a nurse in a big hospital. He wakes up at five and runs in the park. Then he takes a shower and eats eggs for breakfast. He starts work at eight. He never drinks coffee because he doesn't like it. He goes to bed at ten. Jake is always busy, but he is happy.
+? What does Jake do at five? | He wakes up | He starts work | He goes to bed
+? Why doesn't Jake drink coffee? | He doesn't like it | It's expensive | He is a nurse
+? What time does he start work? | At eight | At five | At ten
+W Viết 3 câu về một ngày của bạn, dùng giờ giấc. | get up,at | I get up at six thirty. I usually eat noodles for breakfast. I start work at eight and go home at five.
+
+# a1-4 | A1 | 🍜 | Gọi món ở quán | Ordering food
+V menu = thực đơn = Can I see the menu, please? = Cho tôi xem thực đơn được không?
+V order = gọi món = Are you ready to order? = Bạn sẵn sàng gọi món chưa?
+V water = nước = I'd like some water, please. = Cho tôi xin ít nước.
+V rice = cơm, gạo = Chicken and rice, please. = Cho tôi cơm gà.
+V spicy = cay = Is this soup spicy? = Món súp này có cay không?
+V delicious = ngon = The noodles are delicious. = Món mì ngon lắm.
+V hungry = đói = I'm really hungry. = Tôi đói quá.
+V bill = hóa đơn = Can we have the bill, please? = Cho chúng tôi tính tiền.
+G a / an / some và I'd like :: Đếm được, số ít: a coffee, an egg (an đứng trước nguyên âm a, e, i, o, u).//Không đếm được hoặc số nhiều: some water, some eggs.//Gọi món lịch sự: "I'd like..." hoặc "Can I have..., please?" thay vì "I want...".
+Q I'd like ___ egg sandwich. | an | a | some > Egg bắt đầu bằng nguyên âm nên dùng an.
+Q Can I have ___ water? | some | a | an > Water không đếm được, dùng some.
+Q ___ like a coffee, please. | I'd | I'm | I > I'd like = I would like, cách gọi món lịch sự.
+Q We need two ___. | forks | fork | a fork > Hai cái trở lên phải thêm s.
+S A table for two, please. = Cho tôi bàn hai người.
+S What do you recommend? = Bạn gợi ý món nào?
+S No onions, please. = Đừng cho hành nhé.
+S Can I get this to go? = Cho tôi món này mang về được không?
+D Tony 👨‍🍳 | Bạn vào một quán ăn nhỏ ở New York. Tony là phục vụ.
+N Hi, welcome! Are you ready to order? = Xin chào! Bạn sẵn sàng gọi món chưa?
++ Yes. I'd like a chicken sandwich, please.
+- Yes. Give me chicken sandwich. > Nghe hơi cộc. Dùng "I'd like a..., please."
+N Sure. Anything to drink? = Vâng. Bạn uống gì không?
++ Can I have some orange juice, please?
+- Can I have a orange juices? > Juice không đếm được: some orange juice.
+N You got it. Is that for here or to go? = Có ngay. Bạn ăn ở đây hay mang về?
++ For here, please.
+- Yes, please. > Đây là câu hỏi lựa chọn, cần nói "For here" hoặc "To go".
+N Great. That's twelve dollars. = Tuyệt. Của bạn hết mười hai đô.
++ Here you are. Thank you!
+- Here are you. > Đưa đồ cho ai thì nói "Here you are".
+R Tony's Diner
+T Tony's Diner is a small restaurant near the park. It opens at seven in the morning. The breakfast is cheap and delicious. You can have two eggs, some bread and a coffee for eight dollars. Lunch is busy, so come early. Tony's chicken soup is famous, but be careful. It's very spicy!
+? When does the diner open? | At seven | At eight | At noon
+? How much is the breakfast? | Eight dollars | Two dollars | Twelve dollars
+? What is true about the soup? | It's spicy | It's cold | It's cheap
+W Bạn nhắn quán để đặt món. Viết 2 câu, gọi 1 món ăn và 1 đồ uống. | like,please | Hi, I'd like a beef noodle soup, please. Can I also have an iced coffee to go?
+
+# a1-5 | A1 | 🗺️ | Hỏi đường | Finding your way
+V street = con đường = The bank is on this street. = Ngân hàng ở trên đường này.
+V left = bên trái = Turn left at the corner. = Rẽ trái ở góc đường.
+V right = bên phải = It's on your right. = Nó ở bên phải bạn.
+V straight = thẳng = Go straight for two blocks. = Đi thẳng hai dãy nhà.
+V next to = bên cạnh = The cafe is next to the hotel. = Quán cà phê bên cạnh khách sạn.
+V between = ở giữa = It's between the bank and the school. = Nó nằm giữa ngân hàng và trường học.
+V near = gần = Is there a pharmacy near here? = Gần đây có hiệu thuốc không?
+V far = xa = It isn't far from here. = Không xa đây đâu.
+G There is / There are và giới từ chỉ chỗ :: Nói "có cái gì ở đâu": There is a bank (một), There are two banks (nhiều). Không nói "Have a bank here".//Câu hỏi: Is there...? / Are there...?//in the park (trong), on the street (trên đường), at the corner (tại góc), next to, between, across from (đối diện).
+Q ___ a hotel near here? | Is there | Have | Are there > Hỏi "có... không" với một vật: Is there a...?
+Q There ___ three cafes on this street. | are | is | have > Three cafes là số nhiều, dùng are.
+Q The bank is next ___ the school. | to | with | of > Cụm cố định: next to.
+Q Turn left ___ the corner. | at | in | to > Tại một điểm như góc đường dùng at.
+S Excuse me, where is the bus stop? = Xin lỗi, trạm xe buýt ở đâu ạ?
+S How do I get to the museum? = Đi đến bảo tàng thế nào?
+S It's about ten minutes on foot. = Đi bộ khoảng mười phút.
+S Can you show me on the map? = Bạn chỉ trên bản đồ giúp tôi được không?
+D Officer Kim 👮‍♀️ | Bạn bị lạc ở Chicago và gặp cô cảnh sát Kim.
+N Hello. You look lost. Can I help you? = Xin chào. Trông bạn như bị lạc. Tôi giúp gì được?
++ Yes, please. How do I get to the train station?
+- Yes. Where the train station? > Thiếu is: Where is the train station?
+N Go straight and turn right at the bank. = Đi thẳng rồi rẽ phải ở chỗ ngân hàng.
++ Go straight, then turn right at the bank. Is it far?
+- Go straight, then turn left at the bank? > Cô ấy nói rẽ phải (right).
+N No, it's only five minutes. It's across from a big hotel. = Không, chỉ năm phút. Nó đối diện một khách sạn lớn.
++ Great. Is there a restroom near here?
+- Great. Have a restroom near here? > Hỏi "có không": Is there a restroom...?
+N Yes, there's one next to the cafe. = Có, có một cái cạnh quán cà phê.
++ Thank you so much for your help!
+- You're welcome! > You're welcome là câu người giúp đáp lại lời cảm ơn.
+R My street
+T I live on a quiet street in Chicago. There is a small park across from my house. Next to the park, there are two cafes and a bookstore. The supermarket isn't far. It's between the school and the bank, about ten minutes on foot. There isn't a train station near here, so I take the bus.
+? What is across from the house? | A park | A bank | A school
+? Where is the supermarket? | Between the school and the bank | Next to the park | Near the train station
+? How does the writer travel? | By bus | By train | By car
+W Chỉ đường cho bạn từ một chỗ quen đến nhà bạn. | turn,the | Go straight on Le Loi Street. Turn left at the bank. My house is next to a small cafe.
+
+# a1-6 | A1 | 🛍️ | Mua sắm, hỏi giá | Shopping
+V buy = mua = I want to buy a T-shirt. = Tôi muốn mua áo thun.
+V price = giá = What's the price of this bag? = Cái túi này giá bao nhiêu?
+V cheap = rẻ = These shoes are cheap. = Đôi giày này rẻ.
+V expensive = đắt = That's too expensive for me. = Cái đó đắt quá với tôi.
+V size = cỡ = Do you have a bigger size? = Bạn có cỡ lớn hơn không?
+V try on = thử đồ = Can I try it on? = Tôi thử được không?
+V cash = tiền mặt = Can I pay in cash? = Tôi trả tiền mặt được không?
+V receipt = biên lai = Here's your receipt. = Biên lai của bạn đây.
+G This / that / these / those, how much và can :: Gần: this (một), these (nhiều). Xa: that (một), those (nhiều).//Hỏi giá: How much is this? / How much are these?//can + động từ nguyên mẫu, không có to: Can I pay by card? He can swim (không thêm s).
+Q How much ___ these shoes? | are | is | do > These shoes là số nhiều, dùng are.
+Q Can I ___ this jacket? | try on | to try on | trying on > Sau can là động từ nguyên mẫu không to.
+Q ___ shirts over there are nice. | Those | This | That > Ở xa và số nhiều dùng those.
+Q How ___ is this hat? | much | many | price > Hỏi giá tiền dùng How much.
+S I'm just looking, thanks. = Tôi chỉ xem thôi, cảm ơn.
+S Do you have this in black? = Cái này có màu đen không?
+S I'll take it. = Tôi lấy cái này.
+S Can I pay by card? = Tôi trả bằng thẻ được không?
+D Mia 💁‍♀️ | Bạn vào cửa hàng quần áo. Mia là nhân viên bán hàng.
+N Hi! Can I help you find anything? = Chào bạn! Bạn cần tìm gì không?
++ Yes, I'm looking for a jacket.
+- Yes, I look a jacket. > "Tìm" là look for: I'm looking for a jacket.
+N This blue one is very popular. What size are you? = Cái màu xanh này rất được chuộng. Bạn mặc cỡ nào?
++ Medium, please. Can I try it on?
+- Medium. Can I to try it? > Sau can không có to: Can I try it on?
+N Of course. It looks great on you! = Tất nhiên. Bạn mặc đẹp lắm!
++ Thanks! How much is it?
+- Thanks! How many is it? > Hỏi giá dùng How much.
+N It's forty dollars, but today it's thirty. = Giá bốn mươi đô, nhưng hôm nay còn ba mươi.
++ Great, I'll take it. Can I pay by card?
+- Great, I take card it. > Nói "I'll take it" khi quyết định mua.
+R The weekend market
+T On Saturdays, I go to the market with my sister. She can find anything! Last week's shirt was only five dollars. The fruit is fresh and the shoes are cheap. You can't pay by card there, so we always bring cash. I like these small shops. The big mall is too expensive for us.
+? When do they go to the market? | On Saturdays | On Sundays | Every day
+? How can you pay at the market? | In cash | By card | By phone
+? What does the writer think of the mall? | It's too expensive | It's too small | It's too far
+W Nhắn cửa hàng hỏi về một món đồ: màu hoặc cỡ, và giá. | much,have | Hi! Do you have this shirt in white, size large? How much is it?

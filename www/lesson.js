@@ -170,16 +170,18 @@ function words(en, r) { let i = 0; return en.split(' ').map(w => { const n = tok
 /** Nút micro. Có nhận dạng thì chấm, không thì ghi âm để tự nghe lại. */
 function micBox(box, c, judge, selfOk) {
   let n = 0; const can = Voice.canHear();
-  box.innerHTML = `<button class="mic" aria-label="Bấm để nói">${ico('mic')}</button><p class="c mut" data-t style="margin-top:10px">${can ? 'Bấm rồi nói' : 'Bấm để ghi âm, rồi nghe lại và tự so với mẫu'}</p><div data-r class="stack" style="margin-top:10px"></div>`;
+  box.innerHTML = `<button class="mic" aria-label="Bấm để nói">${ico('mic')}</button><p class="c mut" data-t style="margin-top:10px">${can ? 'Bấm rồi nói' : 'Bấm để ghi âm, rồi nghe lại và tự so với mẫu'}</p><div data-r class="stack" style="margin-top:10px"></div>${Nat.post ? '' : `<div class="card stack"><p class="sm">Hoặc chạm vào ô dưới, bấm <b>micro trên bàn phím</b> (bàn phím tiếng Anh) rồi nói:</p><div class="row"><input class="grow" data-d lang="en" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Câu bạn nói" placeholder="Câu bạn nói hiện ở đây"><button class="ib" data-dg style="background:var(--soft)" aria-label="Chấm câu này">${ico('go')}</button></div></div>`}`;
   const m = $('.mic', box), t = $('[data-t]', box), r = $('[data-r]', box); let rec = null, bypass = false;
   c.btn('Bây giờ không tiện nói', () => c.next(), 'txt');
+  const res = alts => { const v = judge(alts); n++; if (v.ok || n >= 3) { t.textContent = ''; c.clear(); c.done(true, { free: !v.ok, hd: v.ok ? '' : 'Đã luyện 3 lần', note: v.msg + (v.ok ? '' : ' Câu này khó, lần sau luyện tiếp nhé.') }); } else t.innerHTML = v.msg + ' Thử lại nhé.'; };
+  const d = $('[data-d]', box); if (d) { const go = () => { const s = d.value.trim(); if (!s || !c.live()) return d.focus(); d.blur(); d.value = ''; res([s]); }; $('[data-dg]', box).onclick = go; d.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; }
   const self = url => { m.innerHTML = ico('mic'); m.classList.remove('on'); t.textContent = 'Nghe lại rồi so với giọng mẫu'; r.innerHTML = ''; const a = el('<audio controls style="width:100%"></audio>'); a.src = url; r.append(a); a.play().catch(() => {}); c.clear(); c.btn('Nghe ổn rồi', () => { selfOk(); c.done(true, { free: true }); }); };
   m.onclick = async () => {
     if (rec) { const x = rec; rec = null; return self(await x.stop()); }
     if (can && !bypass) {
       if (Voice.cur) return Voice.cur.stop(); m.classList.add('on'); t.textContent = 'Đang nghe…';
       try {
-        const alts = await Voice.hear(p => { t.textContent = p; }); if (!c.live()) return; m.classList.remove('on'); const v = judge(alts); n++;
+        const alts = await Voice.hear(p => { t.textContent = p; }); if (!c.live()) return; m.classList.remove('on'); res(alts);
         if (v.ok || n >= 3) { t.textContent = ''; c.clear(); c.done(true, { free: !v.ok, hd: v.ok ? '' : 'Đã luyện 3 lần', note: v.msg + (v.ok ? '' : ' Câu này khó, lần sau luyện tiếp nhé.') }); } else t.innerHTML = v.msg + ' Thử lại nhé.';
       } catch (e) {
         if (!c.live()) return; m.classList.remove('on'); if (/no-speech|timeout|no-match/.test(e)) t.textContent = 'Chưa nghe rõ. Bấm rồi nói to hơn một chút.'; else { bypass = true; t.textContent = /not-allowed|perm/.test(e) ? 'App chưa được dùng micro. Bật quyền micro trong cài đặt máy.' : 'Máy chưa nhận dạng được giọng nói lúc này. Bấm để ghi âm và tự nghe lại.'; }
@@ -253,9 +255,9 @@ function talk(u, free) {
     const t = d.t[i]; f.innerHTML = '';
     if (!hide) shuf([[t[2][0], ''], ...t[3]]).forEach(o => { const b = el(`<button class="opt">${o[0]}</button>`); b.onclick = () => { if (o[1]) { bad(o[0], o[1]); } else good(o[0]); }; f.append(b); });
     else {
-      const r = el(`<div class="row"><input class="grow" lang="en" autocomplete="off" aria-label="Câu trả lời" placeholder="Trả lời bằng tiếng Anh"><button class="ib" style="background:var(--soft)" aria-label="Gửi">${ico('go')}</button></div>`), inp = $('input', r), send = () => { const s = inp.value.trim(); if (s) judge([s]); };
+      const r = el(`<div class="row"><input class="grow" lang="en" autocomplete="off" aria-label="Câu trả lời" placeholder="${Nat.post ? 'Trả lời bằng tiếng Anh' : 'Gõ, hoặc nói bằng micro bàn phím'}"><button class="ib" style="background:var(--soft)" aria-label="Gửi">${ico('go')}</button></div>`), inp = $('input', r), send = () => { const s = inp.value.trim(); if (s) judge([s]); };
       $('button', r).onclick = send; inp.onkeydown = e => { if (e.key === 'Enter') send(); }; f.append(r);
-      if (Voice.canHear()) { const b = add(ico('mic') + 'Nói', async () => { if (Voice.cur) return Voice.cur.stop(); b.lastChild.textContent = 'Đang nghe…'; try { const a = await Voice.hear(p => { inp.value = p; }); if (!dead) { P.n.spoke++; judge(a); } } catch (e) { if (!dead) { b.lastChild.textContent = 'Nói'; toast(/not-allowed|perm/.test(e) ? 'App chưa được dùng micro.' : 'Chưa nghe rõ, thử lại hoặc gõ câu trả lời.'); } } }, 'alt'); }
+      if (Voice.canHear()) { const b = add(ico('mic') + 'Nói', async () => { if (Voice.cur) return Voice.cur.stop(); b.lastChild.textContent = 'Đang nghe…'; try { const a = await Voice.hear(p => { inp.value = p; }); if (!dead) { P.n.spoke++; judge(a); } } catch (e) { if (!dead) { b.lastChild.textContent = 'Nói'; toast(/not-allowed|perm/.test(e) ? 'App chưa được dùng micro.' : Nat.post ? 'Chưa nghe rõ, thử lại hoặc gõ câu trả lời.' : 'Chưa nghe được. Hãy chạm ô trả lời rồi dùng micro trên bàn phím.'); } } }, 'alt'); }
       add('Xem gợi ý', () => { hide = false; $('[data-h]', root).setAttribute('aria-pressed', false); reply(); }, 'txt');
     }
     requestAnimationFrame(down);

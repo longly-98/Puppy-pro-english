@@ -12,6 +12,7 @@ with sync_playwright() as p:
     cx=b.new_context(viewport=dict(width=390,height=844)); pg=cx.new_page(); pg.goto(U); signup(pg); pg.evaluate("navigator.serviceWorker.ready.then(()=>1)"); pg.wait_for_timeout(800)
     cx.set_offline(True); pg.reload(); pg.wait_for_selector('.tabs'); print('mở lại khi mất mạng: đạt'); assert pg.evaluate("document.fonts.load('20px Baloo').then(f=>f.length)")>0; cx.set_offline(False)
     subprocess.run(['python3',T+'/scripts/release.py','9.9.9','Thử'],check=True,stdout=subprocess.DEVNULL)
+    pg.evaluate("play([{t:'speak',en:'She works in a bank.',vi:'x'}],{title:'x',onEnd(){}})"); pg.fill('[data-d]','she work in a bank'); pg.screenshot(path='/tmp/shots/31-micro-ban-phim.png'); pg.click('[data-dg]'); pg.wait_for_selector('.foot.ok'); assert 'âm cuối' in pg.inner_text('.foot'); print('nói bằng micro bàn phím: đạt'); pg.evaluate("document.querySelector('.play').remove();playing=null;render()")
     pg.evaluate("P.xp=77;save();updateSheet(true)"); pg.wait_for_selector('[data-go]:not([hidden])'); pg.click('[data-go]'); pg.wait_for_function("typeof VER!=='undefined'&&VER.name==='9.9.9'&&document.querySelector('.tabs')"); assert pg.evaluate('P.xp')==77; print('web lên bản mới, giữ tiến độ: đạt')
     # vỏ native giả lập
     STUB="window.__m=[];window.PuppyNative={call(s){const m=JSON.parse(s);__m.push(m);if(m.c==='caps')setTimeout(()=>__native({ev:'caps',tts:true,stt:true,os:'android',shell:2}),1)}};"

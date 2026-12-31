@@ -45,7 +45,7 @@ function tapText(box, text) {
 /* ---------- Màn làm bài ---------- */
 let playing = null;
 function play(list, { title, onEnd, retry = true }) {
-  const total = list.length; let i = 0, right = 0, scored = 0, dead = false, combo = 0, hints = (buff('poodle') ? 2 : 0) + (buff('robo') ? 1 : 0); if (typeof Snd !== 'undefined') Snd.quiet = false; const q = [...list];
+  const total = list.length; let i = 0, right = 0, scored = 0, dead = false, combo = 0, hints = blessN('hint'), c5 = 0, who = ''; if (typeof Snd !== 'undefined') Snd.quiet = false; const q = [...list];
   const root = el(`<div class="play"><header><button class="ib" aria-label="Thoát">${ico('x')}</button><div class="meter grow" role="progressbar" aria-label="${esc(title)}"><i style="width:0"></i></div><button class="ib hnt" data-h hidden aria-label="Bỏ bớt một đáp án sai"></button></header><div class="stage"></div><div class="foot"><div></div></div></div>`);
   $('#app').append(root); const stage = $('.stage', root), foot = $('.foot', root);
   const quit = () => { dead = true; if (Voice.cur) Voice.cur.drop(); Voice.stop(); root.remove(); playing = null; };
@@ -59,7 +59,7 @@ function play(list, { title, onEnd, retry = true }) {
   }
   function show_() {
     if (dead) return; if (Voice.cur) Voice.cur.drop(); Voice.stop(); $('.meter i', root).style.width = Math.min(100, i / q.length * 100) + '%';
-    if (i >= q.length) { quit(); return onEnd(scored ? right / scored : 1); }
+    if (i >= q.length) { quit(); P5 = c5; return onEnd(scored ? right / scored : 1); }
     const ex = cur = q[i++]; hb.hidden = !(hints > 0 && ex.t === 'mcq'); hb.textContent = '✂️' + hints; foot.className = 'foot'; const fb = foot.firstElementChild; fb.innerHTML = ''; stage.innerHTML = '<div></div>'; stage.scrollTop = 0; let closed = false;
     const ctl = {
       btn(label, fn, cls = '') { const b = el(`<button class="btn ${cls}">${label}</button>`); b.onclick = fn; fb.append(b); return b; },
@@ -71,9 +71,9 @@ function play(list, { title, onEnd, retry = true }) {
         if (!free) { if (!ex.again) { scored++; if (ok) right++; } if (k) grade(k, ok); if (!ok && retry && !ex.again) q.push({ ...ex, again: true }); }
         if (!free) combo = ok ? combo + 1 : 0; const sy = ex.sayAns || ex.en || ex.full || (ex.t === 'mcq' && ex.say) || '';
         if (ok) { burst($('.opt.y,.mic,.slot', stage) || fb); $('.meter i', root).style.width = Math.min(100, i / q.length * 100) + '%'; }
-        hb.hidden = true; sfx(ok ? 'ok' : 'no', combo); buzz(ok ? 'ok' : 'no'); if (ok && combo && combo % 5 === 0) dogSnd('bark', P.pet.act);
+        hb.hidden = true; sfx(ok ? 'ok' : 'no', combo); buzz(ok ? 'ok' : 'no'); who = favs()[(i + right) % favs().length]; if (ok && combo && combo % 5 === 0) c5++; react(ok, combo, who);
         foot.className = 'foot ' + (ok ? 'ok' : 'no');
-        fb.innerHTML = `<div class="row fbk"><div class="mini">${puppy(ok ? 'yay' : 'sad', undefined, 1)}</div><div class="grow"><div class="hd">${hd || (ok ? (free ? 'Tốt lắm!' : shuf(['Chính xác!', 'Đúng rồi!', 'Giỏi quá!', 'Chuẩn luôn!'])[0]) : 'Chưa đúng')}${ok && combo >= 3 ? ` <span class="cmb">${combo} câu liền</span>` : ''}</div>${ans ? `<div>${ok ? '' : 'Đáp án: '}<b>${ans}</b></div>` : ''}${note ? `<div class="sm">${note}</div>` : ''}</div></div>${sy ? `<div class="row">${say$(sy, 'Nghe lại')}${say$(sy, 'Nghe chậm', 1)}</div>` : ''}`;
+        fb.innerHTML = `<div class="row fbk"><div class="mini">${puppy(ok ? 'yay' : 'sad', undefined, 0, who)}</div><div class="grow"><div class="hd">${hd || (ok ? (free ? 'Tốt lắm!' : shuf(['Chính xác!', 'Đúng rồi!', 'Giỏi quá!', 'Chuẩn luôn!'])[0]) : 'Chưa đúng')}${ok && combo >= 3 ? ` <span class="cmb">${combo} câu liền</span>` : ''}</div>${ans ? `<div>${ok ? '' : 'Đáp án: '}<b>${ans}</b></div>` : ''}${note ? `<div class="sm">${note}</div>` : ''}</div></div>${sy ? `<div class="row">${say$(sy, 'Nghe lại')}${say$(sy, 'Nghe chậm', 1)}</div>` : ''}`;
         ctl.btn('Tiếp tục', next).focus({ preventScroll: true });
         requestAnimationFrame(() => { const y = $('.opt.y', stage); if (y) y.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
       }
@@ -83,6 +83,7 @@ function play(list, { title, onEnd, retry = true }) {
   next();
 }
 /* ---------- Dạng bài ---------- */
+let P5 = 0;
 const EX = {
   card(b, { w }, c) {
     b.innerHTML = `<p class="kick">Từ mới</p><div class="card wc"><div class="w">${w[0]}</div><div class="ipa">${w[4]}</div><h2>${w[1]}</h2>${sndBtns}</div><button class="card" style="text-align:left;font-weight:400;font-family:inherit"><p style="font-size:18px">${w[2].replace(w[5] || '\0', m => `<b>${m}</b>`)} <span class="rb">${ico('snd')}</span></p>${w[3] ? `<p class="mut">${w[3]}</p>` : ''}</button>`;
@@ -237,23 +238,25 @@ function finish(u, i, acc) {
   const st = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, d = P.done[u.id] = P.done[u.id] || [0, 0, 0, 0, 0], first = !d[i]; d[i] = Math.max(d[i], st);
   if (i === 0) (u.ks || u.v.map((_, j) => u.id + ':' + j)).forEach(learn);
   if (i === 3) { quest(); P.q.npc++; if (first) P.n.npc++; }
-  const xp = xpUp((first ? 20 : 10) + st * 3), bone = (first ? 4 : 1) * st + (buff('dal') ? 2 : 0), rw = gain(xp, bone), nx = d.findIndex(x => !x); if (first && nx < 0) { rw.unshift(['🎁', `Rương quà xong bài: ${gift(2).join(', ')}`]); save(); }
+  const cb = i === 3 ? 0 : Math.round(P5 * bless('combo')), xp0 = (first ? 20 : 10) + st * 3, bo = P.pet.bst > 0 ? 2 : 1, xp = (xpUp(xp0) + cb) * bo, xb = blessN('bone'), bone = (first ? 4 : 1) * st + xb, rw = [...gain(xp, bone), ...blessAfter()], nx = d.findIndex(x => !x); if (first && nx < 0) { rw.unshift(['🎁', `Rương quà xong bài: ${gift(2).join(', ')}`]); save(); }
+  if (bo > 1) { P.pet.bst--; rw.push(['⚡', `Nhân đôi XP, còn ${P.pet.bst} chặng`]); }
+  if (xp > xp0 || xb) rw.push(['🌟', `Cún chúc phúc: ${[xp / bo > xp0 ? `+${Math.round(xp / bo - xp0)} XP` : '', xb ? `+${xb} xương` : ''].filter(Boolean).join(', ')}`]); save();
   endScreen({ h: st === 3 ? 'Xuất sắc!' : st === 2 ? 'Làm tốt lắm!' : 'Xong rồi!', sub: `${u.vi}: ${STEPS[i][0].toLowerCase()}`, st, xp, bone, rw, next: nx >= 0 ? [`Tiếp: ${STEPS[nx][0]}`, () => startStep(u, nx)] : (() => { const n = nextStep(); return n ? [`Bài mới: ${n[0].vi}`, () => startStep(...n)] : null; })() });
 }
 /** Màn tổng kết: hiện dần từng phần, nút bấm chỉ xuất hiện sau cùng để không bấm nhầm */
 function endScreen({ h, sub, st, xp, bone, rw = [], next, again, big, rank, good = true }) {
-  const root = el(`<div class="play endv"><div class="rays${good ? '' : ' dim_'}"></div><div class="stage"><div class="c" style="align-content:center"><div class="ep">${puppy(st === 1 || !good ? 'hi' : 'yay')}</div>${st ? `<div class="sts" aria-label="${st} trên 3 sao">${[0, 1, 2].map(i => `<span class="${i < st ? 'on' : ''}">⭐</span>`).join('')}</div>` : ''}${rank ? `<div class="row rkr"><span class="rk rk${rank}" aria-label="Hạng ${rank}">${rank}</span><div><span class="num_">0</span><div class="mut">${big[1]}</div></div></div>` : ''}<h1>${h}</h1><p class="mut">${sub}</p><div class="row ern"><span class="stat">${coinI()} +<span data-x>0</span> XP</span><span class="stat">🦴 +${bone}</span></div><div class="stack rws">${rw.map(r => `<div class="card row"><span style="font-size:26px">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div></div><div class="foot"><div></div></div></div>`);
+  const root = el(`<div class="play endv"><div class="rays${good ? '' : ' dim_'}"></div><div class="stage"><div class="c" style="align-content:center">${trio(st === 1 || !good ? 'hi' : 'yay', 'ep')}${st ? `<div class="sts" aria-label="${st} trên 3 sao">${[0, 1, 2].map(i => `<span class="${i < st ? 'on' : ''}">⭐</span>`).join('')}</div>` : ''}${rank ? `<div class="row rkr"><span class="rk rk${rank}" aria-label="Hạng ${rank}">${rank}</span><div><span class="num_">0</span><div class="mut">${big[1]}</div></div></div>` : ''}<h1>${h}</h1><p class="mut">${sub}</p><div class="row ern"><span class="stat">${coinI()} +<span data-x>0</span> XP</span><span class="stat">🦴 +${bone}</span></div><div class="stack rws">${rw.map(r => `<div class="card row"><span style="font-size:26px">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div></div><div class="foot"><div></div></div></div>`);
   const f = $('.foot div', root), live = () => root.isConnected, at = (ms, fn) => setTimeout(() => { if (live()) fn(); }, T_(ms)), roll = (e, to, ms) => { if (!T_(1) || to < 1) { e.textContent = to; return; } const t0 = performance.now(); let was = -1; const go = t => { if (!live()) return; const v = Math.round(to * Math.min(1, (t - t0) / ms)); if (v !== was) { e.textContent = v; was = v; if (v % Math.ceil(to / 14) === 0) sfx('count'); } if (v < to) requestAnimationFrame(go); }; requestAnimationFrame(go); };
   const quit = fn => { root.remove(); playing = null; fn(); }, add = (t, fn, c = '') => { const b = el(`<button class="btn ${c}">${t}</button>`); b.onclick = () => { sfx('tap'); quit(fn); }; f.append(b); };
   let ready = false; playing = { leave: () => { if (ready) quit(render); }, end: 1 }; $('#app').append(root); Music.play('');
-  let t = 150; at(t, () => { if (!rank) { sfx(good ? 'win' : 'over'); } buzz('big'); dogSnd(good && st !== 1 ? 'love' : 'bark', P.pet.act); burst($('.pup', root), 20); });
+  let t = 150; at(t, () => { if (!rank) { sfx(good ? 'win' : 'over'); } buzz('big'); favs().forEach((id, k) => setTimeout(() => dogSnd(good && st !== 1 ? ['howl', 'love', 'arf'][k] : 'aww', id), T_(k * 420))); $$('.trio .pup', root).forEach(p => burst(p, 14)); });
   if (st) $$('.sts .on', root).forEach((e, i) => at(t += 330, () => { e.classList.add('go'); sfx('item', i); burst(e, 9); })); if (rank) { at(t += 250, () => roll($('.num_', root), big[0], 750)); at(t += 1000, () => { $('.rk', root).classList.add('go'); sfx('stamp'); buzz('big'); burst($('.rk', root), 18); }); }
   at(t += 450, () => { $('.ern', root).classList.add('go'); sfx('coin'); roll($('[data-x]', root), xp, 600); }); $$('.rws>*', root).forEach((e, i) => at(t += 380, () => { e.classList.add('go'); sfx(/🎁|🏆/.test(e.textContent) ? 'chest' : 'item', i + 2); burst(e, 8); e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }));
   at(t += 700, () => { mood(); if (next) add(...next); if (again) add('Chơi lại', again, next ? 'alt' : ''); add('Về trang chính', render, next || again ? 'alt' : ''); f.classList.add('late'); setTimeout(() => { ready = true; f.classList.remove('late'); }, T_(450)); });
 }
 /* ---------- Đối đáp với NPC ---------- */
 function talk(u, free) {
-  let mood_n = 0; const d = u.d, sx = sexOf(d), pit = .94 + d.n.length % 5 * .04; let listen = null, i = 0, hearts = 5, miss = 0, hide = !!free, dead = false;
+  let mood_n = 0; const d = u.d, sx = voxFor(d), pit = 1; let listen = null, i = 0, hearts = 5 + blessN('heart'), miss = 0, hide = !!free, dead = false;
   const root = el(`<div class="play"><header><button class="ib" aria-label="Thoát">${ico('x')}</button><div class="grow"><b class="hd">${d.n}</b><div class="sm mut" data-m aria-live="polite"></div></div><button class="chip" aria-pressed="${hide}" data-h>Tự nói</button></header><div class="stage"><div class="chat"></div></div><div class="foot"><div></div></div></div>`);
   $('#app').append(root); const chat = $('.chat', root), st = $('.stage', root), f = $('.foot div', root);
   const quit = () => { dead = true; if (Voice.cur) Voice.cur.drop(); Voice.stop(); root.remove(); playing = null; Snd.quiet = false; }, leave = async () => { if (await ask(`Dừng nói chuyện với ${d.n}?`, 'Dừng')) { quit(); render(); } };

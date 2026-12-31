@@ -1,16 +1,20 @@
 /* Bộ sưu tập: giống cún, đồ ăn, trang phục, đồ trang trí. Hình đều là SVG gốc của app. */
 'use strict';
-/* ---------- Giống cún: màu, tai, nét riêng, tác dụng khi đồng hành ---------- */
+/* ---------- Giống cún: màu, tai, nét riêng, độ hiếm (r), chúc phúc (bl: loại, mức ở cấp 1) ---------- */
 const BREED = {
-  vang: { n: 'Cún vàng', c: 0, p: 1, ear: 'flop', col: ['#f0b266', '#c9813a', '#fff3e0'], blaze: 1, fav: 'chicken', fx: 'Thêm 10% XP ở mỗi chặng học' },
-  phuquoc: { n: 'Phú Quốc', c: 350, p: .9, ear: 'point', col: ['#4a3a33', '#33261f', '#c98d4f'], brow: 1, ridge: 1, fav: 'fish', fx: 'Lỡ nghỉ 1 ngày vẫn giữ chuỗi, 7 ngày một lần' },
-  corgi: { n: 'Corgi', c: 500, p: 1.15, ear: 'big', col: ['#ee9a4d', '#d97f2f', '#fffaf2'], blaze: 1, mask: 1, fav: 'cheese', fx: 'Thêm 1 mạng trong trò chơi' },
-  shiba: { n: 'Shiba', c: 650, p: 1.1, ear: 'point', col: ['#e8a15a', '#c97b35', '#fff6e8'], mask: 1, brow: 1, curl: 1, fav: 'salmon', fx: 'Thêm 10 giây trong trò tính giờ' },
-  dal: { n: 'Đốm', c: 750, p: .95, ear: 'flop', col: ['#fbfbf8', '#2c2c33', '#ffffff'], spot: 1, fav: 'beef', fx: 'Thêm 2 xương ở mỗi chặng học' },
-  dach: { n: 'Lạp Xưởng', c: 850, p: 1.2, ear: 'long', col: ['#7a4527', '#56301a', '#d79a5d'], brow: 1, fav: 'sausage', fx: 'Ôn tập được gấp đôi XP' },
-  husky: { n: 'Husky', c: 1100, p: .75, ear: 'point', col: ['#7d8ba1', '#56637a', '#ffffff'], mask: 1, brow: 1, eye: '#4aa8e8', fav: 'steak', fx: 'Trò chơi được thêm 25% XP' },
-  poodle: { n: 'Poodle', c: 1300, p: 1.25, ear: 'puff', col: ['#c98f6b', '#a8714f', '#ecc8ad'], fav: 'pate', fx: 'Mỗi bài có 2 lần bỏ bớt 1 đáp án sai' },
-  robo: { n: 'Robo Pup', c: 2500, p: 1, ear: 'bolt', col: ['#b9c6d8', '#6d7d96', '#e9f1fb'], robo: 1, fav: 'battery', fx: 'Thêm 15% XP và 1 lần bỏ đáp án sai' }
+  vang: { n: 'Cún vàng', r: 0, c: 0, p: 1, ear: 'flop', col: ['#f0b266', '#c9813a', '#fff3e0'], blaze: 1, fav: 'chicken', bl: [['xp', 10]] },
+  phuquoc: { n: 'Phú Quốc', r: 0, c: 350, p: .9, ear: 'point', col: ['#4a3a33', '#33261f', '#c98d4f'], brow: 1, ridge: 1, fav: 'fish', bl: [['shield', 1]] },
+  beagle: { n: 'Beagle', r: 0, c: 400, p: 1, ear: 'long', col: ['#c9834a', '#7a4527', '#fff6ea'], blaze: 1, mask: 1, fav: 'kibble', bl: [['quest', 3]] },
+  corgi: { n: 'Corgi', r: 1, c: 700, p: 1.15, ear: 'big', col: ['#ee9a4d', '#d97f2f', '#fffaf2'], blaze: 1, mask: 1, fav: 'cheese', bl: [['life', 1], ['game', 8]] },
+  shiba: { n: 'Shiba', r: 1, c: 800, p: 1.1, ear: 'point', col: ['#e8a15a', '#c97b35', '#fff6e8'], mask: 1, brow: 1, curl: 1, fav: 'salmon', bl: [['time', 8], ['combo', 2]] },
+  dal: { n: 'Đốm', r: 1, c: 900, p: .95, ear: 'flop', col: ['#fbfbf8', '#2c2c33', '#ffffff'], spot: 1, fav: 'beef', bl: [['bone', 2], ['luck', 8]] },
+  dach: { n: 'Lạp Xưởng', r: 1, c: 950, p: 1.2, ear: 'long', col: ['#7a4527', '#56301a', '#d79a5d'], brow: 1, fav: 'sausage', bl: [['rev', 40], ['feed', 30]] },
+  husky: { n: 'Husky', r: 2, c: 1800, p: .75, ear: 'point', col: ['#7d8ba1', '#56637a', '#ffffff'], mask: 1, brow: 1, eye: '#4aa8e8', fav: 'steak', bl: [['game', 20], ['rank', 8], ['life', 1]] },
+  poodle: { n: 'Poodle', r: 2, c: 2000, p: 1.25, ear: 'puff', col: ['#c98f6b', '#a8714f', '#ecc8ad'], fav: 'pate', bl: [['hint', 2], ['heart', 1], ['bond', 25]] },
+  samoyed: { n: 'Samoyed', r: 2, c: 2300, p: .85, ear: 'point', col: ['#fdfaf3', '#e6dccb', '#ffffff'], mask: 1, curl: 1, fluff: 1, fav: 'cake', bl: [['xp', 12], ['check', 30], ['feed', 25]] },
+  robo: { n: 'Robo Pup', r: 3, c: 4500, p: 1, ear: 'bolt', col: ['#b9c6d8', '#6d7d96', '#e9f1fb'], robo: 1, fav: 'battery', bl: [['xp', 15], ['hint', 1], ['time', 10], ['combo', 3]] },
+  kim: { n: 'Cún Hoàng Kim', r: 3, c: 6000, p: .8, ear: 'flop', col: ['#ffd24a', '#e39a12', '#fff7d1'], blaze: 1, aura: '#ffd24a', fav: 'steak', bl: [['shop', 12], ['bone', 3], ['luck', 15], ['check', 40]] },
+  sao: { n: 'Cún Ngân Hà', r: 3, c: 7500, p: 1.05, ear: 'point', col: ['#5b48b8', '#33237d', '#c9b8ff'], mask: 1, brow: 1, curl: 1, star: 1, eye: '#ff8fe0', aura: '#a98bff', fav: 'cake', bl: [['xp', 20], ['rev', 40], ['rank', 12], ['heart', 1], ['bond', 30]] }
 };
 /* ---------- Trang phục: s = vị trí (h đầu, f mắt, n cổ/lưng). b = vẽ sau lưng ---------- */
 const WEAR = {
@@ -88,51 +92,18 @@ const TALK = {
   happy: [["You're the best!", 'Bạn là nhất!'], ['This is my favorite spot.', 'Đây là chỗ con thích nhất.'], ['What a lovely day!', 'Hôm nay đẹp trời ghê!'], ["Let's go for a walk!", 'Đi dạo thôi!'], ['I love our house.', 'Con yêu nhà mình.'], ["Who's a good dog? Me!", 'Ai là cún ngoan? Con chứ ai!'], ['Did you study today?', 'Hôm nay bạn học chưa?'], ['Chase me if you can!', 'Đuổi con đi nào!']],
   full: [["I'm full.", 'Con no rồi.'], ['That was delicious!', 'Ngon quá đi!'], ['Yummy! Thank you!', 'Ngon ghê! Cảm ơn bạn!']], pet: [['That feels so good!', 'Dễ chịu quá!'], ['A little to the left, please.', 'Sang trái một chút ạ.'], ["Don't stop!", 'Đừng dừng lại!']], bath: [['So fresh and clean!', 'Sạch thơm tho rồi!']], sleep: [['Good night.', 'Chúc ngủ ngon.']]
 };
-/* ---------- Vẽ cún ---------- */
-const EARS = {
-  flop: s => s ? ['M60 50q-26 6-30 60q18 8 28-24z', 'M140 50q26 6 30 60q-18 8-28-24z'] : ['M62 44q-34-8-40 34q4 24 20 16q14-8 14-26z', 'M138 44q34-8 40 34q-4 24-20 16q-14-8-14-26z'],
-  long: () => ['M62 46q-36 2-38 58q4 36 22 30q20-8 20-50z', 'M138 46q36 2 38 58q-4 36-22 30q-20-8-20-50z'],
-  point: s => s ? ['M58 66Q30 44 24 40 50 26 86 42z', 'M142 66q28-22 34-26-26-14-62 2z'] : ['M54 72Q44 34 50 10 78 20 90 42z', 'M146 72q10-38 4-62-28 10-40 32z'],
-  big: s => s ? ['M56 70Q24 50 16 44 46 22 88 42z', 'M144 70q32-20 40-26-30-22-72-2z'] : ['M52 76Q30 30 38 0 76 12 92 42z', 'M148 76q22-46 14-76-38 12-54 42z']
-};
-function puppy(mood = 'hi', wear, still, id) {
-  const act = P && P.pet ? P.pet.act : 'vang'; id = id || act; const B = BREED[id] || BREED.vang, dg = P && P.pet && P.pet.dogs[id];
-  const W = wear && typeof wear === 'object' ? wear : typeof wear === 'string' && wear ? { [WEAR[wear].s]: wear } : wear === '' ? {} : dg ? dg.w : {}, ws = Object.values(W).map(k => WEAR[k]).filter(Boolean);
-  const sad = mood === 'sad' || mood === 'hungry', zz = mood === 'zz', yay = mood === 'yay' || mood === 'eat', ec = B.eye || '#2a1c10', [f, f2, cr] = B.col, anim = !still, rim = B.spot ? ' stroke="#cbd4e2" stroke-width="2"' : '';
-  const eye = x => B.robo ? (zz ? `<path d="M${x - 9} 84h18" stroke="#3b82a8" stroke-width="5" stroke-linecap="round"/>` : yay ? `<path d="M${x - 9} 88l9-10 9 10" stroke="#5ff2ff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : `<rect class="eye" x="${x - 7}" y="${sad ? 80 : 75}" width="14" height="${sad ? 9 : 18}" rx="4" fill="#5ff2ff"/>`)
-    : zz ? `<path d="M${x - 8} 84q8 7 16 0" fill="none" stroke="#2a1c10" stroke-width="4" stroke-linecap="round"/>` : yay ? `<path d="M${x - 8} 87q8-11 16 0" fill="none" stroke="#2a1c10" stroke-width="4.500" stroke-linecap="round"/>` : `<g class="eye"><ellipse cx="${x}" cy="84" rx="${B.eye ? 8 : 7}" ry="9" fill="${ec}"/>${B.eye ? `<circle cx="${x}" cy="84" r="4" fill="#14284b"/>` : ''}<circle cx="${x + 2.500}" cy="80.500" r="2.600" fill="#fff"/></g>`;
-  const E = EARS[B.ear], e = E && E(sad), inner = B.ear === 'point' || B.ear === 'big' ? (sad ? '' : `<path d="M58 58Q52 36 56 22 74 30 80 44zM142 58q6-22 2-36-18 8-24 22z" fill="#f3a7a0" opacity=".75"/>`) : '';
-  const ears = B.ear === 'puff' ? `<g fill="${f2}"><circle cx="42" cy="76" r="17"/><circle cx="36" cy="98" r="16"/><circle cx="158" cy="76" r="17"/><circle cx="164" cy="98" r="16"/></g>` : B.ear === 'bolt' ? `<path d="M40 66h14v36H40q-10-18 0-36zM160 66h-14v36h14q10-18 0-36z" fill="${f2}"/><path d="M100 34V16" stroke="${f2}" stroke-width="5"/><circle class="tw" cx="100" cy="13" r="7" fill="#ff5a6a"/>` : `<path d="${e[0]}" fill="var(--fur2)"/><path d="${e[1]}" fill="var(--fur2)"/>${inner}`;
-  const under = B.ear === 'point' || B.ear === 'big' || B.ear === 'bolt';
-  const tail = B.curl ? '<path d="M146 160q30 0 30-24t-20-22-14 20q4 8 12 4" fill="none" stroke="var(--fur)" stroke-width="14" stroke-linecap="round"/>' : B.robo ? `<path d="M144 162q26-4 30-34" fill="none" stroke="${f2}" stroke-width="8" stroke-linecap="round"/><circle cx="174" cy="126" r="8" fill="#5ff2ff"/>` : B.ear === 'puff' ? '<path d="M143 162q18-6 24-20" stroke="var(--fur)" stroke-width="8" fill="none"/><circle cx="170" cy="136" r="15" fill="var(--fur2)"/>' : '<path d="M143 160q30-6 32-34q10 8 6 24q-6 22-34 24z" fill="var(--fur2)"/>';
-  return `<svg class="pup" viewBox="0 0 200 200" role="img" aria-label="${B.n}" style="--fur:${f};--fur2:${f2};--cream:${cr}">${ws.map(w => w.b || '').join('')}
-<g class="tail"${sad || zz || !anim ? ' style="animation:none"' : ''}>${tail}</g>
-<path d="M58 192q-4-58 42-58t42 58z" fill="var(--fur)"${rim}/><path d="M78 192q-2-40 22-40t22 40z" fill="var(--cream)"/>${B.robo ? `<circle cx="100" cy="172" r="10" fill="#1c2740"/><circle class="tw" cx="100" cy="172" r="5" fill="#2ee6a8"/>` : ''}
-<ellipse cx="78" cy="190" rx="16" ry="9" fill="var(--cream)"/><ellipse cx="122" cy="190" rx="16" ry="9" fill="var(--cream)"/>
-${B.spot ? '<g fill="#2c2c33"><ellipse cx="66" cy="168" rx="8" ry="10"/><circle cx="136" cy="160" r="7"/><circle cx="128" cy="182" r="5"/></g>' : ''}
-<path d="M66 126q34 17 68 0l1 10q-35 17-70 0z" fill="${B.robo ? '#ff7a3d' : '#cf2f36'}"/><circle cx="100" cy="144" r="8" fill="#cde53a" stroke="#8a9d12" stroke-width="2"/>${under ? ears : ''}
-${B.ear === 'puff' ? '<g fill="var(--fur2)"><circle cx="76" cy="38" r="18"/><circle cx="100" cy="28" r="20"/><circle cx="124" cy="38" r="18"/></g>' : ''}<path d="${B.robo ? 'M52 60q0-24 24-24h48q24 0 24 24v48q0 24-24 24H76q-24 0-24-24z' : 'M50 84q0-50 50-50t50 50q0 48-50 48t-50-48z'}" fill="var(--fur)"${rim}/>
-${B.mask ? '<path d="M53 92q2-24 24-26 16 0 23 12 7-12 23-12 22 2 24 26-6 40-47 40T53 92z" fill="var(--cream)"/>' : ''}${B.blaze ? '<path d="M88 38q12-6 24 0l-5 46q-7 7-14 0z" fill="var(--cream)"/>' : ''}${B.ridge ? '<path d="M96 36h8l-2 26h-4z" fill="#2a1c16"/>' : ''}
-${B.brow ? `<g fill="${B.mask ? '#fff' : 'var(--cream)'}"><ellipse cx="79" cy="${B.mask ? 62 : 67}" rx="7" ry="5"/><ellipse cx="121" cy="${B.mask ? 62 : 67}" rx="7" ry="5"/></g>` : ''}${B.spot ? '<g fill="#2c2c33"><circle cx="118" cy="50" r="8"/><circle cx="92" cy="44" r="5"/><circle cx="62" cy="106" r="5"/><circle cx="136" cy="104" r="6"/></g>' : ''}
-${under ? '' : ears}${B.robo ? '<rect x="60" y="68" width="80" height="33" rx="15" fill="#0c1726"/>' : ''}<ellipse cx="100" cy="${B.robo ? 114 : 106}" rx="${B.robo ? 20 : 27}" ry="${B.robo ? 12 : 20}" fill="var(--cream)"/>${eye(77)}${eye(123)}
-<path d="M90 ${B.robo ? 107 : 95}q10-6 20 0q-2 10-10 11q-8-1-10-11z" fill="#2a1c10"/>${yay || mood === 'love' ? '<g fill="#ff8f8f" opacity=".5"><ellipse cx="62" cy="101" rx="8" ry="5"/><ellipse cx="138" cy="101" rx="8" ry="5"/></g>' : ''}
-${B.robo ? '' : sad ? '<path d="M90 119q10-8 20 0" fill="none" stroke="#2a1c10" stroke-width="3.500" stroke-linecap="round"/>' : yay ? `<g class="${mood === 'eat' ? 'chew' : ''}"><path d="M87 109q13 7 26 0q-1 17-13 17t-13-17z" fill="#7c2a2f"/><path d="M93 119q7-5 14 0q-2 7-7 7t-7-7z" fill="#f28a90"/></g>` : '<path d="M88 110q6 7 12 0q6 7 12 0" fill="none" stroke="#2a1c10" stroke-width="3.500" stroke-linecap="round"/>'}
-${mood === 'hungry' ? '<path d="M112 116q8 12 0 17-8-5 0-17z" fill="#7cc9f5"/>' : ''}${zz ? '<text x="152" y="50" font-family="Baloo" font-size="26" fill="#8fa3c8">z z</text>' : ''}${ws.map(w => w.d).join('')}</svg>`;
-}
 /* ---------- Trạng thái cún: tính theo giờ trôi qua, không bao giờ có hậu quả xấu ---------- */
 const newDog = n => ({ n, f: 75, j: 75, c: 90, t: Date.now(), b: 0, w: {}, tr: [] });
-const freshPet = () => ({ act: 'vang', dogs: { vang: newDog('Cún Pro') }, bag: { kibble: 3, chicken: 1 }, wear: [], deco: { bowl: [250, 430], ball: [430, 450] }, own: ['bowl', 'ball'], area: ['yard', 'cafe'], fl: 'wood', wl: 'cream', fls: ['wood'], wls: ['cream'] });
+const freshPet = () => ({ act: 'vang', fav: ['vang'], dogs: { vang: newDog('Cún Pro') }, bag: { kibble: 3, chicken: 1 }, wear: [], deco: { bowl: [250, 430], ball: [430, 450] }, own: ['bowl', 'ball'], area: ['yard', 'cafe'], fl: 'wood', wl: 'cream', fls: ['wood'], wls: ['cream'] });
 const hasDeco = k => Object.keys(P.pet.deco).some(d => DECO[d].k === k);
 function dogOf(id = P.pet.act) {
   const d = P.pet.dogs[id], h = Math.max(0, (Date.now() - d.t) / 36e5); d.t = Date.now(); const dn = (v, hrs) => Math.max(0, v - h * 100 / hrs);
-  d.f = dn(d.f, hasDeco('food') ? 50 : 36); d.j = dn(d.j, hasDeco('toy') || hasDeco('joy') ? 72 : 48); d.c = dn(d.c, hasDeco('clean') ? 190 : 120); return d;
+  d.f = dn(d.f, (hasDeco('food') ? 50 : 36) * (1 + bless('feed') / 100)); d.j = dn(d.j, hasDeco('toy') || hasDeco('joy') ? 72 : 48); d.c = dn(d.c, hasDeco('clean') ? 190 : 120); return d;
 }
 const feel = id => { const d = dogOf(id); return d.f < 25 ? 'hungry' : d.j < 25 ? 'sad' : d.c < 20 ? 'dirty' : 'happy'; };
 const face = id => ({ hungry: 'hungry', sad: 'sad', dirty: 'sad', happy: dogOf(id).j > 70 ? 'yay' : 'hi' }[feel(id)]);
-/** Tác dụng của cún đồng hành. Cún đói thì tạm nghỉ. */
-const buff = id => P && P.pet && P.pet.act === id && (id === 'phuquoc' || dogOf(id).f >= 20);
 const cozy = () => Math.min(10, Math.floor(Object.keys(P.pet.deco).length / 2));
-const xpUp = x => Math.round(x * (1 + (buff('vang') ? .1 : 0) + (buff('robo') ? .15 : 0) + cozy() / 100));
+const xpUp = x => Math.round(x * (1 + bless('xp') / 100 + cozy() / 100));
 const wallet = () => Math.max(0, P.xp - (P.spent || 0));
 /** Trả bằng XP. XP tổng dùng tính thành tích thì không giảm. */
 function pay(c) { if (wallet() < c) { sfx('no'); buzz('no'); toast(`Còn thiếu ${c - wallet()} XP. Học một chặng là có thêm ngay.`); return false; } P.spent = (P.spent || 0) + c; sfx('buy'); buzz('ok'); save(); if (typeof Cloud !== 'undefined') Cloud.soon(); return true; }
@@ -142,7 +113,7 @@ function cleanPet(x, old) {
   if (old && WEAR[old.wear]) f.dogs.vang.w = { [WEAR[old.wear].s]: old.wear }; if (!x || typeof x !== 'object') return f;
   f.wear = arr([...(x.wear || []), ...f.wear], WEAR); f.dogs = {};
   for (const id of Object.keys(BREED)) { const d = (x.dogs || {})[id]; if (!d) continue; const w = {}; for (const s of ['h', 'f', 'n']) if (d.w && WEAR[d.w[s]] && WEAR[d.w[s]].s === s && f.wear.includes(d.w[s])) w[s] = d.w[s]; f.dogs[id] = { n: String(d.n || BREED[id].n).slice(0, 16), f: num(d.f, 0, 100, 60), j: num(d.j, 0, 100, 60), c: num(d.c, 0, 100, 60), t: num(d.t, 0, Date.now(), Date.now()), b: num(d.b, 0, 1e6, 0), w, tr: TRICK.map(t => t[0]).filter(t => (d.tr || []).includes(t)) }; }
-  if (!f.dogs.vang) f.dogs.vang = newDog('Cún Pro'); f.act = arr([x.act], f.dogs)[0] || 'vang'; f.bag = {}; for (const k in FOOD_) { const n = num((x.bag || {})[k], 0, 999, 0) | 0; if (n) f.bag[k] = n; }
+  if (!f.dogs.vang) f.dogs.vang = newDog('Cún Pro'); f.act = arr([x.act], f.dogs)[0] || 'vang'; f.slb = num(x.slb, 0, 4, 0) | 0; f.mil = num(x.mil, 0, 4, 0) | 0; f.frz = num(x.frz, 0, 5, 0) | 0; f.bst = num(x.bst, 0, 99, 0) | 0; f.fav = arr(x.fav || [f.act], f.dogs).slice(0, 5); if (!f.fav.length) f.fav = [f.act]; f.act = f.fav[0]; for (const k in f.dogs) f.dogs[k].lv = bondLv(f.dogs[k].b); f.bag = {}; for (const k in FOOD_) { const n = num((x.bag || {})[k], 0, 999, 0) | 0; if (n) f.bag[k] = n; }
   f.own = arr(x.own, DECO); f.area = arr(['yard', 'cafe', ...(x.area || [])], AREA); f.deco = {}; for (const k of f.own) { const p = (x.deco || {})[k]; if (Array.isArray(p)) f.deco[k] = [num(p[0], 0, 640 * f.area.length, 300), num(p[1], 40, 510, 430)]; }
   f.fls = arr(['wood', ...(x.fls || [])], FLOOR); f.wls = arr(['cream', ...(x.wls || [])], WALL); f.fl = f.fls.includes(x.fl) ? x.fl : 'wood'; f.wl = f.wls.includes(x.wl) ? x.wl : 'cream'; return f;
 }

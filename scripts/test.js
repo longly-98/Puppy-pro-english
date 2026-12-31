@@ -2,7 +2,7 @@
 const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert');
 const c = { window: {}, Math, navigator: { userAgent: '' }, document: { querySelector: () => null, documentElement: { dataset: {} } }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, crypto: globalThis.crypto, TextEncoder, setTimeout, clearTimeout, console };
 c.window = c; vm.createContext(c);
-vm.runInContext(['ver', 'content', 'bank', 'data', 'core', 'gen', 'audio', 'pet', 'lesson', 'path'].map(f => fs.readFileSync(path.join(__dirname, '../www', f + '.js'), 'utf8')).join('\n') + '\n;Object.assign(globalThis,{lint,align,same,toks,Auth,pbk,pbkJS,fresh,gain,grade,learn,due,setP:x=>{P=x},getP:()=>P,day,make,PAT,JOB,STORY,STORY_JOB,CHAT,CHAT_JOB,ACT,BANK,REPLY,ESSAY,genUnit,GSTEP,road,noteMiss,missDue,mix,themes,SHA,sent,cleanPet,freshPet,dogOf,BREED,WEAR,FOOD_,DECO,buff,wallet,VOCAB,word,isDone,NMAX:NAMES})', c);
+vm.runInContext(['ver', 'content', 'bank', 'data', 'core', 'gen', 'audio', 'pet', 'bless', 'lesson', 'path'].map(f => fs.readFileSync(path.join(__dirname, '../www', f + '.js'), 'utf8')).join('\n') + '\n;Object.assign(globalThis,{lint,align,same,toks,Auth,pbk,pbkJS,fresh,gain,grade,learn,due,setP:x=>{P=x},getP:()=>P,day,make,PAT,JOB,STORY,STORY_JOB,CHAT,CHAT_JOB,ACT,BANK,REPLY,ESSAY,genUnit,GSTEP,road,noteMiss,missDue,mix,themes,SHA,sent,cleanPet,freshPet,dogOf,BREED,WEAR,FOOD_,DECO,bless,wallet,VOCAB,word,isDone,NMAX:NAMES})', c);
 let n = 0, bad = 0;
 const clean = (s, at) => { n++; const l = c.lint(s); if (l.length) { bad++; console.log('BÁO NHẦM', at, s, l); } };
 for (const u of c.UNITS) {
@@ -31,7 +31,7 @@ let steps = 0; for (const tr of Object.keys(c.themes)) for (const n of [0, 1, 2,
   const a = []; for (let i = 0; i < 200; i++) a.push(c.sent('hab', 'gt').en); assert(new Set(a).size === 200, 'câu lặp quá gần');
 }
 { // cún: đói theo giờ, dữ liệu bẩn bị lọc, trang phục cũ được chuyển sang
-  const P = c.getP(); P.pet = c.cleanPet(null, { own: ['cap', 'x'], wear: 'cap' }); assert(P.pet.dogs.vang.w.h === 'cap' && P.pet.wear.length === 1); P.pet.dogs.vang.f = 100; P.pet.dogs.vang.t = Date.now() - 18 * 36e5; const f = c.dogOf('vang').f; assert(f > 40 && f < 66, f); assert(c.buff('vang')); P.pet.dogs.vang.f = 5; assert(!c.buff('vang'));
+  const P = c.getP(); P.pet = c.cleanPet(null, { own: ['cap', 'x'], wear: 'cap' }); assert(P.pet.dogs.vang.w.h === 'cap' && P.pet.wear.length === 1); P.pet.dogs.vang.f = 100; P.pet.dogs.vang.t = Date.now() - 18 * 36e5; const f = c.dogOf('vang').f; assert(f > 40 && f < 66, f); P.pet.dogs.vang.f = 90; const b0 = c.bless('xp'); assert(b0 > 9.9); P.pet.dogs.vang.f = 5; assert(c.bless('xp') < b0 * .6); assert(Object.values(c.BREED).every(b => b.bl.length >= b.r + 1 || b.r === 0));
   const d = c.cleanPet({ act: '__proto__', dogs: { vang: { n: '<b>x</b>'.repeat(9), f: 1e9, w: { h: 'glass' } }, zzz: {} }, bag: { kibble: 1e9, constructor: 5 }, own: ['bowl', 'constructor'], deco: { bowl: [1e9, -5], castle: [1, 1] }, fl: 'x' }, {}); assert(d.act === 'vang' && !d.dogs.zzz && d.dogs.vang.f === 100 && !d.dogs.vang.w.h && d.dogs.vang.n.length === 16 && d.bag.kibble === 999 && !Object.keys(d.bag).includes('constructor') && d.own.length === 1 && !d.deco.castle && d.deco.bowl[0] <= 1280 && d.fl === 'wood');
   for (const b of Object.values(c.BREED)) assert(c.FOOD_[b.fav]); P.xp = 100; P.spent = 30; assert(c.wallet() === 70); P.pet = null;
 }

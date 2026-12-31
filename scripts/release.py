@@ -20,6 +20,7 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promi
 self.addEventListener('message', e => {{ if (e.data === 'go') self.skipWaiting(); }});
 self.addEventListener('fetch', e => {{
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (u.pathname.includes('/music/')) return e.respondWith(caches.open('music-1').then(c => c.match(e.request.url).then(r => r || fetch(e.request.url).then(n => {{ if (n.status === 200) c.put(e.request.url, n.clone()); return n; }}))));
   e.respondWith(caches.open(C).then(c => c.match(e.request.mode === 'navigate' ? 'index.html' : e.request, {{ ignoreSearch: true }})).then(r => r || fetch(e.request)));
 }});
 """)

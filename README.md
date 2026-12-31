@@ -49,3 +49,6 @@ App đã cài tự thấy bản mới trong ngày, hoặc vào Tôi → Cập nh
 - Google Play cần gói AAB và mức targetSdk mới nhất; script hiện chỉ tạo APK cài trực tiếp.
 
 Phông Baloo 2 dùng giấy phép OFL (`www/fonts/OFL.txt`). Phiên âm sinh từ CMU Pronouncing Dictionary. Cơ sở giáo trình: `docs/giao-trinh.md`. Cài iPhone: `docs/cai-iphone.md`.
+
+## Âm nhạc
+Nhạc nền nằm ở `www/music/`, tạo bằng `python3 scripts/make_music.py` (cần fluidsynth, fluid-soundfont-gm, ffmpeg, mido). Các giai điệu của Pachelbel, Beethoven, Joplin, Satie, Mozart đã hết bản quyền, phần phối và các bản còn lại viết riêng cho app. Âm sắc FluidR3 GM (MIT).

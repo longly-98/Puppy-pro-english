@@ -73,11 +73,11 @@ const Auth = {
 /* ---------- Tiến độ ---------- */
 const day = (t = new Date()) => Math.floor((t.getTime() - t.getTimezoneOffset() * 60000) / 864e5);
 const BOX = [1, 2, 4, 8, 16, 35, 70]; // số ngày chờ ở mỗi hộp ôn tập
-const fresh = () => ({ v: 1, lv: '', tr: 'gt', goal: 40, xp: 0, bone: 0, st: 0, best: 0, last: 0, hist: {}, q: {}, done: {}, srs: {}, ps: {}, miss: [], seen: [], own: [], wear: '', n: { npc: 0, spoke: 0, games: 0 }, bd: [], rate: 1, mic: 1, bk: 0, theme: 'auto', hi: {}, spent: 0, set: { mus: .35, sfx: .7, voi: 1, vib: 1, lm: 0, track: 'cozy', trackH: 'home', va: '', vf: '', vm: '' }, pet: null, frz: 0, ck: null, mo: 0, unl: {} });
+const fresh = () => ({ v: 1, lv: '', tr: 'gt', goal: 40, xp: 0, bone: 0, st: 0, best: 0, last: 0, hist: {}, q: {}, done: {}, srs: {}, ps: {}, miss: [], seen: [], own: [], wear: '', n: { npc: 0, spoke: 0, games: 0 }, bd: [], rate: 1, mic: 1, bk: 0, theme: 'auto', hi: {}, spent: 0, set: { mus: .35, sfx: .7, voi: 1, vib: 1, lm: 0, track: 'rand', trackH: 'rand', va: '', vf: '', vm: '' }, pet: null, frz: 0, ck: null, mo: 0, unl: {} });
 let U = null, P = null;
 const save = () => { if (U) KV.set('d.' + U, P); };
 function open_(u) { U = u; P = Object.assign(fresh(), KV.get('d.' + u, {})); P.set = { ...fresh().set, ...P.set }; P.pet = cleanPet(P.pet, P); const d = day();
-  if (P.last === d - 2 && buff('phuquoc') && P.frz <= d - 7) { P.frz = d; P.last = d - 1; } if (P.last && P.last < d - 1) P.st = 0; for (const k in P.hist) if (k < d - 60) delete P.hist[k]; save(); }
+  if (P.last === d - 2 && blessN('shield') && P.frz <= d - Math.max(2, 8 - blessN('shield'))) { P.frz = d; P.last = d - 1; } if (P.last === d - 2 && P.pet.frz > 0) { P.pet.frz--; P.last = d - 1; } if (P.last && P.last < d - 1) P.st = 0; for (const k in P.hist) if (k < d - 60) delete P.hist[k]; save(); }
 const today = () => P.hist[day()] || 0;
 const quest = k => { const d = day(); if (P.q.d !== d) P.q = { d, rev: 0, npc: 0, fed: 0, paid: {} }; return k ? P.q[k] : P.q; };
 /** Cộng XP, cập nhật chuỗi ngày. Trả về các phần thưởng mới. */
@@ -86,7 +86,7 @@ function gain(xp, bone) {
   P.xp += xp; P.bone += bone; P.hist[d] = before + xp;
   if (xp && P.last !== d) { P.st = P.last === d - 1 ? P.st + 1 : 1; P.last = d; P.best = Math.max(P.best, P.st); out.push(['🔥', `Chuỗi ${P.st} ngày`]); if (typeof gift === 'function') out.push(['🎁', `Quà mỗi ngày cho cún: ${gift(1)[0]}`]); if (P.st % 7 === 0) { const x = P.st % 30 === 0 ? 300 : 100; P.xp += x; out.push(['🏆', `Học ${P.st} ngày liền: thưởng ${x} XP`]); } else if (P.st % 30 === 0) { P.xp += 300; out.push(['🏆', `Học ${P.st} ngày liền: thưởng 300 XP`]); } }
   const q = quest();
-  for (const [k, ok, t] of QUESTS()) if (ok && !q.paid[k]) { q.paid[k] = 1; P.bone += 10; out.push(['🦴', `${t}: +10 xương`]); }
+  for (const [k, ok, t] of QUESTS()) if (ok && !q.paid[k]) { q.paid[k] = 1; const n = 10 + blessN('quest'); P.bone += n; out.push(['🦴', `${t}: +${n} xương`]); }
   const s = stats(); for (const b of BADGES) if (!P.bd.includes(b[0]) && b[4](s)) { P.bd.push(b[0]); out.push([b[1], `Huy hiệu mới: ${b[2]}`]); }
   save(); if (typeof Cloud !== 'undefined') Cloud.soon(); return out;
 }
@@ -169,8 +169,8 @@ const Voice = {
   stop() { if (Nat.post) Nat.post({ c: 'stop' }); else if (window.speechSynthesis) speechSynthesis.cancel(); for (const k in Nat.wait) { Nat.wait[k](); delete Nat.wait[k]; } },
   /** Đọc câu tiếng Anh. slow=true đọc chậm. Trả về Promise khi đọc xong. */
   say(text, slow, pitch = 1, who) {
-    const cv = Voice.cast ? Voice.cast(who) : { id: '', pitch: 1 }, vol = P && P.set ? P.set.voi : 1; pitch = Math.max(.6, Math.min(1.6, pitch * cv.pitch));
-    Voice.stop(); const rate = (P ? P.rate : 1) * (slow ? 0.6 : 0.95);
+    const cv = Voice.cast ? Voice.cast(who) : { id: '', pitch: 1 }, vol = P && P.set ? P.set.voi : 1; pitch = Math.max(.5, Math.min(1.9, pitch * cv.pitch));
+    Voice.stop(); const rate = (P ? P.rate : 1) * (slow ? 0.6 : 0.95) * (cv.rate || 1);
     text = text.replace(/___/g, ' ');
     document.documentElement.dataset.v = 1; // đang đọc: nút loa nhấp nháy
     return new Promise(res => {

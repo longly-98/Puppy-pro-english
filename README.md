@@ -39,7 +39,7 @@ git commit -am "1.2.0" && git push
 App đã cài tự thấy bản mới trong ngày, hoặc vào Tôi → Cập nhật app. App chỉ nhận tệp đúng mã kiểm; bản tải về hỏng thì tự quay lại bản đi kèm. Khi sửa mã Java hoặc Swift, tăng số `SHELL` ở cả ba nơi và đăng APK mới lên Releases, vì phần này phải cài lại.
 
 ## Lưu ý
-- Tài khoản chỉ ở trên máy. Mật khẩu lưu dạng băm PBKDF2, tiến độ không mã hóa. Đăng nhập dùng để tách người học, không phải để bảo mật dữ liệu nhạy cảm. Chuyển máy bằng mã sao lưu trong mục Tôi.
+- Tài khoản chỉ ở trên máy. Mật khẩu lưu dạng băm PBKDF2, tiến độ không mã hóa. Đăng nhập dùng để tách người học, không phải để bảo mật dữ liệu nhạy cảm. Bản web có thể tự sao lưu tiến độ lên Gist bí mật của người học (cần mã GitHub quyền gist), hoặc lưu ra tệp: xem `www/backup.js`.
 - Muốn bản mới cài đè bản cũ trên Android, phải ký cùng khóa. Đặt secrets `KEYSTORE_B64` và `KEYSTORE_PASS`. Không đưa `android/keys/` lên git.
 - iOS: IPA chưa ký phải được ký bằng Apple ID hoặc tài khoản Apple Developer trước khi cài.
 - Google Play cần gói AAB và mức targetSdk mới nhất; script hiện chỉ tạo APK cài trực tiếp.

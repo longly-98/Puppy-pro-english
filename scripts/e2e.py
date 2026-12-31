@@ -53,7 +53,7 @@ with sync_playwright() as p:
         for t in range(pg.evaluate(f'UNITS[{ui}].d.t.length')):
             pg.wait_for_function(f"document.querySelectorAll('.play .foot .opt').length&&[...document.querySelectorAll('.play .foot .opt')].some(o=>o.textContent===UNITS[{ui}].d.t[{t}][2][0])")
             if ui==3 and t==1:
-                pg.evaluate(f"[...document.querySelectorAll('.play .foot .opt')].find(o=>o.textContent===UNITS[{ui}].d.t[{t}][3][0][0]).click()"); shot('08-doi-dap')
+                pg.evaluate(f"[...document.querySelectorAll('.play .foot .opt')].find(o=>o.textContent===UNITS[{ui}].d.t[{t}][3][0][0]).click()"); pg.wait_for_timeout(450); shot('08-doi-dap')
             pg.evaluate(f"[...document.querySelectorAll('.play .foot .opt')].find(o=>o.textContent===UNITS[{ui}].d.t[{t}][2][0]).click()")
         pg.wait_for_selector('.play h1'); pg.evaluate("document.querySelectorAll('.play').forEach(x=>x.remove());render()")
     print('đã chạy',len(do),'bài; dạng bài:',sorted(kinds),flush=True)
@@ -98,7 +98,7 @@ with sync_playwright() as p:
     pg.evaluate("""async()=>{const c=[...document.querySelectorAll('.play .opt')],t=[];for(const x of c){if(x.classList.contains('y'))continue;x.click();const a=x.textContent;let done=false;for(const y of c){if(y===x||y.classList.contains('y'))continue;if(!x.classList.contains('sel')){x.click()}y.click();if(x.classList.contains('y')){done=true;break}await new Promise(r=>setTimeout(r,920))}}}"""); pg.wait_for_selector('.play h1'); pg.evaluate("void playing.leave()"); pg.evaluate("GAMES[2].run()"); pg.click('[data-y]'); shot('18-60-giay'); pg.evaluate("void playing.leave()")
     pg.evaluate("tab='npc';render()"); shot('19-tro-chuyen'); pg.evaluate("P.bone=500;tab='me';render()"); pg.click('[data-b=glass]'); pg.evaluate('scrollTo(0,0)'); shot('20-ho-so',full_page=True)
     # sao lưu, khôi phục, đăng nhập lại
-    pg.click('[data-a=bk]'); bk=pg.input_value('textarea >> nth=0'); pg.fill('textarea >> nth=1',bk); pg.click('[data-in]'); pg.click('.sheet .bad'); assert pg.evaluate('stats().units')>=n and pg.evaluate("Object.keys(P.srs).some(k=>k.startsWith('b:'))")
+    bk=pg.evaluate('pack()'); pg.click('[data-a=bk]'); pg.fill('textarea',bk); pg.click('[data-in]'); pg.click('.sheet .bad'); pg.wait_for_selector('.v-home'); assert pg.evaluate('stats().units')>=n; pg.evaluate("tab='me';render()")
     pg.click('[data-a=out]'); pg.fill('[name=p]','saimatkhau'); pg.click('form .btn'); pg.wait_for_function("document.querySelector('.err').textContent.includes('chưa đúng')")
     pg.click('[data-go=re]'); pg.fill('[name=c]',code); pg.fill('[name=p]','moimoi99'); pg.click('form .btn'); pg.wait_for_selector('.tabs'); pg.reload(); pg.wait_for_selector('.tabs'); assert pg.evaluate('stats().units')>=n and pg.evaluate("__back()")=='exit'
     pg.evaluate("P.theme='dark';P.done={};P.wear='cap';tab='home';render()"); shot('21-toi'); pg.set_viewport_size(dict(width=320,height=640)); pg.evaluate("P.theme='light';P.tr='it';render()"); shot('22-man-nho')

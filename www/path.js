@@ -57,7 +57,7 @@ function mix(k, tr, skip = []) {
   for (const id of ps) { if (out.length >= k) break; out.push(auto(sent(id, tr))); }
   return out.map(e => ({ ...e, rv: 1 }));
 }
-const patInfo = (p, tr) => { const a = sent(p.id, tr), b = sent(p.id, tr); return { t: 'info', kick: 'Mẫu câu', h: p.n, li: [p.tip, `<b>${a.en}</b><br>${a.vi}`, `<b>${b.en}</b><br>${b.vi}`] }; };
+const patInfo = (p, tr) => { const a = sent(p.id, tr), b = sent(p.id, tr); return { t: 'info', kick: 'Mẫu câu', h: p.n, li: [p.tip, `<b>${a.en}</b> ${say$(a.en)}<br>${a.vi}`, `<b>${b.en}</b> ${say$(b.en)}<br>${b.vi}`] }; };
 const uniq = (n, f) => { const o = [], s = new Set(); for (let i = 0; i < n * 4 && o.length < n; i++) { const g = f(); const k = g.en || g.say; if (!s.has(k)) { s.add(k); o.push(g); } } return o; };
 const GSTEP = [
   u => {

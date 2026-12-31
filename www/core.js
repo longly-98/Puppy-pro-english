@@ -73,7 +73,7 @@ const Auth = {
 /* ---------- Tiến độ ---------- */
 const day = (t = new Date()) => Math.floor((t.getTime() - t.getTimezoneOffset() * 60000) / 864e5);
 const BOX = [1, 2, 4, 8, 16, 35, 70]; // số ngày chờ ở mỗi hộp ôn tập
-const fresh = () => ({ v: 1, lv: '', tr: 'gt', goal: 40, xp: 0, bone: 0, st: 0, best: 0, last: 0, hist: {}, q: {}, done: {}, srs: {}, ps: {}, miss: [], seen: [], own: [], wear: '', n: { npc: 0, spoke: 0, games: 0 }, bd: [], rate: 1, mic: 1, theme: 'auto', hi: {} });
+const fresh = () => ({ v: 1, lv: '', tr: 'gt', goal: 40, xp: 0, bone: 0, st: 0, best: 0, last: 0, hist: {}, q: {}, done: {}, srs: {}, ps: {}, miss: [], seen: [], own: [], wear: '', n: { npc: 0, spoke: 0, games: 0 }, bd: [], rate: 1, mic: 1, bk: 0, theme: 'auto', hi: {} });
 let U = null, P = null;
 const save = () => { if (U) KV.set('d.' + U, P); };
 function open_(u) { U = u; P = Object.assign(fresh(), KV.get('d.' + u, {})); const d = day(); if (P.last && P.last < d - 1) P.st = 0; for (const k in P.hist) if (k < d - 60) delete P.hist[k]; save(); }
@@ -87,7 +87,7 @@ function gain(xp, bone) {
   const q = quest();
   for (const [k, ok, t] of QUESTS()) if (ok && !q.paid[k]) { q.paid[k] = 1; P.bone += 10; out.push(['🦴', `${t}: +10 xương`]); }
   const s = stats(); for (const b of BADGES) if (!P.bd.includes(b[0]) && b[4](s)) { P.bd.push(b[0]); out.push([b[1], `Huy hiệu mới: ${b[2]}`]); }
-  save(); return out;
+  save(); if (typeof Cloud !== 'undefined') Cloud.soon(); return out;
 }
 const QUESTS = () => [['xp', today() >= P.goal, `Đạt ${P.goal} XP`, Math.min(today(), P.goal), P.goal], ['rev', quest('rev') >= 10, 'Ôn 10 từ', Math.min(quest('rev'), 10), 10], ['npc', quest('npc') >= 1, 'Trò chuyện 1 lần', Math.min(quest('npc'), 1), 1]];
 const stats = () => { const d = Object.values(P.done); return { steps: d.reduce((a, x) => a + x.filter(Boolean).length, 0), units: d.filter(x => x.filter(Boolean).length === 5).length, best: P.best, words: Object.keys(P.srs).length, npc: P.n.npc, spoke: P.n.spoke, games: P.n.games }; };
@@ -170,8 +170,9 @@ const Voice = {
   say(text, slow, pitch = 1) {
     Voice.stop(); const rate = (P ? P.rate : 1) * (slow ? 0.6 : 0.95);
     text = text.replace(/___/g, ' ');
+    document.documentElement.dataset.v = 1; // đang đọc: nút loa nhấp nháy
     return new Promise(res => {
-      const id = ++Nat.id, t = setTimeout(done, 2500 + text.length * 160 / rate); function done() { clearTimeout(t); delete Nat.wait[id]; Voice.ended = Date.now(); res(); }
+      const id = ++Nat.id, t = setTimeout(done, 2500 + text.length * 160 / rate); function done() { clearTimeout(t); delete Nat.wait[id]; Voice.ended = Date.now(); if (id === Nat.id) delete document.documentElement.dataset.v; res(); }
       Nat.wait[id] = done;
       if (Nat.post) return Nat.post({ c: 'say', text, rate, pitch, id });
       if (!window.speechSynthesis) return done();

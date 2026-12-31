@@ -1,24 +1,25 @@
 {
- "v": 4,
- "name": "1.2.0",
+ "v": 5,
+ "name": "1.3.0",
  "shell": 2,
  "notes": [
-  "Micro tự bật khi đến lượt bạn nói, không cần bấm",
-  "Trò chuyện rảnh tay với nhân vật ở chế độ Tự nói",
-  "Nói thay vì gõ trong bài viết",
-  "Sửa lỗi báo nhầm máy không nhận dạng được"
+  "Tự sao lưu tiến độ ra ngoài máy, không sợ bị dọn mất",
+  "Nút nghe lại ở mọi câu có âm thanh",
+  "Hiệu ứng khi chọn đáp án",
+  "Giao diện vừa với máy nhỏ, xoay ngang và iPad"
  ],
  "files": {
-  "app.css": "79c35dee51301625acf5f48645e33329aa71b39dc1819d76f250953df2c19b95",
-  "app.js": "2d76a59b4aa0853e95db3afb1af6f093c31f2f9503defec5a34a84646d597dba",
+  "app.css": "cbff58b2e4f0b1529358443df0b3345861c8ad57069ee4283d0cce70c1ee2b04",
+  "app.js": "98d7f9c185679db47cbcfb8ea8498b403e9c9e5c8818814cb139ac847df734c2",
+  "backup.js": "5eef57ac5aeba8907ab18789edfe5139201167b9d7b68a9d15c8dff070138832",
   "bank.js": "f45b00450e74b6989bec80b4a81f66cafa16031332f83050d43b491765980881",
   "content.js": "ac39d70cb5453c801cde8a9db4e9fffafbcc49261c019dc3ed01860e4ede2147",
-  "core.js": "68d5d412bd93f350732c443173a08240c478fb3cfc8727270176993de7e6f907",
+  "core.js": "5c09d58634992e5dd6ad870717d0d11f0e57b242ec5177f23bd198b57c6fb268",
   "data.js": "06c1ccbfb2a7fa2c228f0ba3a8bc7f4ee471743ca992a8078bd800c97e82fcb7",
   "gen.js": "4284ce58d2ec1c71aff19549442e93289a36ec1139d4cd9deb497d01f2f665ca",
-  "index.html": "19fae9b3d7754321d3ece0011ddc9e0097ec390346f8f6fb7b2192899b81c8d3",
-  "lesson.js": "fee9d6b4e459df10f479c6ac2fee5c78e74095016f3f95bfa7fb0b52885bcccb",
-  "path.js": "6c47cb6ec350ee794b05f17315d456c5230d9a669d6daf1aa00510c78113a4d9",
-  "ver.js": "93e15da1a38d2722667391e13716559a7d340a9a710ae6c8cfb88d6bb826c768"
+  "index.html": "adf6bc7e3dc7fa39de67c4127b399f8354b51f01572a636f201ba3dce59505a0",
+  "lesson.js": "35bf70fbfa13fba9e5d37e52e9d0d521b807401efc2507a46b341e3ea3d3255a",
+  "path.js": "256c1dcc55c1f9dc9e7e328603f80f00d3225a01c1e977a55a05b77073d972de",
+  "ver.js": "183df8a93313ed5fe5bd8bd85079828d511c4446fb713b20a8de2a7e638d7ea2"
  }
 }

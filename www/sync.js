@@ -10,7 +10,7 @@ const Net = {
   async acc(body) {
     if (noNet()) throw { net: 1 }; let r, j; const ac = new AbortController(), t = setTimeout(() => ac.abort(), 15000);
     try { r = await fetch(SBU + '/functions/v1/account', { method: 'POST', signal: ac.signal, headers: { apikey: SBK, 'content-type': 'application/json' }, body: JSON.stringify(body) }); j = await r.json(); } catch (e) { throw { net: 1 }; } finally { clearTimeout(t); }
-    if (r.ok) return j; if (r.status >= 500 || !NETE[j.e]) throw { net: 1 }; throw Object.assign(new String(NETE[j.e]), { k: j.e });
+    if (r.ok) return j; if (r.status >= 500 || !NETE[j.e]) throw { net: 1, srv: r.status }; throw Object.assign(new String(NETE[j.e]), { k: j.e });
   },
   keep(u, s, more) { KV.set('sb.' + u, { a: s.a, r: s.r, x: s.x, id: s.id, role: s.role, rev: 0, at: 0, base: null, sum: 0, ...more }); },
   async token() {
@@ -51,7 +51,7 @@ const Net = {
   async link(u, p) { let s; try { s = await Net.acc({ do: 'login', u, p }); } catch (e) { if (e.k !== 'pass') throw e; try { s = await Net.acc({ do: 'signup', u, p }); } catch (x) { throw x.k === 'taken' ? 'Tên này đã có người dùng với mật khẩu khác. Hãy đổi tên đăng nhập rồi thử lại.' : x; } } Net.keep(u, s); return s.code || ''; }
 };
 /** Không tới được máy chủ: phân biệt mất mạng, app cũ, hay mạng chặn máy chủ */
-async function whyNet() { let web = false; try { web = (await fetch(UPSRC + 'update.json?t=' + Date.now(), { cache: 'no-store' })).ok; } catch (e) { /* mất mạng hẳn */ } return !web ? 'Không có mạng. Kiểm tra kết nối rồi thử lại.' : Nat.post && (Nat.caps.shell || 1) < 4 ? 'App đang cài là bản cũ nên chưa nối được máy chủ. Hãy tải APK mới nhất và cài đè.' : 'Có mạng nhưng không tới được máy chủ Supabase. Thử đổi giữa Wi-Fi và 4G rồi bấm lại.'; }
+async function whyNet(e) { if (e && e.srv) return `Máy chủ gặp lỗi (mã ${e.srv}). Không phải do mạng của bạn, thử lại sau ít phút nhé.`; let web = false; try { web = (await fetch(UPSRC + 'update.json?t=' + Date.now(), { cache: 'no-store' })).ok; } catch (e) { /* mất mạng hẳn */ } return !web ? 'Không có mạng. Kiểm tra kết nối rồi thử lại.' : Nat.post && (Nat.caps.shell || 1) < 4 ? 'App đang cài là bản cũ nên chưa nối được máy chủ. Hãy tải APK mới nhất và cài đè.' : 'Có mạng nhưng không tới được máy chủ Supabase. Thử đổi giữa Wi-Fi và 4G rồi bấm lại.'; }
 const isAdmin = () => !!(Net.cfg && Net.cfg.role === 'admin');
 /** Admin có đủ mọi vật phẩm, cún cấp tối đa, mọi bài đều mở */
 function grantAll() { const G = P.pet; for (const k in BREED) { G.dogs[k] = G.dogs[k] || newDog(BREED[k].n); G.dogs[k].b = Math.max(G.dogs[k].b, lvNeed(MAXLV - 1)); G.dogs[k].lv = MAXLV; G.dogs[k].tr = TRICK.map(t => t[0]); } G.wear = Object.keys(WEAR); G.own = Object.keys(DECO); G.area = Object.keys(AREA); G.fls = Object.keys(FLOOR); G.wls = Object.keys(WALL); for (const k in FOOD_) G.bag[k] = 999; P.bone = 9999; G.slb = 4; G.mil = 4; G.frz = 5; G.bst = Math.max(G.bst || 0, 50); }
@@ -72,10 +72,10 @@ const codeSheet = (code, then) => sheet(`<h2>Mã khôi phục của bạn</h2><p
 /** Ghi mật khẩu dạng băm trên máy để lần sau đăng nhập được khi không có mạng */
 async function putLocal(u, p, code) { const all = Auth.users(), salt = all[u] ? all[u].salt : rnd(16), r = all[u] || { salt, at: Date.now(), rh: '' }; r.hash = await pbk(p, salt); if (code) r.rh = await pbk(code, salt); r.bad = 0; delete r.lock; all[u] = r; KV.set('users', all); }
 const Acct = {
-  async up(u, p) { u = Auth.norm(u); if (Auth.has(u)) throw 'Tên này đã có trên máy. Hãy đăng nhập hoặc chọn tên khác.'; let s; try { s = await Net.acc({ do: 'signup', u, p }); } catch (e) { if (!e.net) throw String(e); if (u === 'admin') throw await whyNet(); const r = await Auth.register(u, p); return { u: r.u, code: r.code, local: 1 }; } await putLocal(u, p, s.code); KV.set('me', u); Net.keep(u, s); return { u, code: s.code }; },
+  async up(u, p) { u = Auth.norm(u); if (Auth.has(u)) throw 'Tên này đã có trên máy. Hãy đăng nhập hoặc chọn tên khác.'; let s; try { s = await Net.acc({ do: 'signup', u, p }); } catch (e) { if (!e.net) throw String(e); if (u === 'admin') throw await whyNet(e); const r = await Auth.register(u, p); return { u: r.u, code: r.code, local: 1 }; } await putLocal(u, p, s.code); KV.set('me', u); Net.keep(u, s); return { u, code: s.code }; },
   async in(u, p) {
     u = Auth.norm(u); let s = null, er = null; try { s = await Net.acc({ do: 'login', u, p }); } catch (e) { er = e; } if (s) { await putLocal(u, p); const o = KV.get('sb.' + u, null); Net.keep(u, s, o && o.id === s.id ? { rev: o.rev, at: o.at, base: o.base, sum: o.sum } : {}); KV.set('me', u); return u; }
-    if (!Auth.has(u)) throw er.net ? await whyNet() : String(er); return Auth.login(u, p);
+    if (!Auth.has(u)) throw er.net ? await whyNet(er) : String(er); return Auth.login(u, p);
   },
   async re(u, c, p) { u = Auth.norm(u); let s; try { s = await Net.acc({ do: 'reset', u, c, p }); } catch (e) { if (!Auth.has(u) || KV.get('sb.' + u, null)) throw e.net ? 'Cần có mạng để đặt lại mật khẩu.' : String(e); return Auth.reset(u, c, p); } await putLocal(u, p); Net.keep(u, s); KV.set('me', u); return u; },
   async pass(a, b) { if (Net.cfg) { let s; try { s = await Net.acc({ do: 'password', u: U, p: a, n: b }); } catch (e) { throw e.net ? 'Cần có mạng để đổi mật khẩu.' : e.k === 'pass' ? 'Mật khẩu hiện tại chưa đúng.' : String(e); } const o = Net.cfg; await putLocal(U, b); Net.keep(U, s, { rev: o.rev, at: o.at, base: o.base, sum: o.sum }); } else await Auth.change(U, a, b); },
@@ -86,7 +86,7 @@ const Acct = {
 /** Bật tự lưu cho tài khoản đang có trên máy */
 function linkSheet() {
   sheet(`<h2>Bật tự lưu trực tuyến</h2><p>Tiến độ sẽ tự lưu lên mạng và hiện ngay trên các máy khác của bạn. Nhập mật khẩu của <b>${esc(U)}</b> một lần để bật.</p><form class="stack"><input name="username" autocomplete="username" value="${esc(U)}" hidden><label>Mật khẩu<input name="p" type="password" autocomplete="current-password" required></label><p class="err" role="alert"></p><button class="btn">Bật tự lưu</button><button type="button" class="btn txt" data-n>Để sau</button></form>`, (v, c) => {
-    $('[data-n]', v).onclick = c; $('form', v).onsubmit = async e => { e.preventDefault(); const p = e.target.p.value, er = $('.err', v), b = $('.btn', v); er.textContent = ''; b.disabled = true; try { const o = Net.cfg; if (!o) await Auth.check(U, p, 'hash'); const code = await Net.link(U, p); await putLocal(U, p, code); if (o) Net.set({ rev: o.rev, base: o.base, sum: o.sum }); c(); sfx('chest'); const go = () => { Net.start(); if (playing) playing.leave(); else render(); toast('Đã bật tự lưu trực tuyến.'); }; code ? codeSheet(code, go) : go(); } catch (x) { b.disabled = false; er.textContent = x && x.net ? await whyNet() : String(x); } };
+    $('[data-n]', v).onclick = c; $('form', v).onsubmit = async e => { e.preventDefault(); const p = e.target.p.value, er = $('.err', v), b = $('.btn', v); er.textContent = ''; b.disabled = true; try { const o = Net.cfg; if (!o) await Auth.check(U, p, 'hash'); const code = await Net.link(U, p); await putLocal(U, p, code); if (o) Net.set({ rev: o.rev, base: o.base, sum: o.sum }); c(); sfx('chest'); const go = () => { Net.start(); if (playing) playing.leave(); else render(); toast('Đã bật tự lưu trực tuyến.'); }; code ? codeSheet(code, go) : go(); } catch (x) { b.disabled = false; er.textContent = x && x.net ? await whyNet(x) : String(x); } };
   });
 }
 const netState = () => { const c = Net.cfg; return !c ? 'Chưa bật' : c.out ? 'Cần đăng nhập lại' : Net.msg || (c.at ? 'Đã lưu ' + ago(c.at) : 'Đang bật'); };

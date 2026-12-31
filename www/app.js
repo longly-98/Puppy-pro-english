@@ -20,7 +20,7 @@ function auth(mode) {
   <p class="err" role="alert"></p><button class="btn">${T[1]}</button>
   ${mode === 'in' ? '<button type="button" class="btn alt" data-go="up">Tạo tài khoản mới</button><button type="button" class="btn txt" data-go="re">Quên mật khẩu</button>' : `<button type="button" class="btn txt" data-go="in">${mode === 'up' ? 'Tôi đã có tài khoản' : 'Quay lại đăng nhập'}</button>`}
   ${mode === 'up' ? '<p class="sm mut c">Tiến độ tự lưu trực tuyến. Đăng nhập máy khác là học tiếp được.</p>' : ''}</form>`;
-  $$('[data-go]').forEach(b => b.onclick = () => auth(b.dataset.go));
+  upBar(); $$('[data-go]').forEach(b => b.onclick = () => auth(b.dataset.go));
   $('form').onsubmit = async e => {
     e.preventDefault(); const f = e.target, er = $('.err', f), b = $('.btn', f); er.textContent = ''; b.disabled = true;
     try {
@@ -35,7 +35,7 @@ function onboard() {
   setTheme();
   app.innerHTML = `<div class="wrap stack l" style="padding-bottom:32px"><div><h1>Bạn đang ở mức nào?</h1><p class="mut">Mức theo khung châu Âu CEFR, kèm điểm TOEIC Nghe–Đọc tương ứng để dễ hình dung. Đổi lại lúc nào cũng được.</p></div>
   <button class="btn" data-test>Làm bài xếp lớp (tối đa 16 câu)</button><div class="opts">${LV.map(l => `<button class="opt" data-l="${l}"><span class="row sp"><b class="hd" style="font-size:19px">${LEVELS[l].n}</b><span class="mut sm">${l} · TOEIC ${LEVELS[l].toeic}</span></span><span class="mut">${LEVELS[l].d}</span></button>`).join('')}</div>${P.lv ? '' : '<button class="btn txt" data-rs>Tôi có bản sao tiến độ</button>'}</div>`;
-  const rs = $('[data-rs]'); if (rs) rs.onclick = () => backup(true);
+  upBar(); const rs = $('[data-rs]'); if (rs) rs.onclick = () => backup(true);
   $$('[data-l]').forEach(b => b.onclick = () => goals(b.dataset.l)); $('[data-test]').onclick = () => placement(0);
 }
 function placement(n) {
@@ -178,8 +178,10 @@ function updateSheet(look) {
     go.textContent = 'Cập nhật ngay'; go.onclick = async () => { go.disabled = true; try { await applyUpdate(upd, p => { go.textContent = `Đang tải ${Math.round(p * 100)}%`; }); go.textContent = 'Đang mở lại app…'; } catch (e) { go.disabled = false; go.textContent = 'Thử lại'; m.textContent = e === 'hash' ? 'Bản mới đang được phát hành. Vài phút nữa thử lại nhé.' : 'Mất kết nối khi tải. App vẫn dùng bản cũ, chưa có gì thay đổi.'; } };
   });
 }
+/** Thẻ báo bản mới ở màn đăng nhập và chọn trình độ. Chèn thêm chứ không vẽ lại, để không mất chữ đang gõ */
+function upBar() { if (!upd || P && P.lv) return; const box = $('.auth', app) || $('.wrap', app); if (!box || $('.upb', box)) return; const b = el(`<button type="button" class="card row upb"><span class="gi_">🚀</span><span class="grow"><b>Có bản mới ${esc(upd.name)}</b><br><span class="sm">${upd.notes[0] ? esc(upd.notes[0]) : 'Chạm để cập nhật'}</span></span>${ico('go')}</button>`); b.onclick = () => updateSheet(); box.prepend(b); }
 /** Tự tìm bản mới khi mở app và khi quay lại app, cách nhau ít nhất 30 phút. Có bản mới thì báo ngay ở trang chính */
-let upAt = 0; const autoUpdate = async () => { if (upd || Date.now() - upAt < 18e5 || noNet()) return; upAt = Date.now(); try { upd = await findUpdate(); if (upd && P && P.lv && !playing && !$('#layer').firstChild) { if (tab === 'home') render(); sfx('item', 3); toast(`Có bản mới ${upd.name}. Mở trang chính để cập nhật.`); } } catch (e) { upAt = 0; } };
+let upAt = 0; const autoUpdate = async () => { if (upd || Date.now() - upAt < 18e5 || noNet()) return; upAt = Date.now(); try { upd = await findUpdate(); upBar(); if (upd && P && P.lv && !playing && !$('#layer').firstChild) { if (tab === 'home') render(); sfx('item', 3); toast(`Có bản mới ${upd.name}. Mở trang chính để cập nhật.`); } } catch (e) { upAt = 0; } };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) autoUpdate(); });
 /* ---------- Trò chơi ---------- */
 const gamePool = () => { const known = VOCAB.filter(x => P.srs[x.k]), a = VOCAB.filter(x => x.tr === trOf()); return [...new Map([...known, ...a].map(x => [x.w[0], x])).values()]; };

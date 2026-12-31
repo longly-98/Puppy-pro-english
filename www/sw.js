@@ -1,5 +1,5 @@
 /* Tự sinh bởi scripts/release.py. Giữ app chạy khi không có mạng (bản cài từ trình duyệt). */
-const C = 'puppy-11-e6fc500499', F = ["app.css", "app.js", "art.js", "audio.js", "backup.js", "bank.js", "bless.js", "boot.js", "content.js", "core.js", "data.js", "games.js", "gen.js", "house.js", "index.html", "lesson.js", "path.js", "pet.js", "play.js", "room.js", "settings.js", "sync.js", "ver.js", "voice.js", "fonts/baloo-latin.woff2", "fonts/baloo-viet.woff2", "manifest.webmanifest", "icon-180.png", "icon-192.png"];
+const C = 'puppy-12-4f0eb21cb7', F = ["app.css", "app.js", "art.js", "audio.js", "backup.js", "bank.js", "bless.js", "boot.js", "content.js", "core.js", "data.js", "games.js", "gen.js", "house.js", "index.html", "lesson.js", "path.js", "pet.js", "play.js", "room.js", "settings.js", "sync.js", "ver.js", "voice.js", "fonts/baloo-latin.woff2", "fonts/baloo-viet.woff2", "manifest.webmanifest", "icon-180.png", "icon-192.png"];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(F.map(f => new Request(f, { cache: 'reload' }))))));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('puppy-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('message', e => { if (e.data === 'go') self.skipWaiting(); });

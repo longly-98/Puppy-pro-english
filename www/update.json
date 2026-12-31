@@ -1,13 +1,14 @@
 {
- "v": 11,
- "name": "2.3.1",
+ "v": 12,
+ "name": "2.3.2",
  "shell": 2,
  "notes": [
+  "Báo bản mới ngay cả khi chưa đăng nhập",
   "Sửa lỗi Android báo không có mạng khi tạo tài khoản"
  ],
  "files": {
   "app.css": "1016bab9e03c26a261d146b8099280fb0b793c484bdfc6c141c8ab662e8cf8a5",
-  "app.js": "a4d76772a0dbbd3c102986ef44bade53c461d5e285565cd2367e7295565384b3",
+  "app.js": "34f68a7f5702851013fdf3574bf195f6a75c55e8b06c569d2682a161f968f8b0",
   "art.js": "14ffc1481673489083a44e3fb114c8eefd2e6442e6d1fe5584bdc5e3f3e1f7e7",
   "audio.js": "ae3a5284cfc4fc1c78447e9acf88f723aa1b8860db2f97be757e1fb04d581697",
   "backup.js": "8c7edf5ede098eebf1b88f603527f882ae4d39f983af0c69f412a7e48cd1fc4f",
@@ -28,7 +29,7 @@
   "room.js": "5f6c5eb365f16d1236f6568f6db6f08cd126d7bf403f6725181bdac6b60698f4",
   "settings.js": "6633c2fbd8ae89c6bf7c97cd2954aaac20a5be355fa138d4147f1c3d06749259",
   "sync.js": "34c338fd12e3ee768b4b7b9d6420dda4192d4ee9d60622b19a0b63a7966eff6d",
-  "ver.js": "18dbd272628fd3bbc5e253de0a194137f156cbd5babeb3a46ebace98731d30dc",
+  "ver.js": "b401883b24aca4eda08585908f4d10764ee540548e5e8146aee4ff07a8878237",
   "voice.js": "816ac174d423b3306126beb55ca2675a37930d0df1336afa0f97e68bc0ab5a95"
  }
 }

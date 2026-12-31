@@ -41,7 +41,7 @@ import org.json.JSONObject;
 /** Vỏ Android: mở giao diện trong assets, nối giọng đọc và nhận dạng giọng nói của máy. */
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
-    private static final String UPDATE_HOST = "raw.githubusercontent.com", RELEASES = "https://github.com/longly-98/Puppy-pro-english/";
+    private static final String UPDATE_HOST = "raw.githubusercontent.com", SYNC_HOST = "jadwuhruqvwhbhloplwr.supabase.co", RELEASES = "https://github.com/longly-98/Puppy-pro-english/";
     /** Tăng số này mỗi khi sửa phần native, cùng với "shell" trong scripts/release.py */
     private static final int SHELL = 3;
     private static final int ASK_HEAR = 1, ASK_WEB = 2;
@@ -141,12 +141,12 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Chỉ phục vụ tệp của app. Mạng chỉ mở cho kho cập nhật, chặn mọi kết nối khác. */
+    /** Chỉ phục vụ tệp của app. Mạng chỉ mở cho kho cập nhật và máy chủ đồng bộ, chặn mọi kết nối khác. */
     private class Local extends WebViewClient {
         @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
             String scheme = r.getUrl().getScheme();
             if ("blob".equals(scheme) || "data".equals(scheme)) return null;
-            if ("https".equals(scheme) && UPDATE_HOST.equals(r.getUrl().getHost())) return null;
+            if ("https".equals(scheme) && (UPDATE_HOST.equals(r.getUrl().getHost()) || SYNC_HOST.equals(r.getUrl().getHost()))) return null;
             String p = r.getUrl().getPath();
             if (HOST.equals(r.getUrl().getHost()) && p != null && p.length() > 1) {
                 try {

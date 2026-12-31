@@ -1,6 +1,6 @@
 /* Âm thanh tổng hợp ngay trên máy (không có tệp nhạc nào): hiệu ứng, tiếng cún, nhạc nền, rung */
 'use strict';
-const setOf = k => P && P.set ? P.set[k] : { mus: .35, sfx: .7, voi: 1, vib: 1, lm: 0, track: 'cozy' }[k];
+const setOf = k => P && P.set ? P.set[k] : { mus: .35, sfx: .7, voi: 1, vib: 1, lm: 0, track: 'cozy', trackH: 'home' }[k];
 const Snd = {
   c: null, sg: null, mg: null, nb: null,
   /** Mở sau lần chạm đầu tiên, theo quy định của trình duyệt */
@@ -35,6 +35,12 @@ const FX = {
   dig: () => [0, .13, .26].forEach(t => Snd.noise(.1, { at: t, f: 500, v: .35 })), chest: () => { Snd.noise(.2, { f: 400, v: .2 }); arp([523, 784, 1047, 1319, 1568], .08, { at: 0 }); }
 };
 /** Phát hiệu ứng. Im lặng khi micro đang nghe. */
+Object.assign(FX, {
+  whoosh: () => Snd.noise(.26, { f: 500, to: 3400, v: .16, q: .8 }), bub: n => { Snd.tone(380 + Math.min(n || 1, 10) * 55, .1, { to: 1300, v: .24 }); Snd.noise(.05, { f: 5000, v: .14 }); }, power: () => arp([523, 659, 784, 1047, 1319], .05, { type: 'square', v: .09 }), lock: () => { Snd.noise(.05, { f: 1800, v: .25 }); Snd.tone(150, .13, { at: .06, to: 110, type: 'square', v: .12 }); },
+  horn: () => { [0, .3].forEach(t => [349, 440, 523].forEach(f => Snd.tone(f, .24, { at: t, type: 'sawtooth', v: .07, a: .02 }))); for (let i = 0; i < 6; i++) Snd.noise(.09, { at: .6 + i * .13, f: 900, v: .16 }); }, throw: () => Snd.tone(700, .3, { to: 240, v: .14, type: 'triangle' }), boom: () => { Snd.noise(.35, { f: 900, to: 120, v: .55, type: 'lowpass' }); Snd.tone(160, .3, { to: 45, v: .45 }); }, boss: () => { [98, 104, 98, 147].forEach((f, i) => Snd.tone(f, .3, { at: i * .22, type: 'sawtooth', v: .14 })); Snd.tone(420, .6, { at: .7, to: 760, type: 'sawtooth', v: .08 }); },
+  over: () => { arp([523, 494, 440, 392], .17, { v: .24 }); Snd.tone(262, .9, { at: .7, v: .26, type: 'triangle' }); }, finish: () => { [[523, 0], [523, .13], [523, .26], [698, .4], [880, .62], [1047, .84]].forEach(([f, t]) => { Snd.tone(f, .32, { at: t, type: 'square', v: .09 }); Snd.tone(f / 2, .32, { at: t, type: 'triangle', v: .2 }); }); Snd.noise(.9, { at: .84, f: 6500, v: .09, type: 'highpass' }); },
+  count: () => Snd.tone(900, .035, { v: .09, type: 'triangle' }), stamp: () => { Snd.tone(140, .18, { to: 60, v: .5 }); Snd.noise(.1, { f: 1400, v: .3 }); Snd.tone(1568, .5, { at: .08, v: .12 }); }, item: n => Snd.tone(587 * Math.pow(1.122, (n || 0) * 2), .25, { type: 'triangle', v: .24 })
+});
 const sfx = (k, x) => { if (!setOf('sfx') || Snd.quiet || Voice.cur || !Snd.init()) return; Snd.vol(); FX[k](x); };
 /* ---------- Tiếng cún: p là độ cao giọng theo giống ---------- */
 const Dog = {
@@ -52,6 +58,8 @@ const SONGS = {
   cozy: { n: 'Quán ấm', bpm: 84, ch: [[0, 4, 7, 11], [9, 12, 16, 19], [5, 9, 12, 16], [7, 11, 14, 17]], root: 48, mel: [16, , 19, , 23, , 19, 16, 21, , , 19, 16, , , , 17, , 21, , 24, , 21, 17, 19, , 23, , 26, , , ,], drum: .5, wave: 'triangle' },
   sunny: { n: 'Nông trại nắng', bpm: 112, ch: [[0, 4, 7, 12], [5, 9, 12, 17], [7, 11, 14, 19], [0, 4, 7, 12]], root: 50, mel: [12, 16, 19, , 16, , 19, 24, 21, , 17, , 21, 24, , , 23, , 19, 23, 26, , 23, 19, 16, 19, 12, , , , 16, ,], drum: 1, wave: 'square' },
   night: { n: 'Đêm sao', bpm: 66, ch: [[0, 3, 7, 10], [8, 12, 15, 19], [3, 7, 10, 14], [10, 14, 17, 21]], root: 45, mel: [24, , , , 22, , 19, , 20, , , , , , 15, , 19, , , 22, , , 26, , 22, , , , , , , ,], drum: 0, wave: 'sine' },
+  home: { n: 'Buổi sáng', bpm: 96, ch: [[0, 4, 7, 14], [5, 9, 12, 16], [9, 12, 16, 19], [7, 11, 14, 17]], root: 53, mel: [12, , 16, 19, , 16, 14, , 17, , 21, , 24, 21, , , 16, , 19, 21, , 19, 16, , 14, , 19, , 23, , 19, ,], drum: .7, wave: 'triangle' },
+  end: { n: 'Tổng kết', bpm: 104, ch: [[0, 4, 7, 12], [7, 11, 14, 19], [9, 12, 16, 21], [5, 9, 12, 17]], root: 55, mel: [12, , , 16, , 19, , , 14, , , 19, , 23, , , 16, , , 21, , 24, , , 17, , 21, , 24, , 28, ,], drum: .6, wave: 'triangle' },
   game: { n: 'Giờ chơi', bpm: 138, ch: [[0, 7, 12, 16], [9, 16, 21, 24], [5, 12, 17, 21], [7, 14, 19, 23]], root: 48, mel: [24, , 24, 28, , 31, , 28, 21, , 24, , 28, , 24, , 29, , 33, , 29, 24, , 21, 26, , 31, , 35, , 31, ,], drum: 1.4, wave: 'square' }
 };
 const Music = {
@@ -70,10 +78,10 @@ const Music = {
   }
 };
 /** Chọn nhạc theo chỗ đang đứng. Trong bài học mặc định không có nhạc để dễ nghe. */
-function mood() { if (!P) return Music.play(''); if (document.hidden) return Music.play(''); const g = playing && playing.game; Music.play(g ? 'game' : playing ? (setOf('lm') && !IOSW ? setOf('track') : '') : tab === 'pet' || tab === 'game' ? setOf('track') : ''); }
+function mood() { if (!P || document.hidden) return Music.play(''); Music.play(!playing ? (tab === 'pet' ? setOf('track') : setOf('trackH')) : playing.end ? 'end' : playing.game ? 'game' : playing.shop || playing.set ? setOf('track') : setOf('lm') && !IOSW ? setOf('trackH') : ''); }
 /** Trước khi micro nghe: tắt hẳn âm để không lẫn vào giọng người học */
 const hush = on => { Snd.hold = on; if (!Snd.c) return; if (on) Snd.c.suspend().catch(() => {}); else Snd.c.resume().catch(() => {}); };
-document.addEventListener && (document.addEventListener('pointerdown', () => { if (!Snd.hold) Snd.init(); }, true), document.addEventListener('visibilitychange', () => { if (!Snd.c) return; if (document.hidden) { Music.play(''); Snd.c.suspend().catch(() => {}); } else { Snd.init(); mood(); } }));
+document.addEventListener && (['pointerdown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, () => { if (!Snd.hold && (!Snd.c || Snd.c.state !== 'running')) { Snd.init(); mood(); } }, true)), document.addEventListener('visibilitychange', () => { if (!Snd.c) return; if (document.hidden) { Music.play(''); Snd.c.suspend().catch(() => {}); } else { Snd.init(); mood(); } }));
 /* ---------- Rung ---------- */
 let hapEl; const buzz = (k = 'tap') => {
   if (!setOf('vib')) return; const ms = { tap: 12, ok: [18, 40, 18], no: [60, 50, 60], big: [30, 40, 30, 40, 80] }[k];

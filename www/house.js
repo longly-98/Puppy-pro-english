@@ -46,7 +46,7 @@ function items() {
     e.onpointerdown = ev => { if (!HS.edit) return; ev.preventDefault(); ev.stopPropagation(); e.setPointerCapture(ev.pointerId); st = { x: ev.clientX, y: ev.clientY, a: P.pet.deco[k].slice() }; e.classList.add('dr'); sfx('pick'); };
     e.onpointermove = ev => { if (!st) return; const W = P.pet.area.length * AW, nx = Math.max(D.w / 2, Math.min(W - D.w / 2, st.a[0] + (ev.clientX - st.x) / HS.s)), ny = Math.max(D.wall ? D.h + 10 : 335, Math.min(D.wall ? 310 : 510, st.a[1] + (ev.clientY - st.y) / HS.s)); P.pet.deco[k] = [Math.round(nx), Math.round(ny)]; put(nx, ny); const r = HS.sc.getBoundingClientRect(); if (ev.clientX > r.right - 34) HS.sc.scrollLeft += 7; if (ev.clientX < r.left + 34) HS.sc.scrollLeft -= 7; };
     e.onpointerup = e.onpointercancel = () => { if (!st) return; st = null; e.classList.remove('dr'); sfx('place'); buzz(); save(); };
-    e.onclick = () => { if (HS.edit) return; e.classList.remove('wob'); void e.offsetWidth; e.classList.add('wob'); useItem(k, x); };
+    e.onclick = ev => { if (HS.edit) return; sparkle(ev.clientX, ev.clientY, ['✨', '⭐', '🎵'], 5); e.classList.remove('wob'); void e.offsetWidth; e.classList.add('wob'); useItem(k, x); };
   }
 }
 /** Đồ vật cũng có tác dụng khi chạm */
@@ -60,8 +60,8 @@ function useItem(k, x) {
 function spawn(id, i) {
   const W = P.pet.area.length * AW, e = el(`<button class="dg" data-id="${id}" aria-label="${esc(P.pet.dogs[id].n)}"><i class="sh"></i><span class="bd_">${puppy(face(id), undefined, 0, id)}</span></button>`), d = { id, e, x: Math.min(W - 90, 300 + i * 150 + Math.random() * 60), y: 440 + (i * 37) % 60, wait: 1 + Math.random() * 3, tx: 0, ty: 0, sp: 52 + BREED[id].p * 14, f: 1, m: '' }; HS.dogs.push(d); $('[data-items]', HS.wd).append(e); place(d);
   let r = 0, px = 0, py = 0, mv = 0; e.onpointerdown = ev => { r = 1; mv = 0; px = ev.clientX; py = ev.clientY; }; // xoa trực tiếp lên cún để vuốt ve
-  e.onpointermove = ev => { if (!r || HS.edit) return; mv += Math.abs(ev.clientX - px) + Math.abs(ev.clientY - py); px = ev.clientX; py = ev.clientY; if (mv > 90) { mv = 0; r = 2; stroke(id); } }; e.onpointerup = e.onpointercancel = e.onpointerleave = () => { setTimeout(() => { r = 0; }, 0); };
-  e.onclick = () => { if (HS.edit || r === 2) return; HS.sel = id; dogSnd('bark', id); buzz(); act_(id, 'jump'); say_(id, feel(id)); care(); };
+  e.onpointermove = ev => { if (!r || HS.edit) return; mv += Math.abs(ev.clientX - px) + Math.abs(ev.clientY - py); px = ev.clientX; py = ev.clientY; if (mv > 90) { mv = 0; r = 2; stroke(id, ev); } }; e.onpointerup = e.onpointercancel = e.onpointerleave = () => { setTimeout(() => { r = 0; }, 0); };
+  e.onclick = ev => { if (HS.edit || r === 2) return; sparkle(ev.clientX, ev.clientY); HS.sel = id; dogSnd('bark', id); buzz(); act_(id, 'jump'); say_(id, feel(id)); care(); };
 }
 const place = d => { d.e.style.transform = `translate(${d.x - 65}px,${d.y - 124}px)`; d.e.style.zIndex = 2 + (d.y | 0); d.e.firstElementChild.nextElementSibling.style.transform = d.f < 0 ? 'scaleX(-1)' : ''; };
 function step(dt, t) {
@@ -89,7 +89,7 @@ function care() {
   const A = { feed: () => feedTray(id), pet: () => { stroke(id); toast('Mẹo: xoa ngón tay lên cún để vuốt ve lâu hơn.'); }, play: () => fetchBall(id), bath: () => bath(id), train: () => train(id), wear: () => shopView('wear') };
   $$('[data-a]', c).forEach(b => b.onclick = () => A[b.dataset.a]());
 }
-let strokeT = 0; function stroke(id) { const d = dogOf(id); buzz(); d.j = Math.min(100, d.j + 4); d.b += .5; save(); float(id, r1(['❤️', '💕', '✨']), 3); mood_(id, 'yay', 1400); if (Date.now() - strokeT > 1500) { strokeT = Date.now(); dogSnd(GR() < .5 ? 'pant' : 'love', id); if (GR() < .4) say_(id, 'pet'); } if (HS.sel === id) bars(); }
+let strokeT = 0; function stroke(id, ev) { const d = dogOf(id); buzz(); if (ev) sparkle(ev.clientX, ev.clientY, ['❤️', '💕', '💛', '✨'], 5); act_(id, r1(['wave', 'pop', 'bow'])); sfx('bub', 2 + (GR() * 6 | 0)); d.j = Math.min(100, d.j + 4); d.b += .5; save(); float(id, r1(['❤️', '💕', '✨']), 3); mood_(id, 'yay', 1400); if (Date.now() - strokeT > 1500) { strokeT = Date.now(); dogSnd(GR() < .5 ? 'pant' : 'love', id); if (GR() < .4) say_(id, 'pet'); } if (HS.sel === id) bars(); }
 function feedTray(id) {
   const c = $('[data-care]', HS.m), B = P.pet.bag, ks = Object.keys(FOOD_).filter(k => B[k]); sfx('tap');
   c.innerHTML = `<div class="row sp"><b class="hd">Cho ${esc(P.pet.dogs[id].n)} ăn gì?</b><button class="ib" data-x aria-label="Đóng">${ico('x')}</button></div><div class="fd">${P.bone ? `<button data-f="bone"><span class="fi" style="font-size:38px">🦴</span>Xương<small>×${P.bone}</small></button>` : ''}${ks.map(k => `<button data-f="${k}"><span class="fi">${svgOf(FOOD_[k].d, 100, 100)}</span>${FOOD_[k].n}<small>×${B[k]}${BREED[id].fav === k ? ' 💖' : ''}</small></button>`).join('')}<button data-buy><span class="fi" style="font-size:34px">🛒</span>Mua thêm</button></div>`;

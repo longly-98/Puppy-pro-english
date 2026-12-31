@@ -1,32 +1,33 @@
 {
- "v": 6,
- "name": "2.0.0",
+ "v": 7,
+ "name": "2.1.0",
  "shell": 2,
  "notes": [
-  "Nhà cún: 9 giống cún, cho ăn, vuốt ve, ném bóng, tắm, dạy lệnh tiếng Anh",
-  "Cửa hàng 80 món mua bằng XP, kéo thả trang trí nhà",
-  "4 trò chơi mới: đua cún, nhảy rào, đào kho báu, xếp chữ",
-  "Nhạc nền, tiếng cún, âm thanh khi trả lời đúng sai, rung",
-  "Màn cài đặt đầy đủ: trình độ, tài khoản, âm thanh, giọng app và nhân vật"
+  "Điểm danh nhận XP, đủ 7 ngày và đủ tháng có rương lớn",
+  "Lộ trình khóa theo thứ tự, mở sớm bằng XP, bài tiếp theo nổi bật",
+  "4 trò mới: bong bóng chủ đề, cún chui hố, đoàn tàu câu, đấu trùm mèo",
+  "Thưởng trò chơi theo hạng, màn tổng kết có nhạc và hiệu ứng",
+  "Hiệu ứng chuyển câu, nhạc trang chính, chặn phóng to thu nhỏ"
  ],
  "files": {
-  "app.css": "02fe49f09f5229b1aaa8726f5ee3cae57714ff202957760daf1fac67d4d820d0",
-  "app.js": "c57fab1a046f4851bc3e4d07609a2b48b79566d59115792bcfb2f5fb4ac7c109",
-  "audio.js": "a411f044db98a966f0e54dbd9a0977ba8644bb2b03e0d8440ffdda24d9b13470",
-  "backup.js": "5eef57ac5aeba8907ab18789edfe5139201167b9d7b68a9d15c8dff070138832",
+  "app.css": "8baa5b7f0b28f24fa5a0b5d968a05787b61065443722f3fed0a7e48853af5062",
+  "app.js": "019d6b7555e0a4edaa6310adc7c0aa5aa87db5c0f555581717f83a6d4e4b580a",
+  "audio.js": "14479755297110da69894cea0bcf8ab611d4227ba0ed5ba7ff906648627892bf",
+  "backup.js": "3cded2eefb9eeb18f5c46357c7dc343f299815ab2f983e11404a2d4e35cf360b",
   "bank.js": "f45b00450e74b6989bec80b4a81f66cafa16031332f83050d43b491765980881",
   "boot.js": "8f808dc6bf80f465e7be8c4e1fea0798cca1f76c2d7bf4776c71d5d6941f05ec",
   "content.js": "ac39d70cb5453c801cde8a9db4e9fffafbcc49261c019dc3ed01860e4ede2147",
-  "core.js": "436b6221a3c48c4690d15ce73f194b9a469b2ac7142d36c250643f32b82d6f25",
+  "core.js": "023fe8209a33ff81749cc35e03bb68568e7a3eb33470509160c504e51ad59eae",
   "data.js": "b2035d90d458a0d25e3e638bcfd988feb3e3461b7e5e12315d0b422739a9e4e3",
   "games.js": "39207191296dd5226634beaf11a874d8a4e9044746a40cba024704a68e933c96",
   "gen.js": "4284ce58d2ec1c71aff19549442e93289a36ec1139d4cd9deb497d01f2f665ca",
-  "house.js": "f28857c7aef687be94e667ed805713a3f9a6857c962977024f2fe22769278e5e",
-  "index.html": "9dbd7716579c702620852ca8a82bf6f5bb4bd0aea4a756b8a20aa0040e1f6d58",
-  "lesson.js": "964b24182db26c3c8f51098ffb949ca6713a205361b78f2adc7d15919e3fa4a2",
+  "house.js": "61f3afe1897f5e7f5b8a58f876464e7ca66db6e85c7a1d4c718922e9fddfa749",
+  "index.html": "abef877846639b4ebfe07788b38b8eb49fb2111927c277ec4be0ad87a48e14f2",
+  "lesson.js": "ef1665f5adc94b3fd1e80c20516151b8457ae2334e34f3ca7bf3149d6aa9d094",
   "path.js": "256c1dcc55c1f9dc9e7e328603f80f00d3225a01c1e977a55a05b77073d972de",
   "pet.js": "7157238d9c26f021f61b5e4d439fb0a42ede66aa5407319096c9d10b09df0e54",
-  "settings.js": "529ad739a084d28813e8e30c853b66585c92bdd0939f475178f9d2ead0cd1f46",
-  "ver.js": "5e4fab1e9849e0bffb824a2b28f965454b6e02dfe47bc18bff1b29f066916823"
+  "play.js": "0c534f36cfb3bd4f57f0bf0e645bc9419889d362e57f9793111cb4476241532f",
+  "settings.js": "babc2888a2f9d72153e62dd2edca1fc484ec041a7101881bf059a8c847532a46",
+  "ver.js": "acee298d5ba9993221742989e9dc4885f2b44b8abe34694a1a554c8d1e2c3353"
  }
 }

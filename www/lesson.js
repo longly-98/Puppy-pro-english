@@ -7,6 +7,7 @@ const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j
 const pick = (a, n) => shuf(a).slice(0, n);
 const ICON = {
   home: '<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/>', rep: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>', game: '<circle cx="12" cy="12" r="9"/><path d="M5.5 5.8c4 3.500 4 9 0 12.400M18.500 5.800c-4 3.500-4 9 0 12.400"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   paw: '<ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5.500" cy="10.500" r="1.800"/><circle cx="9.500" cy="6.500" r="1.900"/><circle cx="14.500" cy="6.500" r="1.900"/><circle cx="18.500" cy="10.500" r="1.800"/>',
   chat: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>', me: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.500-7 8-7s8 2 8 7"/>', snd: '<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', ok: '<path d="M5 12.500 10 17.500 19.500 7"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
@@ -51,7 +52,12 @@ function play(list, { title, onEnd, retry = true }) {
   const leave = async () => { if (await ask('Thoát bài này? Phần đang làm sẽ không được lưu.', 'Thoát')) { quit(); render(); } };
   $('.ib', root).onclick = leave; playing = { leave }; if (typeof mood === 'function') mood(); let cur = null;
   const hb = $('[data-h]', root); hb.onclick = () => { const w = $$('.opt', stage).filter(o => !o.disabled && o.textContent !== el(`<i>${cur.opts[0]}</i>`).textContent && !o.classList.contains('cut')); if (!w.length) return; hints--; r1(w).classList.add('cut'); sfx('flip'); buzz(); hb.hidden = true; };
+  let first = true, fun = 0;
+  /* chuyển câu: câu cũ trượt ra, câu mới trượt vào, thỉnh thoảng cún chạy qua cổ vũ */
   function next() {
+    if (dead) return; if (first || !T_(1)) { first = false; return show_(); } if (stage.classList.contains('out')) return; if (Voice.cur) Voice.cur.drop(); Voice.stop(); stage.classList.add('out'); foot.className = 'foot'; foot.firstElementChild.innerHTML = ''; const big = i < q.length && i > 0 && i % 6 === 0 && i !== fun; if (big) { fun = i; runBy(); } else sfx('whoosh'); setTimeout(() => { stage.classList.remove('out'); show_(); }, big ? 900 : 230);
+  }
+  function show_() {
     if (dead) return; if (Voice.cur) Voice.cur.drop(); Voice.stop(); $('.meter i', root).style.width = Math.min(100, i / q.length * 100) + '%';
     if (i >= q.length) { quit(); return onEnd(scored ? right / scored : 1); }
     const ex = cur = q[i++]; hb.hidden = !(hints > 0 && ex.t === 'mcq'); hb.textContent = '✂️' + hints; foot.className = 'foot'; const fb = foot.firstElementChild; fb.innerHTML = ''; stage.innerHTML = '<div></div>'; stage.scrollTop = 0; let closed = false;
@@ -234,11 +240,16 @@ function finish(u, i, acc) {
   const xp = xpUp((first ? 20 : 10) + st * 3), bone = (first ? 4 : 1) * st + (buff('dal') ? 2 : 0), rw = gain(xp, bone), nx = d.findIndex(x => !x); if (first && nx < 0) { rw.unshift(['🎁', `Rương quà xong bài: ${gift(2).join(', ')}`]); save(); }
   endScreen({ h: st === 3 ? 'Xuất sắc!' : st === 2 ? 'Làm tốt lắm!' : 'Xong rồi!', sub: `${u.vi}: ${STEPS[i][0].toLowerCase()}`, st, xp, bone, rw, next: nx >= 0 ? [`Tiếp: ${STEPS[nx][0]}`, () => startStep(u, nx)] : (() => { const n = nextStep(); return n ? [`Bài mới: ${n[0].vi}`, () => startStep(...n)] : null; })() });
 }
-function endScreen({ h, sub, st, xp, bone, rw = [], next, again }) {
-  const root = el(`<div class="play"><div class="stage"><div class="c" style="align-content:center"><div style="width:190px;margin:0 auto">${puppy(st === 1 ? 'hi' : 'yay')}</div>${st ? `<div style="font-size:34px;letter-spacing:6px" aria-label="${st} trên 3 sao">${'⭐'.repeat(st)}<span style="filter:grayscale(1);opacity:.35">${'⭐'.repeat(3 - st)}</span></div>` : ''}<h1>${h}</h1><p class="mut">${sub}</p><div class="row" style="justify-content:center;gap:22px"><span class="stat">+${xp} XP</span><span class="stat">🦴 +${bone}</span></div>${rw.map(r => `<div class="card row" style="text-align:left"><span style="font-size:26px">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div><div class="foot"><div></div></div></div>`);
-  setTimeout(() => { sfx(rw.some(r => r[0] === '🎁') ? 'chest' : 'win'); buzz('big'); dogSnd(st === 1 ? 'bark' : 'love', P.pet.act); burst($('h1', root), 18); if (st === 3) setTimeout(() => burst($('.pup', root), 18), 350); }, 120);
-  const f = $('.foot div', root), add = (t, fn, c = '') => { const b = el(`<button class="btn ${c}">${t}</button>`); b.onclick = () => { root.remove(); playing = null; fn(); }; f.append(b); };
-  if (next) add(...next); if (again) add('Chơi lại', again); add('Về trang chính', render, next || again ? 'alt' : ''); playing = { leave: () => { root.remove(); playing = null; render(); } }; $('#app').append(root); if (typeof mood === 'function') mood();
+/** Màn tổng kết: hiện dần từng phần, nút bấm chỉ xuất hiện sau cùng để không bấm nhầm */
+function endScreen({ h, sub, st, xp, bone, rw = [], next, again, big, rank, good = true }) {
+  const root = el(`<div class="play endv"><div class="rays${good ? '' : ' dim_'}"></div><div class="stage"><div class="c" style="align-content:center"><div class="ep">${puppy(st === 1 || !good ? 'hi' : 'yay')}</div>${st ? `<div class="sts" aria-label="${st} trên 3 sao">${[0, 1, 2].map(i => `<span class="${i < st ? 'on' : ''}">⭐</span>`).join('')}</div>` : ''}${rank ? `<div class="row rkr"><span class="rk rk${rank}" aria-label="Hạng ${rank}">${rank}</span><div><span class="num_">0</span><div class="mut">${big[1]}</div></div></div>` : ''}<h1>${h}</h1><p class="mut">${sub}</p><div class="row ern"><span class="stat">${coinI()} +<span data-x>0</span> XP</span><span class="stat">🦴 +${bone}</span></div><div class="stack rws">${rw.map(r => `<div class="card row"><span style="font-size:26px">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div></div><div class="foot"><div></div></div></div>`);
+  const f = $('.foot div', root), live = () => root.isConnected, at = (ms, fn) => setTimeout(() => { if (live()) fn(); }, T_(ms)), roll = (e, to, ms) => { if (!T_(1) || to < 1) { e.textContent = to; return; } const t0 = performance.now(); let was = -1; const go = t => { if (!live()) return; const v = Math.round(to * Math.min(1, (t - t0) / ms)); if (v !== was) { e.textContent = v; was = v; if (v % Math.ceil(to / 14) === 0) sfx('count'); } if (v < to) requestAnimationFrame(go); }; requestAnimationFrame(go); };
+  const quit = fn => { root.remove(); playing = null; fn(); }, add = (t, fn, c = '') => { const b = el(`<button class="btn ${c}">${t}</button>`); b.onclick = () => { sfx('tap'); quit(fn); }; f.append(b); };
+  let ready = false; playing = { leave: () => { if (ready) quit(render); }, end: 1 }; $('#app').append(root); Music.play('');
+  let t = 150; at(t, () => { if (!rank) { sfx(good ? 'win' : 'over'); } buzz('big'); dogSnd(good && st !== 1 ? 'love' : 'bark', P.pet.act); burst($('.pup', root), 20); });
+  if (st) $$('.sts .on', root).forEach((e, i) => at(t += 330, () => { e.classList.add('go'); sfx('item', i); burst(e, 9); })); if (rank) { at(t += 250, () => roll($('.num_', root), big[0], 750)); at(t += 1000, () => { $('.rk', root).classList.add('go'); sfx('stamp'); buzz('big'); burst($('.rk', root), 18); }); }
+  at(t += 450, () => { $('.ern', root).classList.add('go'); sfx('coin'); roll($('[data-x]', root), xp, 600); }); $$('.rws>*', root).forEach((e, i) => at(t += 380, () => { e.classList.add('go'); sfx(/🎁|🏆/.test(e.textContent) ? 'chest' : 'item', i + 2); burst(e, 8); e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }));
+  at(t += 700, () => { mood(); if (next) add(...next); if (again) add('Chơi lại', again, next ? 'alt' : ''); add('Về trang chính', render, next || again ? 'alt' : ''); f.classList.add('late'); setTimeout(() => { ready = true; f.classList.remove('late'); }, T_(450)); });
 }
 /* ---------- Đối đáp với NPC ---------- */
 function talk(u, free) {

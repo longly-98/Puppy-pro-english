@@ -177,9 +177,9 @@ const Voice = {
     let cv = { id: '', pitch: 1 }; try { if (Voice.cast) cv = Voice.cast(who); } catch (e) { console.error(e); } const vol = P && P.set ? P.set.voi : 1; pitch = Math.max(.5, Math.min(1.9, pitch * cv.pitch));
     Voice.stop(); const rate = (P ? P.rate : 1) * (slow ? 0.6 : 0.95) * (cv.rate || 1);
     text = text.replace(/___/g, ' ');
-    document.documentElement.dataset.v = 1; // đang đọc: nút loa nhấp nháy
+    document.documentElement.dataset.v = 1; if (typeof Snd !== 'undefined') Snd.vol(); // đang đọc: nút loa nhấp nháy, nhạc im hẳn
     return new Promise(res => {
-      const id = ++Nat.id, t = setTimeout(done, 2500 + text.length * 160 / rate); function done() { clearTimeout(t); delete Nat.wait[id]; Voice.ended = Date.now(); if (id === Nat.id) delete document.documentElement.dataset.v; res(); }
+      const id = ++Nat.id, t = setTimeout(done, 2500 + text.length * 160 / rate); function done() { clearTimeout(t); delete Nat.wait[id]; Voice.ended = Date.now(); if (id === Nat.id) { delete document.documentElement.dataset.v; setTimeout(() => { if (!document.documentElement.dataset.v && typeof Snd !== 'undefined') Snd.vol(); }, 600); } res(); }
       Nat.wait[id] = done;
       if (Nat.post) return Nat.post({ c: 'say', text, rate, pitch, id, voice: cv.id, vol });
       if (!window.speechSynthesis) return done();

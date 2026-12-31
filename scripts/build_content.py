@@ -221,6 +221,9 @@ for x in KHO['PIC']: [can(z, 'tranh') for z in x[1][1:]]; them(x[1][0], x[2])
 for x in KHO['ASK']: [can(z, 'hỏi đáp') for z in x[2][1:]]; them(x[1], x[3][0]); them(x[2][0], x[3][1])
 for x in KHO['SW']: can(x[2], 'nói viết'); can(x[4], 'nói viết')
 for x in essay: can(x[3], 'bài mẫu')
+TEN = dict(l.strip().split(' => ', 1) for l in open(ROOT+'/content/dich/ten.txt', encoding='utf8') if ' => ' in l)
+for t in [d['t'] for d in KHO['DOC']+KHO['CLO']+KHO['DLG']+KHO['TLK']]+[d['k'] for d in KHO['DOC']+KHO['CLO'] if d['k'] != 'Email']+[u['g'][0] for u in units]:
+    if t not in TEN: errs.append('thiếu tên tiếng Anh: '+t)
 # ---------- Truyện dài kỳ ----------
 SG, WHO = [], {'N','MI','AV','LE','GR','PR','VI','SA','BI','DR'}
 for f in sorted(glob.glob(ROOT+'/content/truyen/*.txt')):
@@ -267,7 +270,7 @@ open(ROOT+'/www/content.js', 'w', encoding='utf8').write('/* Tự sinh bởi scr
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 open(ROOT+'/www/bank.js', 'w', encoding='utf8').write('/* Tự sinh từ content/kho */\nvar BANK='+J(bank)+',REPLY='+J(reply)+',ESSAY='+J(essay)+';\n')
 open(ROOT+'/www/truyen.js', 'w', encoding='utf8').write('/* Tự sinh từ content/truyen: truyện dài kỳ */\nvar SAGA='+J(SG)+';\n')
-open(ROOT+'/www/dich.js', 'w', encoding='utf8').write('/* Tự sinh từ content/dich: nghĩa từ (GL) và bản dịch câu hỏi, đáp án (TV) */\nvar GL='+J(GL)+',\nTV='+J(TV)+';\n')
+open(ROOT+'/www/dich.js', 'w', encoding='utf8').write('/* Tự sinh từ content/dich: nghĩa từ (GL) và bản dịch câu hỏi, đáp án (TV) */\nvar GL='+J(GL)+',\nTV='+J(TV)+',\nTEN='+J(TEN)+';\n')
 open(ROOT+'/www/kho.js', 'w', encoding='utf8').write('/* Tự sinh từ content/kho: bài luyện và đề thi */\nvar '+',\n'.join(k+'='+J(v) for k, v in KHO.items())+';\n')
 print(', '.join(f'{k} {len(v)}' for k, v in KHO.items()))
 print(len(bank), 'chủ đề,', sum(len(b['w']) for b in bank), 'từ kho,', len(reply), 'cặp phản xạ,', len(essay), 'đề viết')

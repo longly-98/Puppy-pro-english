@@ -10,7 +10,7 @@ const patsOf = tr => JOB.includes(tr) ? PAT.filter(p => p.act && LV.indexOf(p.lv
 function genUnit(tr, n) {
   const T = themes[tr], b = T[n % T.length], round = Math.floor(n / T.length), half = Math.ceil(b.w.length / 2), part = round % 2, L = patsOf(tr);
   const ws = part ? b.w.slice(half) : b.w.slice(0, half);
-  return { id: `${tr.toLowerCase()}~${n}`, gen: 1, tr, n, round, lv: LV.includes(tr) ? tr : P.lv, ic: b.ic, vi: b.vi + (part ? ' (tiếp)' : ''), en: b.en + (round > 1 ? `, ôn vòng ${Math.floor(round / 2) + 1}` : ''), w: ws, ks: ws.map(w => 'b:' + w[0]), pats: [L[2 * n % L.length], L[(2 * n + 1) % L.length]] };
+  return { id: `${tr.toLowerCase()}~${n}`, gen: 1, tr, n, round, lv: LV.includes(tr) ? tr : P.lv, ic: b.ic, vi: b.vi + (part ? ' (tiếp)' : '') + (round > 1 ? `, ôn vòng ${Math.floor(round / 2) + 1}` : ''), en: b.en + (part ? ' 2' : '') + (round > 1 ? `, Round ${Math.floor(round / 2) + 1}` : ''), w: ws, ks: ws.map(w => 'b:' + w[0]), pats: [L[2 * n % L.length], L[(2 * n + 1) % L.length]] };
 }
 const fixedOf = tr => UNITS.filter(u => JOB.includes(tr) ? u.id.startsWith(tr + '-') : u.lv === tr && /^[ab]\d-/.test(u.id));
 const getUnit = id => { const m = /^([a-z]\w)~(\d+)$/.exec(id); return m ? genUnit(LV.includes(m[1].toUpperCase()) ? m[1].toUpperCase() : m[1], +m[2]) : unit(id); };

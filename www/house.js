@@ -152,7 +152,7 @@ function feedTray(id) {
 }
 /** Món ăn bay từ khay vào miệng cún */
 function feed(id, k, btn) {
-  const d = dogOf(id), F = k === 'bone' ? { n: 'Xương', f: 10, j: 8 } : FOOD_[k], x = D_(id); if (!x || x.eat) return; if (d.f > 94) { say_(id, 'full'); dogSnd('yip', id); return toast(`${d.n} no căng rồi.`); }
+  const d = dogOf(id), F = k === 'bone' ? { n: 'Bone', f: 10, j: 8 } : FOOD_[k], x = D_(id); if (!x || x.eat) return; if (d.f > 94) { say_(id, 'full'); dogSnd('yip', id); return toast(`${d.n} no căng rồi.`); }
   if (k === 'bone') { if (!P.bone) return; P.bone--; } else { if (!P.pet.bag[k]) return; if (!--P.pet.bag[k]) delete P.pet.bag[k]; } x.eat = 1; const fav = BREED[id].fav === k, pic = k === 'bone' ? '🦴' : svgOf(F.d, 100, 100), dish = el(`<span class="dish">${pic}</span>`); x.goal = null; x.cb = null; x.wait = 4; x.e.classList.remove('wk', 'rn'); show(x); place(x);
   const a = btn && $('.fi', btn), m_ = $('.pup', x.e).getBoundingClientRect(); if (a && T_(1)) { const r = a.getBoundingClientRect(), f = el(`<span class="fly_">${pic}</span>`); f.style.left = r.left + 'px'; f.style.top = r.top + 'px'; document.body.append(f); const dx = m_.left + m_.width / 2 - r.left - 26, dy = m_.top + m_.height * .72 - r.top - 25; f.animate([{ transform: 'none' }, { transform: `translate(${dx / 2}px,${dy - 60}px) scale(1.5) rotate(180deg)` }, { transform: `translate(${dx}px,${dy}px) scale(1) rotate(360deg)` }], { duration: 520, easing: 'ease-in' }).onfinish = () => f.remove(); sfx('throw'); }
   setTimeout(() => { if (!x.e.isConnected) return; x.e.append(dish); mood_(id, 'eat', 1900); dogSnd('eat', id); buzz(); const cr = setInterval(() => { if (x.e.isConnected) { const b = $('.pup', x.e).getBoundingClientRect(); sparkle(b.left + b.width / 2, b.top + b.height * .66, ['·', '•', '▪'], 3); } }, 260); setTimeout(() => { clearInterval(cr); dish.remove(); dogSnd('gulp', id); }, 1250); }, T_(480));
@@ -196,12 +196,12 @@ function putIn(k) { const D = DECO[k], rm = HS ? HS.room : 1, x = HS && HS.sc &&
 /* ---------- Cửa hàng ---------- */
 /* Quầy đặc biệt: mọi thứ khác mua bằng XP. have: đang có, ok: mua được không, do: nhận hàng */
 const SPEC = {
-  slot: { n: 'Ô cún yêu thích', ic: '🌟', c: () => slotCost(), t: 'Thêm một bé vào danh sách chúc phúc 100%', have: () => `${slots()}/${MAXSLOT} ô`, ok: () => slots() < MAXSLOT, buy: () => { P.pet.slb = (P.pet.slb || 0) + 1; } },
-  boost: { n: 'Nhân đôi XP', ic: '⚡', c: () => 260, t: 'Gấp đôi XP cho 5 chặng học tới', have: () => P.pet.bst ? `Còn ${P.pet.bst} chặng` : '', ok: () => (P.pet.bst || 0) < 90, buy: () => { P.pet.bst = (P.pet.bst || 0) + 5; } },
-  ice: { n: 'Khiên giữ chuỗi', ic: '🧊', c: () => 200, t: 'Giữ nguyên chuỗi khi bạn nghỉ quá 2 ngày', have: () => P.pet.frz ? `Có ${P.pet.frz}/5` : '', ok: () => (P.pet.frz || 0) < 5, buy: () => { P.pet.frz = (P.pet.frz || 0) + 1; } },
-  unit: { n: 'Mở sớm bài kế tiếp', ic: '🔓', c: () => OPENC, t: 'Mở khóa bài đang khóa gần nhất', have: () => { const u = nextLock(); return u ? u.vi : 'Không có bài khóa'; }, ok: () => !!nextLock(), buy: () => { P.unl = { ...P.unl, [nextLock().id]: 1 }; } },
-  bone: { n: 'Túi 10 xương', ic: '🦴', c: () => 60, t: 'Để cho ăn vặt và dạy lệnh', have: () => `Có ${P.bone}`, ok: () => true, buy: () => { P.bone += 10; } },
-  box: { n: 'Hộp bí ẩn', ic: '🎁', c: () => 130, t: 'Ngẫu nhiên 3 đến 6 món: đồ ăn, xương, có thể trúng 500 XP', have: () => '', ok: () => true, buy: () => { const o = gift(3 + (GR() * 3 | 0)); if (GR() < .4) { P.bone += 15; o.push('15 xương'); } if (GR() < .06) { P.xp += 500; o.unshift('500 XP'); } return `Trong hộp có: ${o.join(', ')}`; } }
+  slot: { n: 'Favorite Slot', ic: '🌟', c: () => slotCost(), t: 'Thêm một bé vào danh sách chúc phúc 100%', have: () => `${slots()}/${MAXSLOT} ô`, ok: () => slots() < MAXSLOT, buy: () => { P.pet.slb = (P.pet.slb || 0) + 1; } },
+  boost: { n: 'Double XP', ic: '⚡', c: () => 260, t: 'Gấp đôi XP cho 5 chặng học tới', have: () => P.pet.bst ? `Còn ${P.pet.bst} chặng` : '', ok: () => (P.pet.bst || 0) < 90, buy: () => { P.pet.bst = (P.pet.bst || 0) + 5; } },
+  ice: { n: 'Streak Shield', ic: '🧊', c: () => 200, t: 'Giữ nguyên chuỗi khi bạn nghỉ quá 2 ngày', have: () => P.pet.frz ? `Có ${P.pet.frz}/5` : '', ok: () => (P.pet.frz || 0) < 5, buy: () => { P.pet.frz = (P.pet.frz || 0) + 1; } },
+  unit: { n: 'Unlock Next Lesson', ic: '🔓', c: () => OPENC, t: 'Mở khóa bài đang khóa gần nhất', have: () => { const u = nextLock(); return u ? u.vi : 'Không có bài khóa'; }, ok: () => !!nextLock(), buy: () => { P.unl = { ...P.unl, [nextLock().id]: 1 }; } },
+  bone: { n: 'Bag of 10 Bones', ic: '🦴', c: () => 60, t: 'Để cho ăn vặt và dạy lệnh', have: () => `Có ${P.bone}`, ok: () => true, buy: () => { P.bone += 10; } },
+  box: { n: 'Mystery Box', ic: '🎁', c: () => 130, t: 'Ngẫu nhiên 3 đến 6 món: đồ ăn, xương, có thể trúng 500 XP', have: () => '', ok: () => true, buy: () => { const o = gift(3 + (GR() * 3 | 0)); if (GR() < .4) { P.bone += 15; o.push('15 xương'); } if (GR() < .06) { P.xp += 500; o.unshift('500 XP'); } return `Trong hộp có: ${o.join(', ')}`; } }
 };
 const nextLock = () => { const R = road(trOf(), 6); return R.next.find(u => !unitOpen(u, R)); };
 const SHOPS = [['spec', 'Đặc biệt'], ['food', 'Đồ ăn'], ['dog', 'Cún'], ['wear', 'Trang phục'], ['deco', 'Đồ trang trí'], ['home', 'Nhà cửa']];

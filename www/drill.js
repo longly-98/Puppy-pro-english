@@ -71,22 +71,22 @@ const canStress = w => !/[ -]/.test(w[0]) && /ˈ/.test(w[4]) && syl(w[4])[0] >= 
 const bankAt = lv => VOCAB.filter(v => (v.tr || '') === lv).map(v => v.w);
 const wordAt = (lv, ok) => { const a = bankAt(lv).filter(ok); return r1(a.length ? a : VOCAB.map(v => v.w).filter(ok)); };
 const DRILL = {
-  ears1: { ic: '🖼️', n: 'Nghe tả tranh', d: 'Kiểu TOEIC Part 1', f: () => { const x = Fresh.pick('pic', PIC, 1)[0]; return { t: 'ears', pic: x[0], opts: x[1], vi: x[2] }; } },
-  ears2: { ic: '👂', n: 'Hỏi nhanh đáp nhanh', d: 'Kiểu TOEIC Part 2', f: lv => { const x = near('ask', ASK, lv, 1)[0]; return { t: 'ears', say: x[1], opts: x[2], vi: x[3] }; } },
-  duo: { ic: '🎧', n: 'Nghe hội thoại, bài nói', d: 'Nhiều giọng nam nữ khác nhau', f: lv => { const T = GR() < .6, d = near(T ? 'dlg' : 'tlk', T ? DLG : TLK, lv, 1)[0]; return { t: 'duo', d, q: r1(d.q) }; } },
-  read4: { ic: '📖', n: 'Đọc hiểu', d: 'Email, thông báo, bài báo, quảng cáo', f: lv => { const d = near('doc', DOC, lv, 1)[0]; return { t: 'read4', d, q: r1(d.q) }; } },
-  tfng: { ic: '⚖️', n: 'Đúng, sai, không nói tới', d: 'Kiểu IELTS Reading', f: lv => { const d = near('doc', DOC, lv, 1)[0]; return { t: 'tfng', d, f: r1(d.f) }; } },
-  cloze: { ic: '🧩', n: 'Điền đoạn văn', d: 'Kiểu TOEIC Part 6 và thi THPT', f: lv => ({ t: 'cloze', d: near('clo', CLO, lv, 1)[0] }) },
-  mcq4: { ic: '✅', n: 'Trắc nghiệm ngữ pháp', d: 'Có giải thích từng câu', f: lv => { const x = near('mcq', MCQ, lv, 1)[0]; return { t: 'mcq', kick: 'Chọn từ đúng', q: esc(x[1]), opts: x[2].map(esc), note: esc(x[3]) }; } },
-  err: { ic: '🔍', n: 'Tìm lỗi sai', d: 'Chạm vào chỗ sai trong câu', f: lv => ({ t: 'err', x: near('err', ERR, lv, 1)[0] }) },
-  xform: { ic: '🔄', n: 'Viết lại câu', d: 'Đổi cấu trúc, giữ nguyên ý', f: lv => ({ t: 'xform', x: near('xf', XF, lv, 1)[0] }) },
-  seq: { ic: '🔢', n: 'Sắp xếp hội thoại', d: 'Xếp lời thoại đúng thứ tự', f: lv => { const d = near('seq', DLG, lv, 1)[0]; return { t: 'seq', title: d.t, x: d.x }; } },
-  sort: { ic: '🗂️', n: 'Phân nhóm từ', d: 'Make hay do, since hay for…', f: lv => ({ t: 'sort', g: near('grp', GRP, lv, 1)[0][1] }) },
-  stress: { ic: '🔊', n: 'Trọng âm', d: 'Nghe và chọn âm tiết được nhấn', f: lv => ({ t: 'stress', w: wordAt(lv, canStress) }) },
-  odd: { ic: '👄', n: 'Phát âm khác loại', d: 'Đuôi -ed, -s, âm câm, nguyên âm', f: lv => ({ t: 'odd', x: near('pho', PHO, lv, 1)[0] }) },
-  hfill: { ic: '⌨️', n: 'Nghe điền từ', d: 'Gõ từ còn thiếu trong cụm', f: lv => ({ t: 'hfill', w: wordAt(lv, w => w[5]) }) },
-  talkf: { ic: '🎤', n: 'Nói theo đề', d: 'Đề nói kiểu IELTS và VSTEP', f: lv => ({ t: 'talkf', x: near('noi', SW.filter(x => x[0].startsWith('noi')), lv, 1, x => x[1])[0] }), one: 2 },
-  essay: { ic: '✍️', n: 'Viết thư, viết luận', d: 'Có bài mẫu và soát lỗi thường gặp', f: lv => { const x = near('viet', SW.filter(x => !x[0].startsWith('noi')), lv, 1, x => x[1])[0]; return { t: 'essay', w: [x[2], x[3], x[4]] }; }, one: 1 }
+  ears1: { ic: '🖼️', n: 'Picture Listening', d: 'Nghe tả tranh, kiểu TOEIC Part 1', f: () => { const x = Fresh.pick('pic', PIC, 1)[0]; return { t: 'ears', pic: x[0], opts: x[1], vi: x[2] }; } },
+  ears2: { ic: '👂', n: 'Quick Response', d: 'Nghe hỏi chọn câu đáp, kiểu TOEIC Part 2', f: lv => { const x = near('ask', ASK, lv, 1)[0]; return { t: 'ears', say: x[1], opts: x[2], vi: x[3] }; } },
+  duo: { ic: '🎧', n: 'Conversations & Talks', d: 'Nghe hội thoại và bài nói, nhiều giọng', f: lv => { const T = GR() < .6, d = near(T ? 'dlg' : 'tlk', T ? DLG : TLK, lv, 1)[0]; return { t: 'duo', d, q: r1(d.q) }; } },
+  read4: { ic: '📖', n: 'Reading', d: 'Đọc email, thông báo, bài báo, quảng cáo', f: lv => { const d = near('doc', DOC, lv, 1)[0]; return { t: 'read4', d, q: r1(d.q) }; } },
+  tfng: { ic: '⚖️', n: 'True, False, Not Given', d: 'Đúng, sai, không nói tới, kiểu IELTS', f: lv => { const d = near('doc', DOC, lv, 1)[0]; return { t: 'tfng', d, f: r1(d.f) }; } },
+  cloze: { ic: '🧩', n: 'Text Completion', d: 'Điền từ vào đoạn văn, kiểu TOEIC Part 6 và THPT', f: lv => ({ t: 'cloze', d: near('clo', CLO, lv, 1)[0] }) },
+  mcq4: { ic: '✅', n: 'Grammar Quiz', d: 'Trắc nghiệm ngữ pháp, có giải thích', f: lv => { const x = near('mcq', MCQ, lv, 1)[0]; return { t: 'mcq', kick: 'Chọn từ đúng', q: esc(x[1]), opts: x[2].map(esc), note: esc(x[3]) }; } },
+  err: { ic: '🔍', n: 'Find the Mistake', d: 'Tìm lỗi sai trong câu', f: lv => ({ t: 'err', x: near('err', ERR, lv, 1)[0] }) },
+  xform: { ic: '🔄', n: 'Rewrite It', d: 'Viết lại câu, giữ nguyên ý', f: lv => ({ t: 'xform', x: near('xf', XF, lv, 1)[0] }) },
+  seq: { ic: '🔢', n: 'Put It in Order', d: 'Xếp lời thoại đúng thứ tự', f: lv => { const d = near('seq', DLG, lv, 1)[0]; return { t: 'seq', title: d.t, x: d.x }; } },
+  sort: { ic: '🗂️', n: 'Word Sort', d: 'Phân nhóm từ: make hay do, since hay for…', f: lv => ({ t: 'sort', g: near('grp', GRP, lv, 1)[0][1] }) },
+  stress: { ic: '🔊', n: 'Word Stress', d: 'Chọn âm tiết mang trọng âm', f: lv => ({ t: 'stress', w: wordAt(lv, canStress) }) },
+  odd: { ic: '👄', n: 'Odd Sound Out', d: 'Tìm từ phát âm khác loại: đuôi -ed, -s, âm câm', f: lv => ({ t: 'odd', x: near('pho', PHO, lv, 1)[0] }) },
+  hfill: { ic: '⌨️', n: 'Listen & Fill', d: 'Nghe rồi gõ từ còn thiếu', f: lv => ({ t: 'hfill', w: wordAt(lv, w => w[5]) }) },
+  talkf: { ic: '🎤', n: 'Speak on a Topic', d: 'Nói theo đề, kiểu IELTS và VSTEP', f: lv => ({ t: 'talkf', x: near('noi', SW.filter(x => x[0].startsWith('noi')), lv, 1, x => x[1])[0] }), one: 2 },
+  essay: { ic: '✍️', n: 'Letters & Essays', d: 'Viết thư, viết luận, có bài mẫu và soát lỗi', f: lv => { const x = near('viet', SW.filter(x => !x[0].startsWith('noi')), lv, 1, x => x[1])[0]; return { t: 'essay', w: [x[2], x[3], x[4]] }; }, one: 1 }
 };
 /* đề xếp thoại dùng tên trường title để không đè lên loại bài */
 { const old = EX.seq; EX.seq = (b, e, c) => old(b, { t: e.title, x: e.x.map(l => Array.isArray(l) ? l[1] : l) }, c); }
@@ -98,4 +98,4 @@ function drill(k) {
   const D = DRILL[k], lv = lvOfTr(trOf()), n = D.one || (/read4|tfng|cloze|duo/.test(k) ? 5 : 8), L_ = Array.from({ length: n }, () => drillEx(k, lv)); sfx('tap');
   play(L_, { title: D.n, onEnd: acc => { const b = Math.round(n * 1.6 + acc * 8), xp = xpUp(b), was = (P.dk || (P.dk = {}))[k]; P.dk[k] = Math.round((was == null ? acc : was * .6 + acc * .4) * 100) / 100; const rw = [...gain(xp, 2), ...blessAfter(), ...Plan.tick('drill', k)]; save(); endScreen({ h: acc >= .9 ? 'Xuất sắc!' : acc >= .6 ? 'Làm tốt lắm!' : 'Luyện thêm nhé!', sub: `${D.n}: đúng ${Math.round(acc * 100)}%`, st: acc >= .9 ? 3 : acc >= .6 ? 2 : 1, xp, bone: 2, rw, next: ['Luyện tiếp dạng này', () => drill(k)] }); } });
 }
-function drillHub() { sheet(`<div class="row sp"><h2>Luyện theo dạng bài</h2><button class="ib" data-c aria-label="Đóng">${ico('x')}</button></div><p class="mut">Câu hỏi lấy theo mức ${lvOfTr(trOf())}, ưu tiên câu bạn chưa gặp.</p><div>${Object.entries(DRILL).map(([k, D]) => `<button class="li" data-k="${k}"><span style="font-size:27px">${D.ic}</span><span class="grow"><b>${D.n}</b><br><span class="mut sm">${D.d}</span></span>${ico('go')}</button>`).join('')}</div>`, (v, c) => { $('[data-c]', v).onclick = c; $$('[data-k]', v).forEach(b => b.onclick = () => { c(); drill(b.dataset.k); }); }); }
+function drillHub() { sheet(`<div class="row sp"><h2>Skill Drills</h2><button class="ib" data-c aria-label="Đóng">${ico('x')}</button></div><p class="mut">Câu hỏi lấy theo mức ${lvOfTr(trOf())}, ưu tiên câu bạn chưa gặp.</p><div>${Object.entries(DRILL).map(([k, D]) => `<button class="li" data-k="${k}"><span style="font-size:27px">${D.ic}</span><span class="grow"><b>${D.n}</b><br><span class="mut sm">${D.d}</span></span>${ico('go')}</button>`).join('')}</div>`, (v, c) => { $('[data-c]', v).onclick = c; $$('[data-k]', v).forEach(b => b.onclick = () => { c(); drill(b.dataset.k); }); }); }

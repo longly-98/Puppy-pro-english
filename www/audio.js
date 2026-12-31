@@ -17,7 +17,7 @@ const Snd = {
     Snd.sess('playback'); const c = Snd.c = new A(), lim = c.createDynamicsCompressor(); lim.connect(c.destination); Snd.sg = c.createGain(); Snd.mg = c.createGain(); Snd.sg.connect(lim); Snd.mg.connect(lim); Snd.mg.gain.value = 0;
     const n = Snd.nb = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; Snd.vol(); return c;
   },
-  vol() { if (!Snd.c) return; const t = Snd.c.currentTime; Snd.sg.gain.setTargetAtTime(setOf('sfx') * 2, t, .02); Snd.mg.gain.setTargetAtTime(setOf('mus') * .75 * (document.documentElement.dataset.v ? .25 : 1), t, .15); },
+  vol() { if (!Snd.c) return; const t = Snd.c.currentTime; Snd.sg.gain.setTargetAtTime(setOf('sfx') * 2, t, .02); Snd.mg.gain.setTargetAtTime(document.documentElement.dataset.v ? 0 : setOf('mus') * .75, t, document.documentElement.dataset.v ? .03 : .35); },
   /** f: tần số, to: trượt tới, at: trễ (giây) */
   tone(f, dur, { to, at = 0, type = 'sine', v = .3, out, a = .008 } = {}) {
     const c = Snd.c; if (!c) return; const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
@@ -77,9 +77,9 @@ const Dog = {
 const dogSnd = (k, id) => { if (!setOf('sfx') || Snd.quiet || Voice.cur || !Snd.init()) return; Snd.vol(); const b = BREED[id] || BREED.vang; if (id === 'robo' && /bark|yip|whine|love|arf|howl|giggle/.test(k)) Dog.robo(); if (Dog[k]) Dog[k](b.p); };
 /* ---------- Nhạc nền: các bản thu trong www/music, phát ngẫu nhiên theo từng nơi ---------- */
 const SONGS = {
-  morning: { n: 'Buổi sáng', at: 'home pet' }, canon: { n: 'Canon in D, bản lofi', at: 'home' }, joy: { n: 'Khúc hoan ca', at: 'home end' }, bossa: { n: 'Bossa bên hiên', at: 'home pet' },
-  cozy: { n: 'Quán ấm lofi', at: 'pet home' }, ragtime: { n: 'The Entertainer', at: 'pet game' }, gymno: { n: 'Gymnopédie, đêm yên', at: 'night' }, dream: { n: 'Mơ trên mây', at: 'night' },
-  turk: { n: 'Hành khúc Thổ Nhĩ Kỳ', at: 'game' }, funk: { n: 'Funk đường phố', at: 'game' }, rush: { n: 'Tăng tốc', at: 'game' }
+  morning: { n: 'Morning Light', at: 'home pet' }, canon: { n: 'Canon in D (lofi)', at: 'home' }, joy: { n: 'Ode to Joy', at: 'home end' }, bossa: { n: 'Porch Bossa', at: 'home pet' },
+  cozy: { n: 'Cozy Café', at: 'pet home' }, ragtime: { n: 'The Entertainer', at: 'pet game' }, gymno: { n: 'Gymnopédie (night)', at: 'night' }, dream: { n: 'Cloud Dream', at: 'night' },
+  turk: { n: 'Turkish March', at: 'game' }, funk: { n: 'Street Funk', at: 'game' }, rush: { n: 'Speed Up', at: 'game' }
 };
 const Music = {
   on: '', song: '', last: '', src: null, g: null, tk: 0, buf: new Map(), bad: 0,

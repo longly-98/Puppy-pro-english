@@ -29,7 +29,7 @@ with sync_playwright() as p:
     print('hội thoại luôn có câu trả lời, đủ bản dịch: đạt')
     # bài dài nằm trong khung cuộn, chỉ một nút dịch
     for w,h in ((390,844),(320,568),(844,390)):
-        cx=b.new_context(viewport=dict(width=w,height=h)); cx.add_init_script("window.PP_FAST=1"); cx.route('https://**',lambda r:r.abort()); g=cx.new_page(); g.goto('file://'+R+'/www/index.html'); g.evaluate("open_('t');P.lv=P.flt='B2';P.ck={d:day(),n:1};save();start();window.dd=DOC.find(d=>d.t.startsWith('Bốn ngày'));play([{t:'read4',d:dd,q:dd.q[0]}],{title:'x',onEnd(){}})"); g.wait_for_timeout(500)
+        cx=b.new_context(viewport=dict(width=w,height=h)); cx.add_init_script("window.PP_FAST=1"); cx.route('https://**',lambda r:r.abort()); g=cx.new_page(); g.goto('file://'+R+'/www/index.html'); g.evaluate("open_('t');P.lv=P.flt='B2';P.ck={d:day(),n:1};save();start();window.dd=DOC.find(d=>d.t.startsWith('The Four'));play([{t:'read4',d:dd,q:dd.q[0]}],{title:'x',onEnd(){}})"); g.wait_for_timeout(500)
         r=g.evaluate("(()=>{const b=document.querySelector('.play .docb'),v=[...document.querySelectorAll('.play .trb')].filter(x=>x.offsetWidth).length;return [b.clientHeight,b.scrollHeight,innerHeight,v]})()"); assert r[0]<=r[2]*.53 and r[1]>r[0]*1.5 and r[3]==1,r
         g.evaluate("document.querySelector('.play [data-dich=doc]').click()"); assert g.evaluate("[...document.querySelectorAll('.play .opt')].every(o=>o.dataset.vx)"); w==390 and (g.wait_for_timeout(300),g.screenshot(path='/tmp/shots/B1-cuon.png'))
         if w==390:

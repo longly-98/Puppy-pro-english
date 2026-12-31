@@ -27,3 +27,5 @@
   pat('dsp', 'B2', 1, 'Bất chấp', 'Despite + danh từ. Although + mệnh đề.', c => { const r = r1(L('the bad weather=thời tiết xấu;the heavy traffic=kẹt xe;the noise=tiếng ồn;the long delay=việc chậm trễ kéo dài;the high cost=chi phí cao;the late hour=giờ đã muộn')), s = c.s(), v = r1(duty(c.V)); return [`[Despite|Although|Because] ${r.en}, ${s.en} ${VED(v.v)}.`, `bất chấp ${r.vi}, ${s.vi} vẫn ${v.vi}.`]; });
   PAT.forEach(p => { PATID[p.id] = p; });
 }
+
+PAT.forEach(p => { p.vn = p.n; p.n = TEN[p.n] || p.n; });

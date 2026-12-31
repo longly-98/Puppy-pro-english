@@ -6,6 +6,7 @@ const el = (h) => { const t = document.createElement('template'); t.innerHTML = 
 const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = (a, n) => shuf(a).slice(0, n);
 const ICON = {
+  star: '<path d="M12 3.500l2.700 5.500 6 .9-4.400 4.200 1 6-5.300-2.800-5.300 2.800 1-6L3.300 9.900l6-.9z"/>',
   home: '<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/>', rep: '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>', game: '<circle cx="12" cy="12" r="9"/><path d="M5.5 5.8c4 3.500 4 9 0 12.400M18.500 5.800c-4 3.500-4 9 0 12.400"/>',
   lock: '<rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   paw: '<ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5.500" cy="10.500" r="1.800"/><circle cx="9.500" cy="6.500" r="1.900"/><circle cx="14.500" cy="6.500" r="1.900"/><circle cx="18.500" cy="10.500" r="1.800"/>',
@@ -61,7 +62,7 @@ function play(list, { title, onEnd, retry = true, adapt = false, boss = null, li
   let first = true, fun = 0;
   /* chuyển câu: câu cũ trượt ra, câu mới trượt vào, thỉnh thoảng cún chạy qua cổ vũ */
   function next() {
-    if (dead) return; if (first || !T_(1)) { first = false; return show_(); } if (stage.classList.contains('out')) return; if (Voice.cur) Voice.cur.drop(); Voice.stop(); stage.classList.add('out'); foot.className = 'foot'; foot.firstElementChild.innerHTML = ''; const big = i < q.length && i > 0 && i % 6 === 0 && i !== fun; if (big) { fun = i; runBy(); } else sfx('whoosh'); setTimeout(() => { stage.classList.remove('out'); show_(); }, big ? 900 : 230);
+    if (dead) return; if (first || !T_(1)) { first = false; return show_(); } if (stage.classList.contains('out')) return; if (Voice.cur) Voice.cur.drop(); Voice.stop(); stage.classList.add('out'); foot.className = 'foot'; foot.firstElementChild.innerHTML = ''; const big = i < q.length && i % 5 === 0 && i !== fun, go = () => { stage.classList.remove('out'); show_(); }; if (big) { fun = i; breakTime(i, q.length, combo, go); } else { sfx('whoosh'); setTimeout(go, 620); }
   }
   function show_() {
     if (dead) return; if (Voice.cur) Voice.cur.drop(); Voice.stop(); $('.meter i', root).style.width = Math.min(100, i / q.length * 100) + '%';
@@ -232,11 +233,11 @@ const wordEx = {
   gap: (w, k) => w[5] ? { t: 'type', wd: w, kick: 'Điền từ còn thiếu', q: w[2].replace(new RegExp('\\b' + w[5].replace(/[-]/g, '\\-') + '\\b'), '___'), vi: w[3] || w[1], ans: w[5], full: w[2], k } : wordEx.en(w, k)
 };
 const STEPS = [
-  ['Từ vựng', 'word', u => { const k = i => u.id + ':' + i, out = []; [[0, 1, 2, 3], [4, 5, 6, 7]].forEach(g => { g.forEach(i => out.push({ t: 'card', w: u.v[i] })); g.forEach((i, j) => out.push(wordEx[['vi', 'hear', 'en', 'vi'][j]](u.v[i]))); out.push({ t: 'match', pairs: g.map(i => u.v[i]) }); }); pick([0, 1, 2, 3, 4, 5, 6, 7], 3).forEach(i => out.push(wordEx.gap(u.v[i]))); return out; }],
-  ['Ngữ pháp', 'gram', u => [{ t: 'info', h: u.g[0], li: u.g[1] }, ...u.q.map(q => ({ t: 'mcq', kick: 'Chọn từ đúng', q: q[0], opts: q[1], note: q[2] })), ...pick([...u.s, ...u.v.map(w => [w[2], w[3]])].filter(s => { const n = s[0].split(' ').length; return n >= 4 && n <= 10; }), 4).map(s => ({ t: 'order', en: s[0], vi: s[1] }))]],
-  ['Nghe đọc', 'read', u => { const q = u.r.q; return [...q.slice(0, 2).map(x => ({ t: 'mcq', kick: `Nghe bài “${u.r.t}”, chưa xem chữ`, big: 1, say: u.r.x, sv: u.r.v, st: u.r.t, q: x[0], opts: x[1] })), { t: 'mcq', kick: `Đọc bài “${u.r.t}”. Chạm vào từ để nghe và xem nghĩa`, pass: u.r.x, sv: u.r.v, q: q[2][0], opts: q[2][1] }, ...pick([...u.s, ...u.v.map(w => [w[2], w[3]])].filter(s => s[0].split(' ').length <= 8), 3).map(s => ({ t: 'write1', mode: 'dic', en: s[0], vi: s[1] }))]; }],
-  ['Đối đáp', 'chat', null],
-  ['Nói, viết', 'pen', u => [...u.s.slice(0, 4).map(s => ({ t: 'speak', en: s[0], vi: s[1] })), ...pick(u.v.map(w => [w[2], w[3]]), 2).map(s => ({ t: 'write1', mode: 'tr', en: s[0], vi: s[1] })), { t: 'essay', w: u.w }]]
+  ['Vocab', 'word', u => { const k = i => u.id + ':' + i, out = []; [[0, 1, 2, 3], [4, 5, 6, 7]].forEach(g => { g.forEach(i => out.push({ t: 'card', w: u.v[i] })); g.forEach((i, j) => out.push(wordEx[['vi', 'hear', 'en', 'vi'][j]](u.v[i]))); out.push({ t: 'match', pairs: g.map(i => u.v[i]) }); }); pick([0, 1, 2, 3, 4, 5, 6, 7], 3).forEach(i => out.push(wordEx.gap(u.v[i]))); return out; }],
+  ['Grammar', 'gram', u => [{ t: 'info', h: u.g[0], li: u.g[1] }, ...u.q.map(q => ({ t: 'mcq', kick: 'Chọn từ đúng', q: q[0], opts: q[1], note: q[2] })), ...pick([...u.s, ...u.v.map(w => [w[2], w[3]])].filter(s => { const n = s[0].split(' ').length; return n >= 4 && n <= 10; }), 4).map(s => ({ t: 'order', en: s[0], vi: s[1] }))]],
+  ['Listening', 'read', u => { const q = u.r.q; return [...q.slice(0, 2).map(x => ({ t: 'mcq', kick: `Nghe bài “${u.r.t}”, chưa xem chữ`, big: 1, say: u.r.x, sv: u.r.v, st: u.r.t, q: x[0], opts: x[1] })), { t: 'mcq', kick: `Đọc bài “${u.r.t}”. Chạm vào từ để nghe và xem nghĩa`, pass: u.r.x, sv: u.r.v, q: q[2][0], opts: q[2][1] }, ...pick([...u.s, ...u.v.map(w => [w[2], w[3]])].filter(s => s[0].split(' ').length <= 8), 3).map(s => ({ t: 'write1', mode: 'dic', en: s[0], vi: s[1] }))]; }],
+  ['Dialogue', 'chat', null],
+  ['Speaking', 'pen', u => [...u.s.slice(0, 4).map(s => ({ t: 'speak', en: s[0], vi: s[1] })), ...pick(u.v.map(w => [w[2], w[3]]), 2).map(s => ({ t: 'write1', mode: 'tr', en: s[0], vi: s[1] })), { t: 'essay', w: u.w }]]
 ];
 function startStep(u, i) {
   if (u.gen) { const l = GSTEP[i](u); if (l) return play([...l, ...extra_(i, u.lv, 2, i ? null : u.w)], { title: STEPS[i][0], adapt: true, onEnd: acc => finish(u, i, acc) }); u.d = chat(u.tr); }
@@ -250,7 +251,7 @@ function finish(u, i, acc) {
   const cb = i === 3 ? 0 : Math.round(P5 * bless('combo')), xp0 = (first ? 20 : 10) + st * 3, bo = P.pet.bst > 0 ? 2 : 1, xp = (xpUp(xp0) + cb) * bo, xb = blessN('bone'), bone = (first ? 4 : 1) * st + xb, rw = [...gain(xp, bone), ...blessAfter(), ...Plan.tick('step')], nx = d.findIndex(x => !x); if (first && nx < 0) { rw.unshift(['🎁', `Rương quà xong bài: ${gift(2).join(', ')}`]); save(); }
   if (bo > 1) { P.pet.bst--; rw.push(['⚡', `Nhân đôi XP, còn ${P.pet.bst} chặng`]); }
   if (xp > xp0 || xb) rw.push(['🌟', `Cún chúc phúc: ${[xp / bo > xp0 ? `+${Math.round(xp / bo - xp0)} XP` : '', xb ? `+${xb} xương` : ''].filter(Boolean).join(', ')}`]); save();
-  endScreen({ h: st === 3 ? 'Xuất sắc!' : st === 2 ? 'Làm tốt lắm!' : 'Xong rồi!', sub: `${u.vi}: ${STEPS[i][0].toLowerCase()}`, st, xp, bone, rw, next: nx >= 0 ? [`Tiếp: ${STEPS[nx][0]}`, () => startStep(u, nx)] : (() => { const n = nextStep(); return n ? [`Bài mới: ${n[0].vi}`, () => startStep(...n)] : null; })() });
+  endScreen({ h: st === 3 ? 'Xuất sắc!' : st === 2 ? 'Làm tốt lắm!' : 'Xong rồi!', sub: `${u.en}: ${STEPS[i][0]}`, st, xp, bone, rw, next: nx >= 0 ? [`Tiếp: ${STEPS[nx][0]}`, () => startStep(u, nx)] : (() => { const n = nextStep(); return n ? [`Bài mới: ${n[0].en}`, () => startStep(...n)] : null; })() });
 }
 /** Màn tổng kết: hiện dần từng phần, nút bấm chỉ xuất hiện sau cùng để không bấm nhầm */
 function endScreen({ h, sub, st, head = '', xp, bone, rw = [], next, again, againT = 'Chơi lại', big, rank, good = true }) {

@@ -25,7 +25,7 @@ const Cloud = {
   /** Mở app: máy nào học nhiều hơn thì lấy bản đó */
   async pull() { const c = Cloud.cfg; if (!c || !c.id || !P || navigator.onLine === false) return; try { const r = await Cloud.read(c.t, c.id); if (r && P && r.xp > P.xp) { P = { ...r, miss: P.miss, seen: P.seen }; save(); if (!playing) render(); } else if (!r || r.xp < P.xp) Cloud.push(); } catch (e) { Cloud.msg = e === 'auth' ? 'Mã GitHub đã hết hạn hoặc bị thu hồi' : ''; } },
   /** Gom thay đổi: nghỉ tay 45 giây mới gửi, và hai lần gửi cách nhau ít nhất 10 phút */
-  soon() { const c = Cloud.cfg; if (!c) return; Cloud.dirty = true; clearTimeout(Cloud.timer); Cloud.timer = setTimeout(Cloud.push, Math.max(Cloud.idle, (c.at || 0) + Cloud.gap - Date.now())); }
+  soon() { if (typeof Net !== 'undefined') Net.soon(); const c = Cloud.cfg; if (!c) return; Cloud.dirty = true; clearTimeout(Cloud.timer); Cloud.timer = setTimeout(Cloud.push, Math.max(Cloud.idle, (c.at || 0) + Cloud.gap - Date.now())); }
 };
 document.addEventListener('visibilitychange', () => { const c = Cloud.cfg; if (document.hidden && c && P && Cloud.dirty && Date.now() - (c.at || 0) > Cloud.gap / 5) Cloud.push(); });
 /* ---------- Tệp sao lưu ---------- */
@@ -60,4 +60,4 @@ function backup(isNew) {
   });
 }
 /** Nhắc khi đã học kha khá mà chưa có bản sao nào gần đây */
-const needBackup = () => !Nat.post && !window.PP_NOSW && !Cloud.cfg && stats().steps >= 5 && day() - (P.bk || 0) >= 14;
+const needBackup = () => !Net.cfg && !Nat.post && !window.PP_NOSW && !Cloud.cfg && stats().steps >= 5 && day() - (P.bk || 0) >= 14;

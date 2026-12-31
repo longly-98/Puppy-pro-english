@@ -104,9 +104,9 @@ const feel = id => { const d = dogOf(id); return d.f < 25 ? 'hungry' : d.j < 25 
 const face = id => ({ hungry: 'hungry', sad: 'sad', dirty: 'sad', happy: dogOf(id).j > 70 ? 'yay' : 'hi' }[feel(id)]);
 const cozy = () => Math.min(10, Math.floor(Object.keys(P.pet.deco).length / 2));
 const xpUp = x => Math.round(x * (1 + bless('xp') / 100 + cozy() / 100));
-const wallet = () => Math.max(0, P.xp - (P.spent || 0));
+const wallet = () => typeof isAdmin === 'function' && isAdmin() ? 999999 : Math.max(0, P.xp - (P.spent || 0));
 /** Trả bằng XP. XP tổng dùng tính thành tích thì không giảm. */
-function pay(c) { if (wallet() < c) { sfx('no'); buzz('no'); toast(`Còn thiếu ${c - wallet()} XP. Học một chặng là có thêm ngay.`); return false; } P.spent = (P.spent || 0) + c; sfx('buy'); buzz('ok'); save(); if (typeof Cloud !== 'undefined') Cloud.soon(); return true; }
+function pay(c) { if (wallet() < c) { sfx('no'); buzz('no'); toast(`Còn thiếu ${c - wallet()} XP. Học một chặng là có thêm ngay.`); return false; } if (typeof isAdmin !== 'function' || !isAdmin()) P.spent = (P.spent || 0) + c; sfx('buy'); buzz('ok'); save(); if (typeof Cloud !== 'undefined') Cloud.soon(); return true; }
 /** Dữ liệu cũ hoặc bản sao: chỉ giữ phần hợp lệ */
 function cleanPet(x, old) {
   const f = freshPet(), num = (v, a, b, d) => Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d, arr = (a, T) => [...new Set(Array.isArray(a) ? a : [])].filter(k => Object.prototype.hasOwnProperty.call(T, k)); f.wear = arr(old && old.own, WEAR);

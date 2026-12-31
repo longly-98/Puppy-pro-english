@@ -32,7 +32,7 @@ def solve(pg, limit=60):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None)
     cx=b.new_context(viewport=dict(width=390,height=844),device_scale_factor=2,locale='vi-VN'); cx.add_init_script(STUB+HOOK); pg=cx.new_page()
-    pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' and 'music/' not in m.text and 'Failed to load resource' not in m.text else None)
+    pg.route('https://*.supabase.co/**',lambda r:r.abort()); pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' and 'music/' not in m.text and 'Failed to load resource' not in m.text and 'supabase' not in m.text else None)
     pg.goto('file://'+ROOT+'/www/index.html'); shot=lambda n,**k:(pg.wait_for_timeout(250),pg.screenshot(path=f'{SH}/{n}.png',**k))
     shot('01-dang-nhap'); pg.fill('[name=u]','lan_98'); pg.fill('[name=p]','123'); pg.click('form .btn'); pg.wait_for_function("document.querySelector('.err').textContent"); 
     pg.fill('[name=p]','puppy123'); pg.click('form .btn'); pg.wait_for_selector('.code'); code=pg.inner_text('.code'); pg.click('.sheet .btn')

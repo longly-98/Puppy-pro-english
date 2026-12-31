@@ -82,8 +82,8 @@ function checkin() {
 /* ---------- Khóa bài ---------- */
 const OPENC = 80;
 /** Bài mở khi mọi bài trước đã xong, đã học dở, hoặc đã mở bằng XP */
-const unitOpen = (u, R) => (P.done[u.id] || []).some(Boolean) || !!(P.unl || {})[u.id] || !R.next.length || R.next[0].id === u.id;
-const stepOpen = (u, i, R) => unitOpen(u, R) && (i === 0 || !!(P.done[u.id] || [])[i - 1] || !!(P.done[u.id] || [])[i]);
+const unitOpen = (u, R) => isAdmin() || (P.done[u.id] || []).some(Boolean) || !!(P.unl || {})[u.id] || !R.next.length || R.next[0].id === u.id;
+const stepOpen = (u, i, R) => isAdmin() || unitOpen(u, R) && (i === 0 || !!(P.done[u.id] || [])[i - 1] || !!(P.done[u.id] || [])[i]);
 function lockSheet(u, i, R) {
   sfx('lock'); buzz('no'); if (unitOpen(u, R)) return toast(`Hãy xong chặng ${STEPS[i - 1][0]} trước nhé.`);
   sheet(`<div class="c"><span style="font-size:58px">🔒</span><h2>${u.no}. ${u.vi}</h2><p class="mut">Học xong bài ${R.next[0].no} (${R.next[0].vi}) thì các bài sau tự mở lần lượt. Hoặc mở ngay bằng XP.</p></div><button class="btn" data-y>${coinI()} Mở ngay với ${OPENC} XP</button><button class="btn alt" data-n>Học bài ${R.next[0].no}</button><button class="btn txt" data-c>Đóng</button>`, (v, c) => { $('[data-c]', v).onclick = c; $('[data-n]', v).onclick = () => { c(); startStep(...nextStep()); }; $('[data-y]', v).onclick = () => { if (!pay(OPENC)) return; P.unl = { ...P.unl, [u.id]: 1 }; save(); c(); render(); sfx('chest'); const e = $(`[data-u="${u.id}"]`); if (e) { e.scrollIntoView({ block: 'center' }); burst(e, 16); } toast(`Đã mở ${u.vi}.`); }; });

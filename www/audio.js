@@ -91,7 +91,7 @@ const Music = {
   }
 };
 /** Chọn nhạc theo chỗ đang đứng. Trong bài học mặc định không có nhạc để dễ nghe. */
-function mood() { if (!P || document.hidden) return Music.play(''); Music.play(!playing ? (tab === 'pet' ? 'pet' : 'home') : playing.end ? 'end' : playing.game ? 'game' : playing.shop ? 'pet' : playing.set ? 'home' : setOf('lm') && !IOSW ? 'home' : ''); }
+function mood() { if (!P || document.hidden) return Music.play(''); Music.play(playing && playing.exam ? '' : !playing ? (tab === 'pet' ? 'pet' : 'home') : playing.end ? 'end' : playing.game ? 'game' : playing.shop ? 'pet' : playing.set ? 'home' : setOf('lm') && !IOSW ? 'home' : ''); }
 /** Trước khi micro nghe: tắt hẳn âm để không lẫn vào giọng người học */
 const hush = on => { Snd.hold = on; if (!Snd.c) return; if (on) Snd.c.suspend().catch(() => {}); else Snd.c.resume().catch(() => {}); };
 document.addEventListener && (['pointerdown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, () => { if (!Snd.hold && (!Snd.c || Snd.c.state !== 'running')) { Snd.init(); mood(); } }, true)), document.addEventListener('visibilitychange', () => { if (!Snd.c) return; if (document.hidden) { Music.play(''); Snd.c.suspend().catch(() => {}); } else { Snd.init(); mood(); } }));

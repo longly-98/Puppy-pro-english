@@ -11,7 +11,7 @@ ONSET = {'PR','PL','BR','BL','TR','DR','KR','KL','GR','GL','FR','FL','THR','SHR'
 FIX = {'live':'lɪv','content':'ˈkɑntɛnt','refund':'ˈriˌfʌnd','import':'ɪmˈpɔrt','estimate':'ˈɛstəmət','error':'ˈɛrɚ','server':'ˈsɝvɚ',
  'refactor':'riˈfæktɚ','screenshot':'ˈskrinˌʃɑt','downtime':'ˈdaʊnˌtaɪm','stand-up':'ˈstændˌʌp','must-have':'ˈmʌstˌhæv','trade-off':'ˈtreɪdˌɔf','on':'ɑn','usability':'ˌjuzəˈbɪləti','chatbot':'ˈtʃætˌbɑt','self-esteem':'ˌsɛlfəˈstim','barcode':'ˈbɑrˌkoʊd','toothache':'ˈtuˌθeɪk','influencer':'ˈɪnfluənsɚ','stomachache':'ˈstʌməkˌeɪk','consignee':'ˌkɑnsaɪˈni','onboarding':'ˈɑnˌbɔrdɪŋ','content':'ˈkɑntɛnt','record':'ˈrɛkɚd','present':'ˈprɛzənt','project':'ˈprɑdʒɛkt','export':'ɪkˈspɔrt',
  'cough':'kɔf','advice':'ədˈvaɪs','probably':'ˈprɑbəbli','actually':'ˈæktʃuəli','immediately':'ɪˈmidiətli',
- 'headache':'ˈhɛdˌeɪk','passport':'ˈpæsˌpɔrt','password':'ˈpæsˌwɝd','backup':'ˈbækˌʌp','enjoy':'ɪnˈdʒɔɪ','discount':'ˈdɪskaʊnt','address':'əˈdrɛs','lead':'lid','for':'fɔr','a':'ə','to':'tu'}
+ 'headache':'ˈhɛdˌeɪk','passport':'ˈpæsˌpɔrt','password':'ˈpæsˌwɝd','backup':'ˈbækˌʌp','enjoy':'ɪnˈdʒɔɪ','carry-on':'ˈkæriˌɑn','self-employed':'ˌsɛlfɪmˈplɔɪd','work-life':'ˈwɝkˌlaɪf','uptime':'ˈʌpˌtaɪm','wireframe':'ˈwaɪɚˌfreɪm','dropdown':'ˈdrɑpˌdaʊn','pop-up':'ˈpɑpˌʌp','tooltip':'ˈtulˌtɪp','coworking':'ˈkoʊˌwɝkɪŋ','headhunter':'ˈhɛdˌhʌntɚ','mockup':'ˈmɑkˌʌp','buy-in':'ˈbaɪˌɪn','kickoff':'ˈkɪkˌɔf','replica':'ˈrɛplɪkə','minutes':'ˈmɪnəts','discount':'ˈdɪskaʊnt','address':'əˈdrɛs','lead':'lid','for':'fɔr','a':'ə','to':'tu'}
 def ipa1(w):
     if w in FIX: return FIX[w]
     p = D.get(w)
@@ -88,7 +88,7 @@ for w, l in ws.items():
     if len(l) > 1: warn.append(f'từ "{w}" lặp ở {l}')
 # ---- Kho từ, phản xạ, đề viết ----
 bank, reply, essay, nth = [], [], [], {}
-for n, line in enumerate(open(ROOT+'/content/kho/1-tu-vung.txt', encoding='utf8'), 1):
+for n, line in enumerate(open(ROOT+'/content/kho/1-tu-vung.txt', encoding='utf8').read().splitlines() + open(ROOT+'/content/kho/1b-tu-vung.txt', encoding='utf8').read().splitlines(), 1):  # thêm chủ đề mới vào tệp 1b để số thứ tự bài cũ không đổi
     line = line.strip()
     if line.startswith('#'):
         tr, ic, vi, en = opts(line[1:]); bank.append(dict(tr=tr, ic=ic, vi=vi, en=en, w=[]))
@@ -109,10 +109,55 @@ for line in open(ROOT+'/content/kho/3-viet.txt', encoding='utf8'):
         lv, q, kw, sm = opts(line); kw = kw.split(','); essay.append([lv, q, kw, sm])
         for z in kw:
             if z.lower() not in sm.lower(): errs.append(f'đề viết: mẫu thiếu "{z}": {q}')
+# ---- Kho luyện dạng bài và đề thi ----
+def rows(f): return [l.rstrip('\n') for l in open(f'{ROOT}/content/kho/{f}.txt', encoding='utf8') if l.strip()]
+def body(f): return [l for l in rows(f) if l[0] != '#']
+def q4(l, k=4): a = opts(l); assert len(a) == k+1 and len(set(a[1:])) == k, l; return [a[0], a[1:]]
+def note(l): a, e = l.rsplit(' > ', 1); return a, e
+KHO = dict(DOC=[], CLO=[], MCQ=[], ERR=[], XF=[], GRP=[], PHO=[], PIC=[], ASK=[], DLG=[], TLK=[], SW=[])
+for l in rows('4-doc'):
+    k, x = l[0], l[2:]
+    if k == '#': a = opts(x); KHO['DOC'].append(dict(lv=a[0], k=a[1], t=a[2], x=[], q=[], f=[]))
+    elif k == 'T': KHO['DOC'][-1]['x'].append(x)
+    elif k == '?': KHO['DOC'][-1]['q'].append(q4(x))
+    elif k == 'F': a = opts(x); assert a[1] in 'TFN'; KHO['DOC'][-1]['f'].append(a)
+for l in body('5-dien-doan'):
+    lv, k, t, x = l.split(' | ', 3); g = [z.split('|') for z in re.findall(r'\[([^\]]+)\]', x)]
+    for z in g:
+        if len(z) != 4 or len(set(z)) != 4: errs.append(f'điền đoạn {t}: {z}')
+    KHO['CLO'].append(dict(lv=lv, k=k, t=t, x=re.split(r'\[[^\]]+\]', x), g=g))
+for l in body('6-trac-nghiem'):
+    a, e = note(l); lv, r = a.split(' | ', 1); q, o = q4(r); assert '___' in q, l; KHO['MCQ'].append([lv, q, o, e])
+for l in body('7-tim-loi'):
+    a, e = note(l); lv, x = a.split(' | ', 1); parts = [[(m[1] or m[2]) + m[4], m[3] + m[4] if m[3] else ''] for m in re.finditer(r'(?:\{([^}]*)\}|\[([^|\]]*)\|([^\]]*)\])(,?)', x)]; end = x[-1] if x[-1] in '.?' else ''
+    if sum(1 for z in parts if z[1]) != 1 or not 3 <= len(parts) <= 6: errs.append('tìm lỗi: '+l)
+    KHO['ERR'].append([lv, parts, end, e])
+for l in body('8-bien-doi'):
+    a, e = note(l); lv, q, st, an = opts(a); an = [z.strip() for z in an.split('//')]
+    for z in an:
+        if not z.startswith(st): errs.append(f'biến đổi: "{z}" không bắt đầu bằng "{st}"')
+    KHO['XF'].append([lv, q, st, an, e])
+for l in body('9-nhom-tu'): a = opts(l); KHO['GRP'].append([a[0], [[z.split(':', 1)[0].strip(), [w.strip() for w in z.split(':', 1)[1].split(',')]] for z in a[1:]]])
+for l in body('10-phat-am'):
+    a, e = note(l); a = opts(a); assert len(a) == 6 and all(z.count('_') == 2 for z in a[2:]), l; KHO['PHO'].append([a[0], a[1], a[2:], e])
+for l in body('11-tranh'): KHO['PIC'].append(q4(l))
+for l in body('12-hoi-dap'): lv, r = l.split(' | ', 1); KHO['ASK'].append([lv, *q4(r, 3)])
+for f, key in (('13-hoi-thoai', 'DLG'), ('14-doc-thoai', 'TLK')):
+    for l in rows(f)[1:]:
+        if l[0] == '#': a = opts(l[1:]); KHO[key].append(dict(lv=a[0], t=a[1], x=[], q=[]))
+        elif l[0] == '?': KHO[key][-1]['q'].append(q4(l[2:]))
+        elif key == 'DLG': assert l[:3] in ('W: ', 'M: '), l; KHO[key][-1]['x'].append([l[0], l[3:]])
+        else: KHO[key][-1]['x'].append(l[2:])
+for l in body('15-noi-viet'):
+    k, lv, q, kw, sm = opts(l); kw = kw.split(','); KHO['SW'].append([k, lv, q, kw, sm])
+    for z in kw:
+        if z.lower() not in sm.lower(): errs.append(f'nói viết: mẫu thiếu "{z}": {q}')
 print('\n'.join(['LỖI '+e for e in errs]+['Lưu ý '+w for w in warn]))
 if errs: sys.exit(1)
 open(ROOT+'/www/content.js', 'w', encoding='utf8').write('/* Tự sinh bởi scripts/build_content.py. Sửa ở content/*.txt */\nvar UNITS='+json.dumps(units, ensure_ascii=False, separators=(',', ':'))+';\n')
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 open(ROOT+'/www/bank.js', 'w', encoding='utf8').write('/* Tự sinh từ content/kho */\nvar BANK='+J(bank)+',REPLY='+J(reply)+',ESSAY='+J(essay)+';\n')
+open(ROOT+'/www/kho.js', 'w', encoding='utf8').write('/* Tự sinh từ content/kho: bài luyện và đề thi */\nvar '+',\n'.join(k+'='+J(v) for k, v in KHO.items())+';\n')
+print(', '.join(f'{k} {len(v)}' for k, v in KHO.items()))
 print(len(bank), 'chủ đề,', sum(len(b['w']) for b in bank), 'từ kho,', len(reply), 'cặp phản xạ,', len(essay), 'đề viết')
 print(len(units), 'bài,', sum(len(u['v']) for u in units), 'từ,', sum(len(u['d']['t']) for u in units), 'lượt hội thoại')

@@ -1,0 +1,35 @@
+# mức | câu, chỗ sai dạng [sai|đúng], các phần khác để chọn đặt trong {} > giải thích
+A1 | {My sister} [go|goes] {to school} {by bus}. > Chủ ngữ số ít: goes.
+A1 | {There} [is|are] {two cats} {on the sofa}. > Two cats là số nhiều: are.
+A1 | {I} [am have|have] {a small} {apartment}. > Không dùng am trước have.
+A1 | {She} {doesn't} [likes|like] {cold tea}. > Sau doesn't là động từ gốc.
+A1 | {He is} [a|an] {honest} {man}. > Honest bắt đầu bằng âm nguyên âm: an honest.
+A1 | {We have} {English class} [in|on] {Monday}. > Ngày trong tuần đi với on.
+A2 | {Yesterday} {I} [buy|bought] {a new} {jacket}. > Yesterday: bought.
+A2 | {This hotel} {is} [more cheap|cheaper] {than} {the other one}. > Tính từ ngắn thêm er.
+A2 | {Did you} [went|go] {to the party} {last night}? > Sau did là động từ gốc.
+A2 | {I} [have seen|saw] {him} {two days ago}. > Có ago: quá khứ đơn.
+A2 | {She} {gave me} {some useful} [advices|advice]. > Advice không đếm được.
+A2 | {They} {enjoy} [to play|playing] {tennis} {on weekends}. > Enjoy + V-ing.
+A2 | {He} {plays} {the piano} {very} [good|well]. > Bổ nghĩa động từ: well.
+A2 | {There were} {too} [much|many] {people} {on the train}. > People đếm được: many.
+A2 | {My father} {is} [work|working] {in the garden} {now}. > Be + V-ing.
+B1 | {If it} [will rain|rains] {tomorrow}, {we} {will stay} {home}. > Mệnh đề if dùng hiện tại đơn.
+B1 | {The letter} {was} [wrote|written] {by} {my grandfather}. > Bị động cần V3: written.
+B1 | {She} {has worked} {here} [since|for] {five years}. > For + khoảng thời gian.
+B1 | {I am looking} {forward to} [meet|meeting] {you} {next week}. > Look forward to + V-ing.
+B1 | {Although} {he was tired}, [but he|he] {finished} {the race}. > Đã có although thì bỏ but.
+B1 | {The woman} [which|who] {lives} {next door} {is a doctor}. > Người dùng who.
+B1 | {Could you} {tell me} {where} [is the bank|the bank is]? > Câu hỏi gián tiếp không đảo.
+B1 | {My brother} {suggested} [to go|going] {to} {the beach}. > Suggest + V-ing.
+B1 | {She is} {used to} [drive|driving] {in} {heavy traffic}. > Be used to + V-ing.
+B1 | {Everyone} {in the office} [have|has] {a} {parking card}. > Everyone đi với động từ số ít.
+B2 | {Despite} [it was raining|the rain], {they} {continued} {the game}. > Despite + danh từ hoặc V-ing.
+B2 | {If I} {had known}, {I} [would tell|would have told] {you} {earlier}. > Điều kiện loại 3: would have + V3.
+B2 | {The number} {of visitors} [have|has] {increased} {this year}. > The number of + động từ số ít.
+B2 | {Hardly} [he had|had he] {sat down} {when} {the phone rang}. > Hardly đứng đầu: đảo ngữ.
+B2 | {She} {objected to} [be|being] {treated} {like a child}. > Object to + V-ing.
+B2 | {The equipment} [are|is] {checked} {regularly} {for safety}. > Equipment không đếm được: is.
+B2 | {He asked} {me} {what} [was my name|my name was]. > Câu hỏi gián tiếp không đảo.
+B2 | {The more} {you practice}, [you become better|the better you become]. > The more..., the better...
+B2 | {Not until} {midnight} [they arrived|did they arrive] {at} {the hotel}. > Not until đứng đầu: đảo ngữ.

@@ -52,3 +52,10 @@ Phông Baloo 2 dùng giấy phép OFL (`www/fonts/OFL.txt`). Phiên âm sinh t�
 
 ## Âm nhạc
 Nhạc nền nằm ở `www/music/`, tạo bằng `python3 scripts/make_music.py` (cần fluidsynth, fluid-soundfont-gm, ffmpeg, mido). Các giai điệu của Pachelbel, Beethoven, Joplin, Satie, Mozart đã hết bản quyền, phần phối và các bản còn lại viết riêng cho app. Âm sắc FluidR3 GM (MIT).
+
+## Phòng thi thử và luyện dạng bài (từ 2.4.0)
+
+- Tab "Ôn, thi" có 8 đề mô phỏng: kiểm tra trình độ, TOEIC ngắn và dài, tốt nghiệp THPT, tuyển sinh lớp 10, IELTS ngắn, VSTEP ngắn, nói và viết. Câu hỏi do app soạn, điểm quy đổi chỉ là ước tính.
+- 16 dạng luyện riêng, cũng được trộn vào các chặng của bài học.
+- Nội dung nằm trong `content/kho/*.txt`. Sửa xong chạy `python3 scripts/build_content.py` rồi `python3 scripts/release.py`.
+- Kiểm tra: `python3 scripts/exam_test.py`.

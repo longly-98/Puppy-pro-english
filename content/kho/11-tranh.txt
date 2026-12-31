@@ -1,0 +1,25 @@
+# cảnh bằng biểu tượng | câu đúng | sai | sai | sai
+🌳 👩 📖 🌳 | A woman is reading under a tree. | A woman is climbing a tree. | A woman is selling books. | A woman is planting flowers.
+👨‍🍳 🍳 🔥 | A man is cooking in a kitchen. | A man is washing the dishes. | A man is ordering a meal. | A man is putting out a fire.
+🏖️ 👦 ⚽ 👧 | Two children are playing on the beach. | Two children are building a house. | Two children are swimming in a pool. | Two children are eating lunch.
+🚏 👵 👨 🚌 | People are waiting for a bus. | People are fixing a bus. | People are washing a car. | People are getting on a plane.
+👩‍💻 ☕ 🖥️ | A woman is working at a computer. | A woman is carrying a computer. | A woman is pouring some tea. | A woman is talking on the phone.
+🚲 👨 🛣️ | A man is riding a bicycle. | A man is repairing a road. | A man is parking a truck. | A man is buying a bicycle.
+🌧️ 👩 ☂️ 👧 | They are holding an umbrella in the rain. | They are swimming in the rain. | They are hanging up wet clothes. | They are looking at the sun.
+🐕 👴 🌳 | An old man is walking his dog. | An old man is washing his dog. | A dog is sleeping on a sofa. | An old man is cutting down a tree.
+📦 👷 🚚 | A worker is loading boxes onto a truck. | A worker is painting a truck. | A worker is opening a letter. | A worker is driving a taxi.
+👩‍🏫 📐 👦 👧 | A teacher is standing in front of a class. | The students are leaving the school. | A teacher is driving a school bus. | The students are playing soccer.
+🍽️ 👨 👩 🕯️ | A couple is having dinner. | A couple is setting up a tent. | A couple is shopping for candles. | A couple is dancing on a stage.
+🎸 👨‍🎤 🎤 | A man is performing with a guitar. | A man is fixing a guitar. | A man is recording a video game. | A man is teaching a dance class.
+✈️ 🧳 👩 | A woman is traveling with a suitcase. | A woman is flying a kite. | A woman is unpacking groceries. | A woman is cleaning an airplane.
+🛒 👩 🥦 🍎 | A woman is shopping for food. | A woman is cooking vegetables. | A woman is picking apples from a tree. | A woman is returning a shirt.
+🪟 🧹 👨 | A man is cleaning a room. | A man is breaking a window. | A man is moving a sofa. | A man is opening a shop.
+👩‍⚕️ 🩺 👦 🛏️ | A doctor is examining a boy. | A doctor is reading to a boy. | A boy is making his bed. | A boy is playing in a hospital garden.
+🎂 👧 🎈 👨‍👩‍👧 | A family is celebrating a birthday. | A family is painting a wall. | A girl is blowing up a tire. | A family is waiting at a station.
+🚣 👨 🌊 | A man is rowing a boat. | A man is washing a boat. | A man is fishing from a bridge. | A man is walking along the shore.
+📸 👩 🗼 | A woman is taking a picture of a tower. | A woman is climbing a tower. | A woman is painting a tower. | A woman is selling cameras.
+👨‍🌾 🐄 🌾 | A farmer is standing near a cow. | A farmer is driving a tractor. | A cow is crossing a river. | A farmer is selling milk at a market.
+💼 🤝 👨‍💼 👩‍💼 | Two people are shaking hands. | Two people are packing their bags. | Two people are arguing in the street. | Two people are washing their hands.
+📚 👦 😴 | A boy has fallen asleep over his books. | A boy is putting books on a shelf. | A boy is running to school. | A boy is buying a magazine.
+🏗️ 👷 👷‍♀️ 🧱 | Workers are building something. | Workers are having a picnic. | Workers are planting trees. | Workers are cleaning windows.
+🪑 🪑 🍵 🚫 | The chairs are empty. | People are sitting around a table. | The chairs are being carried outside. | Someone is drinking tea.

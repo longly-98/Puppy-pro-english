@@ -1,0 +1,35 @@
+# mức | câu gốc | đầu câu mới | câu đầy đủ (nhiều cách cách nhau bởi //) > giải thích
+A1 | The cat is behind the door. | The door is | The door is in front of the cat. > Đổi chỗ thì đổi giới từ: behind ↔ in front of.
+A1 | It isn't hot today. It's cold. | Today is | Today is cold. // Today is not hot. // Today is cold, not hot. > Dùng Today làm chủ ngữ.
+A1 | I have a brother. His name is Nam. | My brother's | My brother's name is Nam. > Sở hữu: my brother's name.
+A1 | This car belongs to Linh. | This is | This is Linh's car. > Belong to = của ai: Linh's car.
+A1 | The room has two windows. | There | There are two windows in the room. > Có gì ở đâu: There are.
+A2 | My house is bigger than yours. | Your house is | Your house is smaller than mine. // Your house is not as big as mine. // Your house isn't as big as mine. > Đảo so sánh: bigger ↔ smaller.
+A2 | I started this job in 2022. | I have | I have had this job since 2022. // I have done this job since 2022. // I have been in this job since 2022. > Kéo dài đến nay: hiện tại hoàn thành + since.
+A2 | Don't talk in the library. | You must | You must not talk in the library. // You mustn't talk in the library. > Cấm: must not.
+A2 | Let's go to the beach. | How about | How about going to the beach? > How about + V-ing.
+A2 | It is not necessary to bring food. | You don't | You don't have to bring food. // You don't need to bring food. > Không cần: don't have to.
+A2 | Nobody in my class is taller than Huy. | Huy is | Huy is the tallest in my class. // Huy is the tallest person in my class. // Huy is the tallest student in my class. > So sánh nhất: the tallest.
+A2 | I like tea more than coffee. | I prefer | I prefer tea to coffee. > Prefer A to B.
+A2 | She cooks very well. | She is | She is a very good cook. // She is a good cook. > Well (trạng từ) ↔ good (tính từ).
+B1 | Someone stole my bike last night. | My bike | My bike was stolen last night. > Bị động quá khứ: was + V3.
+B1 | "I am tired," she said. | She said | She said she was tired. // She said that she was tired. > Tường thuật lùi một thì.
+B1 | I don't have a car, so I can't drive you home. | If I had | If I had a car, I could drive you home. // If I had a car, I would drive you home. > Giả định hiện tại: điều kiện loại 2.
+B1 | The last time I saw him was in May. | I haven't | I haven't seen him since May. > Haven't + V3 + since.
+B1 | The box was so heavy that I couldn't lift it. | The box was too | The box was too heavy to lift. // The box was too heavy for me to lift. > Too + tính từ + to.
+B1 | People speak Spanish in Mexico. | Spanish | Spanish is spoken in Mexico. > Bị động hiện tại: is spoken.
+B1 | Hurry up, or you will miss the bus. | If you don't | If you don't hurry, you will miss the bus. // If you don't hurry up, you will miss the bus. // If you don't hurry, you'll miss the bus. > Mệnh lệnh + or = If you don't.
+B1 | I regret not studying harder. | I wish | I wish I had studied harder. > Tiếc quá khứ: wish + had + V3.
+B1 | "Where do you live?" he asked me. | He asked me | He asked me where I lived. > Câu hỏi gián tiếp không đảo, lùi thì.
+B1 | It took me two hours to finish the report. | I spent | I spent two hours finishing the report. // I spent two hours on the report. > Spend + thời gian + V-ing.
+B1 | He is too young to vote. | He isn't | He isn't old enough to vote. > Too young = not old enough.
+B2 | They are building a new bridge. | A new bridge | A new bridge is being built. > Bị động tiếp diễn: is being + V3.
+B2 | Although it was raining, they went out. | Despite | Despite the rain, they went out. // Despite the rain, they still went out. > Despite + danh từ.
+B2 | I didn't call you because I lost my phone. | If I hadn't | If I hadn't lost my phone, I would have called you. // If I hadn't lost my phone, I could have called you. > Điều kiện loại 3.
+B2 | I had never seen such a beautiful view. | Never | Never had I seen such a beautiful view. > Never đứng đầu: đảo ngữ.
+B2 | It is possible that she forgot the meeting. | She might | She might have forgotten the meeting. > Suy đoán quá khứ: might have + V3.
+B2 | A mechanic repaired my car. | I had | I had my car repaired. // I had my car repaired by a mechanic. > Nhờ ai làm: have + vật + V3.
+B2 | People believe that he lives abroad. | He is | He is believed to live abroad. // He is believed to be living abroad. > Be believed to + động từ.
+B2 | As he got older, he became more patient. | The older | The older he got, the more patient he became. > The + so sánh hơn, the + so sánh hơn.
+B2 | You must not open this door under any circumstances. | Under no | Under no circumstances must you open this door. // Under no circumstances should you open this door. > Cụm phủ định đứng đầu: đảo ngữ.
+B2 | She was so tired that she fell asleep at once. | So tired | So tired was she that she fell asleep at once. > So + tính từ đứng đầu: đảo ngữ.

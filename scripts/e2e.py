@@ -15,13 +15,26 @@ def solve(pg, limit=60):
           const k=(S('.kick')||{}).textContent||'';const btn=t=>[...foot.querySelectorAll('.btn')].find(b=>b.textContent.includes(t));
           if(btn('Đã nhớ')){btn('Đã nhớ').click();return 'card'} if(btn('Vào luyện tập')){btn('Vào luyện tập').click();return 'info'}
           if(btn('Xong')){btn('Xong').click();return 'essay-done'}
+          {const x=window.__ex||{},O=A('.opt'),hit=t=>{const e=el('<i></i>');e.innerHTML=t;const o=O.find(z=>z.textContent.trim()===e.textContent.trim());if(!o)return 'STUCK '+x.t+' '+t;o.click();return x.t};
+          if(x.t==='err'){A('.errb')[x.x[1].findIndex(p=>p[1])].click();return 'err'}
+          if(x.t==='ears'){O.find(o=>o.querySelector('[hidden]').textContent.trim()===x.opts[0]).click();return 'ears'}
+          if(x.t==='cloze'){x.d.g.forEach((g,i)=>{A('.gapb')[i].click();A('.opt').find(o=>o.textContent.trim()===g[0]).click()});btn('Kiểm tra').click();return 'cloze'}
+          if(x.t==='xform'){S('textarea').value=x.x[3][0];btn('Kiểm tra').click();return 'xform'}
+          if(x.t==='hfill'){S('input').value=x.w[5];btn('Kiểm tra').click();return 'hfill'}
+          if(x.t==='seq'){for(let i=1;i<x.x.length;i++)S(`.sq[data-i="${i}"]`).click();btn('Kiểm tra').click();return 'seq'}
+          if(x.t==='sort'){const w=S('[data-w]');if(!w)return 'wait';const g=x.g.find(q=>q[1].includes(w.textContent));if(!g)return 'wait';O.find(o=>o.dataset.g===g[0]).click();return 'sort'}
+          if(x.t==='talkf'){S('textarea').value=x.x[4];btn('Kiểm tra').click();return 'talkf'}
+          if(x.t==='tfng')return hit(['Đúng','Sai','Bài không nói tới']['TFN'.indexOf(x.f[1])]);
+          if(x.t==='stress')return hit('Âm tiết '+syl(x.w[4])[1]);
+          if(x.t==='odd')return hit(x.x[2][0].replace(/_/g,''));
+          if(x.t==='read4'||x.t==='duo')return hit(x.q[1][0]);}
           if(k.startsWith('Ghép')){const L=A('[data-l]:not(.off)'),l=L[0];if(!l)return 'wait';l.click();S(`[data-r="${l.dataset.l}"]`).click();return 'match'}
           if(k.startsWith('Xếp thành')){const vi=S('.big').textContent;const s=[window.__ex.en];for(const w of s[0].replace(/[.,!?]/g,'').split(' ')){[...A('.pool .tile:not(.gone)')].find(t=>t.textContent===w).click()}btn('Kiểm tra').click();return 'order'}
           if(k.startsWith('Điền')){const vi=A('.mut')[0].textContent;S('input').value=window.__ex.ans;btn('Kiểm tra').click();return 'type'}
           if(k.startsWith('Nghe và chép')){S('textarea').value=__said[__said.length-1];btn('Kiểm tra').click();return 'dic'}
           if(k.startsWith('Viết câu')){S('textarea').value=window.__ex.en;btn('Kiểm tra').click();return 'tr'}
           if(k.startsWith('Đọc to')){return 'speak'}
-          if(k.startsWith('Viết tự do')){S('textarea').value=window.__ex.w[2];btn('Kiểm tra').click();return 'essay'}
+          if(k.startsWith('Viết tự do')||k.startsWith('Nói tự do')){S('textarea').value=window.__ex.w[2];btn('Kiểm tra').click();return 'essay'}
           const O=A('.opt'),X=window.__ex;let ans=X&&X.opts?el('<i>'+X.opts[0]+'</i>').textContent:null;
           if(!ans)return 'STUCK '+k;
           const h=O.find(o=>o.textContent===ans);if(!h)return 'STUCK '+k+' | '+q;h.click();return 'mcq'}""")

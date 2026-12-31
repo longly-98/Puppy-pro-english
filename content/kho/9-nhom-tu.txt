@@ -1,0 +1,19 @@
+# mức | nhóm 1: từ, từ | nhóm 2: từ, từ | (nhóm 3)
+A1 | Đồ ăn: bread, cheese, chicken, soup | Đồ mặc: shirt, hat, shoes, dress
+A1 | Trong bếp: fridge, spoon, plate, oven | Trong phòng ngủ: bed, pillow, blanket, lamp
+A1 | a: banana, hotel, doctor, book | an: apple, egg, hour, umbrella
+A1 | is: my mother, the dog, this bag, Lan | are: my parents, the dogs, these bags, Lan and Minh
+A2 | make: a mistake, a plan, breakfast, a phone call | do: homework, the dishes, yoga, the laundry
+A2 | in: July, the morning, 2025, winter | on: Monday, my birthday, May 5 | at: noon, six o'clock, night
+A2 | Đếm được: chair, coin, egg, ticket | Không đếm được: water, money, advice, furniture
+A2 | go: shopping, swimming, home | play: soccer, the piano, chess | take: a photo, a shower, the bus
+A2 | since: last year, 2020, Monday, breakfast | for: two hours, a week, a long time, ten years
+B1 | + V-ing: enjoy, avoid, finish, suggest | + to V: decide, hope, want, promise
+B1 | Tích cực: reliable, generous, honest, confident | Tiêu cực: selfish, rude, careless, lazy
+B1 | heavy: rain, traffic, smoker | strong: coffee, wind, accent | high: price, temperature, speed
+B1 | Danh từ: decision, ability, freedom, kindness | Tính từ: decisive, able, free, kind
+B1 | interested: in | good: at | afraid: of | responsible: for
+B2 | Tương phản: however, whereas, despite, although | Kết quả: therefore, consequently, as a result, thus | Thêm ý: moreover, furthermore, in addition
+B2 | Trang trọng: purchase, assist, require, commence | Thân mật: buy, help, need, start
+B2 | Tăng: rise, soar, climb, grow | Giảm: fall, drop, decline, plunge
+B2 | + V-ing: object to, look forward to, be used to | + động từ gốc: had better, would rather, might

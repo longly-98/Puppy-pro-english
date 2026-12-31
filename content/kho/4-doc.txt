@@ -1,0 +1,319 @@
+# A1 | Tin nhắn | Hẹn đi sở thú
+T Hi Ben! Are you free on Sunday? My family is going to the zoo, and you can come with us. We are leaving at nine in the morning. My mom is making sandwiches, so don't bring any food. Please bring a hat and some water. It is going to be hot! Call me tonight. Lucy
+? Where is Lucy's family going? | To the zoo | To the beach | To a restaurant | To Ben's house
+? What time are they leaving? | At nine | At seven | At noon | At ten
+? What should Ben bring? | A hat and water | Sandwiches | A camera | Some fruit
+F Lucy's mother is making the food. | T
+F It is going to rain on Sunday. | F
+F Ben has a brother. | N
+# A1 | Thông báo | Giờ mở cửa thư viện
+T GREEN STREET LIBRARY. We are open from Tuesday to Saturday, 9 a.m. to 6 p.m. We are closed on Sunday and Monday. You can take five books home for two weeks. Children can listen to a story every Saturday at 10 a.m. Please do not eat or talk on the phone in the library. Thank you!
+? When is the library closed? | On Monday | On Tuesday | On Friday | On Saturday
+? How many books can you take home? | Five | Two | Six | Ten
+? What happens on Saturday morning? | Story time for children | A book sale | An English class | A free lunch
+F You can keep the books for two weeks. | T
+F You can eat in the library. | F
+F The library has free computers. | N
+# A1 | Giới thiệu | Một ngày của Marta
+T My name is Marta, and I am a bus driver. I get up at four thirty every day because my first bus leaves at five forty. I have coffee and bread, but I don't have time for a big breakfast. I like my job. I meet many people, and some of them say good morning to me every day. I finish work at two. In the afternoon I sleep for an hour, and then I cook dinner for my two sons.
+? What is Marta's job? | She drives a bus | She works in a cafe | She is a cook | She is a teacher
+? Why doesn't she eat a big breakfast? | She has no time | She isn't hungry | She doesn't like bread | She has no money
+? What does she do after work? | She sleeps for an hour | She goes shopping | She meets friends | She drinks coffee
+F Marta starts work very early. | T
+F Marta has two daughters. | F
+F Marta's sons help her cook. | N
+# A1 | Quảng cáo | Phòng cho thuê
+T ROOM FOR RENT. Large, clean room in a quiet house near the park. The room has a bed, a desk, and a big window. You can use the kitchen and the garden. The bus stop is two minutes away, and it is ten minutes by bus to the city center. No smoking and no pets, please. $300 a month. Call Mrs. Lee after 5 p.m.
+? What is in the room? | A desk | A sofa | A TV | A kitchen
+? How can you get to the city center? | By bus | By train | On foot | By taxi
+? When should you call Mrs. Lee? | In the evening | In the morning | At noon | At night only
+F You can keep a dog in the room. | F
+F You can use the garden. | T
+F Mrs. Lee lives in the house. | N
+# A1 | Bưu thiếp | Kỳ nghỉ ở biển
+T Dear Grandma, We are having a great time at the beach! The sea is warm, and I swim every morning. Dad can't swim, so he sits under a big umbrella and reads. Yesterday we ate fish at a small restaurant next to the water. It was delicious, but Mom didn't like the soup. We are coming home on Friday. I have a present for you! Love, Sam
+? What does Sam do every morning? | He swims | He reads | He eats fish | He plays soccer
+? Why doesn't Dad go into the sea? | He can't swim | He is tired | The water is cold | He is sick
+? When is the family coming home? | On Friday | On Sunday | Tomorrow | Next month
+F Everyone liked the soup. | F
+F Sam has something for his grandmother. | T
+F The hotel is expensive. | N
+# A1 | Công thức | Món trứng nhanh gọn
+T EASY EGG TOAST. You need two eggs, two pieces of bread, a little butter, and some salt. First, put the butter in a hot pan. Then break the eggs into the pan and add some salt. Cook them for three minutes. Next, toast the bread. Finally, put the eggs on the bread and eat it hot. You can add cheese or tomatoes, too.
+? How many eggs do you need? | Two | One | Three | Four
+? What do you do first? | Put butter in the pan | Toast the bread | Break the eggs | Add cheese
+? How long do you cook the eggs? | Three minutes | Two minutes | Ten minutes | Half an hour
+F You must add cheese. | F
+F You should eat it hot. | T
+F This is a popular breakfast in Japan. | N
+# A2 | Email | Đổi lịch hẹn nha sĩ
+T Dear Mr. Carter,
+T This is a reminder about your appointment with Dr. Woods on Thursday, March 12, at 3:15 p.m. Unfortunately, Dr. Woods has to leave early that day, so we need to change the time. We can see you at 11:30 the same morning or at 3:15 on Friday. Please reply to this email or call us before Wednesday to choose a time.
+T If this is your first visit, please come ten minutes early to fill out a form. Don't forget to bring your insurance card.
+T Best regards, Nina, Smile Dental Clinic
+? Why did Nina write this email? | To change an appointment | To send a bill | To welcome a new dentist | To ask for a form
+? What is one of the new times? | Thursday at 11:30 | Thursday at 3:15 | Friday at 11:30 | Wednesday at 3:15
+? What should Mr. Carter do before Wednesday? | Choose a new time | Pay the clinic | See the doctor | Buy insurance
+? What should new patients do? | Arrive early | Call Dr. Woods | Bring a friend | Leave early
+F Dr. Woods can't work late on Thursday. | T
+F Mr. Carter has to bring his insurance card. | T
+F Mr. Carter has a toothache. | N
+# A2 | Tin nhắn nhóm | Ai mang gì đến tiệc
+T Anna (9:02): Hi all! The party starts at 6 on Saturday. Who can bring drinks?
+T Paul (9:05): I can. How many people are coming?
+T Anna (9:06): Twelve, I think. Rosa can't make it because she's working.
+T Kim (9:10): I'll make a cake. Is anyone allergic to nuts?
+T Paul (9:11): My wife is. Could you make a chocolate one without nuts?
+T Kim (9:12): No problem. Anna, do you need help before the party?
+T Anna (9:15): Yes, please! If you come at 4, we can decorate the living room together.
+? What will Paul bring? | Drinks | A cake | Decorations | Music
+? Why isn't Rosa coming? | She has to work | She is sick | She is allergic to nuts | She is on vacation
+? Why does Paul ask for a cake without nuts? | His wife is allergic | He doesn't like nuts | Nuts are expensive | Kim can't buy nuts
+? When will Kim probably arrive? | At 4 | At 6 | At 9 | At 12
+F About twelve people are coming. | T
+F The party is at Kim's house. | F
+F Anna is celebrating her birthday. | N
+# A2 | Bài báo ngắn | Chú chó đưa báo
+T Every morning in the small town of Millbrook, a brown dog named Biscuit helps his owner deliver newspapers. Mr. Grady, 71, has delivered the paper for twenty years. Last winter he hurt his knee and couldn't walk well. "I was going to stop," he said. "Then Biscuit picked up a paper and ran to the first house."
+T Now Biscuit visits forty houses a day. He never drops a paper in the rain, and he gets a small cookie from Mrs. Dale at the end of the street. People in the town love him. "I used to read the news on my phone," said one neighbor, "but now I buy the paper just to see Biscuit."
+? Why did Mr. Grady almost stop working? | He hurt his knee | He was too old | The paper closed | He lost his dog
+? How many houses does Biscuit visit? | Forty | Twenty | Seventy-one | Twelve
+? What does Mrs. Dale give Biscuit? | A cookie | A newspaper | Some water | A toy
+? Why does one neighbor buy the paper now? | To see the dog | To read more news | To help the town | To save money
+F Mr. Grady has had this job for twenty years. | T
+F Biscuit drops papers when it rains. | F
+F Biscuit is five years old. | N
+# A2 | Đánh giá | Khách sạn Riverside
+T ★★★☆☆ We stayed at the Riverside Hotel for three nights in June. The location is perfect. It is a five-minute walk from the old town, and our room had a lovely view of the river. The staff were friendly and helped us book a boat trip.
+T However, there were some problems. The air conditioner was very loud, so it was hard to sleep. We told the front desk, and they gave us a fan, but it wasn't enough. Breakfast was also a little boring, with the same food every day. I would stay here again in winter, but not in summer.
+? What did the writer like most? | The location | The breakfast | The air conditioner | The price
+? What was the problem at night? | Noise | Bad smells | Cold weather | The neighbors
+? What did the hotel do about the problem? | Gave them a fan | Changed their room | Gave back some money | Fixed the machine
+? When would the writer come back? | In winter | In June | In summer | Never
+F The hotel is far from the old town. | F
+F The food was the same every morning. | T
+F The boat trip was expensive. | N
+# A2 | Thông báo | Quy định hồ bơi
+T CITY POOL: PLEASE READ BEFORE YOU SWIM. Take a shower before you enter the water. Children under ten must be with an adult. Do not run near the pool, because the floor is wet. Glass bottles are not allowed. The deep pool is for good swimmers only.
+T The pool closes for cleaning every Wednesday from 1 to 3 p.m. Lockers cost one dollar, and you get your dollar back when you return the key. If you lose your key, you will have to pay ten dollars.
+? Who must swim with an adult? | Children under ten | All visitors | Good swimmers | People without a key
+? Why shouldn't people run? | The floor is wet | The pool is crowded | It is noisy | The water is deep
+? What happens on Wednesday afternoon? | The pool is cleaned | Swimming is free | Children have lessons | The lockers are closed
+? How much do you pay if you lose the key? | Ten dollars | One dollar | Three dollars | Nothing
+F You get your dollar back if you return the key. | T
+F You can drink from a glass bottle by the pool. | F
+F The pool offers swimming lessons. | N
+# A2 | Thư | Bạn mới ở trường
+T Dear Hana,
+T How are you? I started at my new school last month. At first, I felt lonely because I didn't know anyone. Everyone already had friends. But then I joined the basketball team, and everything changed! We practice on Tuesdays and Fridays, and after practice we usually get noodles together.
+T My best friend here is Mei. She is really funny, and she helps me with math. I help her with English. My classroom is on the fourth floor, so I climb a lot of stairs, but the view is amazing. Please visit me in the summer. You can sleep in my room!
+T Your friend, Tom
+? How did Tom feel at first? | Lonely | Excited | Angry | Bored
+? What helped Tom make friends? | Playing basketball | Studying math | Eating noodles | Climbing stairs
+? What does Tom help Mei with? | English | Math | Basketball | Cooking
+? What does Tom ask Hana to do? | Visit him | Call Mei | Join the team | Send a photo
+F The team practices twice a week. | T
+F Tom's classroom is on the first floor. | F
+F Hana and Tom are the same age. | N
+# A2 | Tờ rơi | Lớp học nấu ăn
+T COOK LIKE A CHEF! Join our four-week cooking class at the Community Center. Every Monday from 6:30 to 8:30 p.m., Chef Daniel will teach you to make simple and healthy meals. Week 1: soups. Week 2: fish. Week 3: vegetables. Week 4: desserts.
+T The class costs $80, and all ingredients are included. Bring your own apron and a box to take food home. There are only fifteen places, so sign up online by August 20. Students at the Center get 20 percent off.
+? How long is the course? | Four weeks | Two weeks | Fifteen weeks | One evening
+? What will students cook in the second week? | Fish | Soup | Vegetables | Desserts
+? What should students bring? | An apron | Ingredients | A knife | A recipe book
+? How can people sign up? | On the website | By phone | At the first class | By email to the chef
+F Students pay extra for the ingredients. | F
+F The class can take fifteen people. | T
+F Chef Daniel owns a restaurant. | N
+# A2 | Truyện ngắn | Chiếc ví trên ghế đá
+T It was a cold evening, and Leo was walking home through the park. He saw a wallet on a bench. There was two hundred dollars inside, and Leo needed money. His phone was broken, and his rent was late. He looked around. Nobody was there.
+T Then he found a photo of a little girl in the wallet, with a phone number on the back. Leo borrowed a phone at a coffee shop and called. An old man answered. When he arrived, he was almost crying. "I don't care about the money," he said. "This is the only photo I have of my daughter at that age."
+T The old man owned a phone store. The next day, Leo had a new phone.
+? Where did Leo find the wallet? | In a park | In a coffee shop | In a phone store | On a bus
+? What did the old man care about most? | The photo | The money | The phone | The wallet
+? How did Leo call the old man? | He borrowed a phone | He used his own phone | He went to his store | He asked a police officer
+? What is the best title for the story? | An Honest Choice | A Cold Winter | How to Fix a Phone | A Bad Day at Work
+F Leo had money problems. | T
+F Leo kept the two hundred dollars. | F
+F The old man's daughter lives abroad. | N
+# B1 | Email công việc | Bảo trì thang máy
+T To: All staff
+T From: Karen Ortiz, Office Manager
+T Subject: Elevator repairs next week
+T Please note that both elevators in the east building will be out of service from Monday, May 4, to Wednesday, May 6. The work was planned for April, but the company had trouble getting the parts it needed.
+T During this time, please use the stairs or the elevator in the west building, which is connected to ours by the second-floor hallway. If you have a delivery or are expecting visitors, meetings can be moved to the ground-floor conference rooms. Contact reception by Thursday to reserve one, as space is limited.
+T Employees who have difficulty using the stairs may work from home on those days. Simply let your manager know in advance. We apologize for the inconvenience and appreciate your patience.
+? What is the main purpose of the email? | To warn staff about elevator repairs | To announce a new building | To invite staff to a meeting | To complain about a delivery
+? Why was the work delayed? | Parts were not available | The building was closed | Workers were sick | The cost was too high
+? What should employees do to book a conference room? | Contact reception | Email Karen Ortiz | Ask their manager | Go to the west building
+? The word "appreciate" is closest in meaning to: | are thankful for | increase | understand slowly | ask for
+F The west building's elevator will still work. | T
+F All employees must work from home for three days. | F
+F The repairs will be expensive. | N
+# B1 | Bài báo | Thành phố không ô tô
+T Once a month, the center of Lakeview becomes a very different place. From 8 a.m. to 6 p.m. on the first Sunday, no cars are allowed on twelve downtown streets. Instead, families ride bikes, musicians play on corners, and restaurants put tables where cars are usually parked.
+T The idea was not popular at first. Store owners worried that customers would stay away if they couldn't park nearby. The opposite happened. According to a city survey, sales in small shops go up by almost 30 percent on car-free Sundays, because people walk slowly and look in the windows.
+T Not everyone is happy, however. Some older residents say it is hard to reach the hospital and the pharmacy on those days. The city has answered by offering a free electric minibus, which runs every fifteen minutes. The mayor now hopes to hold the event twice a month.
+? What is the article mainly about? | A monthly event without cars | A new shopping center | Problems with public buses | A bicycle race
+? Why were store owners worried? | Customers couldn't park | Rents were going up | Musicians were noisy | Restaurants took their space
+? What did the survey show? | Small shops sell more | Fewer people visit | Traffic is worse | People want more parking
+? How did the city help older residents? | With a free minibus | With cheaper medicine | With new parking spaces | By opening a hospital
+? What does the mayor want to do? | Hold the event more often | Cancel the event | Close more hospitals | Charge for the minibus
+F The event takes place every Sunday. | F
+F The minibus is free. | T
+F Other cities have copied the idea. | N
+# B1 | Bài báo | Vì sao chúng ta quên tên người khác
+T You meet someone at a party. She tells you her name, you shake hands, and ten seconds later the name is gone. Does this mean you have a bad memory? Probably not.
+T Scientists say that names are difficult because they don't mean anything by themselves. If someone tells you she is a baker, your brain makes pictures: bread, an oven, the smell of a warm kitchen. But if her name is Mrs. Baker, there is no picture, so the word quickly disappears. Another reason is attention. While the other person is speaking, we are often busy thinking about what we will say next.
+T The good news is that a few simple tricks can help. Repeat the name aloud: "Nice to meet you, Carla." Connect it to something you already know, such as an aunt with the same name. And if you do forget, just ask again. Most people are pleased that you care enough to get it right.
+? According to the article, why are names hard to remember? | They have no meaning by themselves | They are often too long | People speak too fast | Parties are too noisy
+? What is the example of the baker used to show? | How the brain uses pictures | How to make bread | Why some jobs are difficult | How to choose a name
+? What do people often do when they hear a name? | Think about their own words | Write it down | Look at a phone | Repeat it aloud
+? What does the writer advise if you forget a name? | Ask again | Pretend to remember | Leave the party | Say sorry many times
+F Forgetting names is a sign of a serious illness. | F
+F Repeating a name aloud can help you remember it. | T
+F Women remember names better than men. | N
+# B1 | Quảng cáo tuyển dụng | Tuyển nhân viên lễ tân
+T FRONT DESK ASSISTANT, HARBOR VIEW HOTEL
+T We are looking for a friendly and reliable person to join our front desk team. You will welcome guests, answer phone calls and emails, and help visitors plan their stay. At least one year of experience in customer service is required. Experience in a hotel is helpful but not necessary, as we provide two weeks of paid training.
+T Applicants must speak good English and one other language. The position is full time, and you must be able to work some evenings and weekends. We offer a competitive salary, free meals during your shift, and three weeks of vacation per year.
+T To apply, send your resume and a short cover letter to jobs@harborview.example by September 15. Interviews will take place in the last week of September. Please do not call the hotel.
+? What is required for the job? | Customer service experience | Hotel experience | A university degree | A driver's license
+? What will new employees receive? | Two weeks of training | A company car | A free room | A uniform
+? How should people apply? | By email | By phone | In person | Through a website
+? What is NOT mentioned as a benefit? | Health insurance | Free meals | Vacation time | A good salary
+F Employees may have to work on Saturdays. | T
+F Applicants need to speak only English. | F
+F The hotel has more than one hundred rooms. | N
+# B1 | Câu chuyện | Học lái xe ở tuổi 60
+T When my husband died, I was sixty years old, and I had never driven a car. He had always driven us everywhere. Our house was six kilometers from the nearest store, and the bus came only twice a day. My daughter wanted me to move to the city, but I loved my garden and didn't want to leave.
+T So I signed up for driving lessons. The other students were teenagers, and my hands shook every time I touched the wheel. In my first lesson, I drove into a trash can. My teacher, a patient young man called Omar, only laughed and said, "Good. Now you know where it is."
+T I failed the test twice. On the third try, I passed. I drove straight to my daughter's apartment, two hours away, without telling her. I will never forget her face when she opened the door and saw me holding the car keys.
+? Why did the writer decide to learn to drive? | She wanted to stay in her home | Her daughter told her to | She was bored | She needed it for work
+? How did Omar react when she hit the trash can? | He made a joke | He got angry | He ended the lesson | He was frightened
+? How many times did she take the test? | Three | Two | One | Four
+? How did her daughter probably feel at the end? | Surprised | Disappointed | Bored | Angry
+F The writer lived close to a store. | F
+F The other students were much younger. | T
+F The writer bought a new car. | N
+# B1 | Thông báo | Chính sách trả hàng
+T RETURNS AND EXCHANGES. We want you to love what you buy. If you change your mind, you may return most items within 30 days for a full refund. Items must be unused and in their original packaging, and you must show your receipt. Without a receipt, we can only offer store credit.
+T Some items cannot be returned for health reasons, including earrings, swimwear, and opened cosmetics. Sale items may be exchanged but not refunded.
+T For online orders, print the return label from your account and take the package to any post office. Refunds are made to your original payment method within seven business days after we receive the package. Original shipping costs are not refunded unless the item was damaged or we sent the wrong product.
+? What do customers need for a full refund? | A receipt | A store card | A photo of the item | An email from the store
+? Which item can never be returned? | Swimwear | A jacket | Shoes | A book
+? What can customers do with sale items? | Exchange them | Get a refund | Return them after 30 days | Sell them online
+? When does the store pay back shipping costs? | When the item was damaged | For all online orders | Within seven days | When the customer has a receipt
+F You can return an item after two weeks. | T
+F Customers without a receipt get cash. | F
+F Members of the store get free shipping. | N
+# B1 | Diễn đàn | Có nên đi làm trước khi học đại học
+T Dario: I just finished high school, and I'm thinking about working for a year before college. My parents hate the idea. What do you think?
+T Mina: Do it! I worked in a bookstore for a year. I saved money, and I finally understood what I wanted to study. Before that, I had no idea.
+T Joel: Be careful. My brother planned to work for one year. That was four years ago, and he still hasn't gone back. It's hard to give up a salary once you have one.
+T Priya: Both of you are right. In my opinion, the important thing is having a plan. Ask the college if it will hold your place for a year. That way, you have a date to return.
+T Dario: Thanks, Priya. I didn't know that was possible. I'll call them tomorrow.
+? What does Dario want to do? | Work before studying | Change colleges | Open a bookstore | Move out
+? What did Mina learn from her year of work? | What she wanted to study | How to sell books | How to live alone | Why college is expensive
+? What is Joel worried about? | Dario may never go to college | Dario won't find a job | Salaries are too low | His brother will be angry
+? What will Dario probably ask the college? | To hold his place for a year | To lower the cost | To call his parents | To give him a job
+F Dario's parents support his plan. | F
+F Joel's brother is still working. | T
+F Priya is a college teacher. | N
+# B1 | Bài báo | Tòa nhà trồng rau
+T From the outside, the old shoe factory on Pine Road looks empty. Inside, it is full of lettuce. A company called Skyleaf grows vegetables here on shelves that reach the ceiling, under pink lights, and without any soil. The plants' roots hang in the air, and a machine sprays them with water and food every few minutes.
+T "We use 95 percent less water than a normal farm," says founder Grace Lin. "And because we're in the city, our salad travels two kilometers to the store, not two thousand." The farm can also produce food all year, no matter what the weather is like.
+T There is a problem, though: electricity. The lights are on for sixteen hours a day, which makes the lettuce about twice as expensive as ordinary lettuce. Lin hopes that solar panels on the roof, which will be installed next spring, will bring the price down.
+? What was the building used for in the past? | Making shoes | Selling salad | Growing rice | Making lights
+? What is one advantage of the farm? | It uses little water | It is cheap to run | It needs no light | It grows fruit
+? Why is the lettuce expensive? | The electricity costs a lot | The soil is special | Workers are paid well | It is transported far
+? What does Lin plan to do next spring? | Install solar panels | Move to the countryside | Open a second farm | Grow shoes
+F The plants grow without soil. | T
+F The farm stops working in winter. | F
+F Skyleaf sells its lettuce to restaurants. | N
+# B2 | Bài báo | Bốn ngày làm việc một tuần
+T When a mid-sized software company in Denver announced that its employees would work four days a week for the same pay, many people assumed the experiment would fail. A year later, the company says it has no intention of going back.
+T The results were surprising even to management. Revenue rose slightly, sick days fell by a third, and the number of people applying for jobs doubled. Employees did not simply squeeze five days of work into four. Instead, they cut things that had never been useful in the first place: weekly status meetings, long email chains, and reports that nobody read.
+T Critics point out that software companies have advantages that other employers do not. A hospital cannot close on Fridays, and a factory that shortens its week may need to hire more staff. There is also a risk that some workers will feel pressure to do unpaid work on their day off. Supporters accept these limits, but argue that the real lesson is not about the number of days. It is about asking, honestly, how much of the working week is actually work.
+? What is the main point of the article? | A shorter week worked for one company, though it may not suit all | All companies should close on Fridays | Software companies pay too little | Meetings are the best way to share information
+? How did employees manage to finish their work? | They removed useless tasks | They worked at night | They hired assistants | They worked faster on the same tasks
+? What do critics say about hospitals? | They cannot simply close for a day | They should hire fewer nurses | They have too many meetings | They already work four days
+? The word "squeeze" in the passage is closest in meaning to: | fit tightly | remove | share | delay
+? What can be inferred about the company's future? | It will keep the four-day week | It will move out of Denver | It will reduce salaries | It will return to five days
+F Fewer employees took sick days after the change. | T
+F Salaries were cut when the week became shorter. | F
+F The company's founder used to work in a hospital. | N
+# B2 | Bài báo khoa học | Giấc ngủ và trí nhớ
+T For centuries, sleep was considered a kind of switch: the brain turned off at night and on again in the morning. We now know that the sleeping brain is remarkably busy. During deep sleep, it replays the events of the day, strengthening some memories and quietly discarding others.
+T In one well-known type of experiment, volunteers learn a list of words and are tested twelve hours later. Those who sleep in between consistently remember more than those who stay awake, even when both groups have had the same amount of time. The effect is not limited to words. Musicians who practice a difficult passage in the evening often play it better the next morning, without any additional practice.
+T This does not mean that we can learn a language by playing recordings under our pillow. The brain needs to work with information while awake before it can store it at night. What the research does suggest is that students who stay up late before an exam are making a poor bargain. They gain a few extra hours of study, but lose the very process that would have helped them keep what they learned.
+? What did people believe about sleep in the past? | The brain was inactive | Dreams were dangerous | It improved memory | It was unnecessary
+? What do the experiments with word lists show? | Sleep helps people remember | Adults learn slowly | Words are easier than music | Twelve hours is too long
+? Why are musicians mentioned? | To show the effect applies to other skills | To explain why practice is useless | To compare them with students | To recommend evening concerts
+? The word "discarding" is closest in meaning to: | throwing away | collecting | repeating | protecting
+? What does the writer think about studying all night? | It does more harm than good | It works for languages | It is necessary before exams | It is fine for musicians
+F The brain is active during deep sleep. | T
+F Listening to recordings while asleep is a good way to learn a new language. | F
+F People over sixty need less sleep than students. | N
+# B2 | Thư khiếu nại | Đơn hàng nội thất
+T Dear Sir or Madam,
+T I am writing to express my disappointment with the service I have received regarding order number 40718. On April 2, I paid $1,250 for a dining table and six chairs. Your website promised delivery within ten working days. Five weeks later, I have received the table and only four of the chairs, one of which has a broken leg.
+T I have called your customer service line on three occasions. Each time, I was assured that someone would contact me within 24 hours, but nobody ever did. I also sent photographs of the damaged chair to the address I was given, and the email was returned because the address does not exist.
+T I would like the two missing chairs and a replacement for the damaged one to be delivered by May 20. If this is not possible, I expect a full refund and collection of the items at your expense. Should I not hear from you within seven days, I will have no choice but to contact the consumer protection office.
+T Yours faithfully, Helen Marsh
+? Why did Helen Marsh write the letter? | Her order was incomplete and damaged | She wants to cancel a new order | She was charged twice | She received the wrong table
+? How many chairs in good condition does she have? | Three | Four | Two | Six
+? What happened when she called customer service? | They made promises they didn't keep | They were rude | They offered a refund | They couldn't find her order
+? What does she want if the chairs cannot be delivered? | Her money back | A discount | A different table | A letter of apology
+? What will she do if she gets no answer? | Contact an official office | Visit the store | Call again | Write a bad review
+F She paid more than one thousand dollars. | T
+F She emailed photos that the company received. | F
+F She has bought furniture from this company before. | N
+# B2 | Bài luận | Du lịch đại trà: được và mất
+T Few industries promise so much to so many places as tourism. It creates jobs quickly, brings foreign money into local shops, and gives young people a reason to stay in their home towns. For some small islands, visitors provide more than half of all income.
+T Yet success can destroy the very thing that attracted people in the first place. When thousands of visitors arrive on the same day, streets become impossible to use, rents climb beyond the reach of residents, and grocery stores are replaced by souvenir shops. In several historic cities, the number of permanent residents has fallen by more than half in a few decades.
+T Banning tourists is rarely the answer. More promising are measures that spread visitors out: timed tickets for famous sites, higher prices in peak season, and promotion of lesser-known areas. Limits on short-term apartment rentals can also help residents stay in their neighborhoods. Such rules may annoy travelers in the short term. In the long run, however, a city where people actually live is a far more interesting place to visit.
+? What is the writer's main argument? | Tourism should be managed, not banned | Tourism always harms cities | Islands should refuse visitors | Tickets should be free
+? What happens when too many tourists come? | Residents can't afford to live there | Young people find no jobs | Local shops earn nothing | Historic sites are closed
+? Which measure is NOT mentioned? | Closing airports | Timed tickets | Higher prices in busy months | Limits on short-term rentals
+? The phrase "beyond the reach of" means: | too expensive for | far away from | higher than | against the wishes of
+? What does the last sentence suggest? | Protecting residents also benefits visitors | Tourists should stay longer | Cities need more hotels | Travelers prefer empty places
+F Tourism can stop young people from leaving their home towns. | T
+F The writer believes that rules always make tourists happy. | F
+F Short-term rentals are illegal in most historic cities. | N
+# B2 | Bài báo | Sửa thay vì vứt
+T On the last Saturday of each month, a community hall in Bristol fills with broken toasters, torn jackets, and silent radios. This is a repair café, where volunteers fix people's belongings for free while the owners watch, drink tea, and often learn to do it themselves.
+T The movement began in Amsterdam in 2009 and has since spread to thousands of locations. Its appeal is partly financial, since repairing a lamp costs less than replacing it. But organizers insist that something deeper is going on. "People come in with a kettle and leave with a neighbor's phone number," says volunteer Ruth Adeyemi, a retired engineer.
+T Manufacturers have not always been helpful. Many modern devices are glued shut, and spare parts can be hard to obtain. Campaigners are therefore demanding a legal "right to repair," which would oblige companies to design products that can be opened and to sell parts at a reasonable price. Several governments have begun to listen. Until the laws catch up, though, the volunteers will keep their screwdrivers ready.
+? What happens at a repair café? | Volunteers mend items for free | People sell old goods | Engineers design new products | Companies collect waste
+? What does Ruth Adeyemi suggest about the café? | It brings neighbors together | It is mainly for engineers | It should charge money | It sells phones
+? Why are modern devices hard to repair? | They are glued shut | They are too old | Volunteers lack training | They use too much power
+? What would a "right to repair" law require? | Companies to sell spare parts | Owners to fix their own things | Cafés to register | Volunteers to be paid
+? The word "oblige" is closest in meaning to: | force | invite | allow | thank
+F The first repair café was opened in Bristol. | F
+F Owners can stay and watch the repair. | T
+F Most items brought to the café can be fixed. | N
+# B2 | Hai văn bản liên quan | Hội thảo và email xin đổi giờ
+T NORTHFIELD BUSINESS FORUM, October 8. 9:00 Registration and coffee. 9:30 Opening speech, Main Hall. 10:30 Workshop A: Selling Online (Room 2) or Workshop B: Managing Small Teams (Room 5). 12:00 Lunch, provided in the lobby. 1:15 Panel discussion: The Future of Local Stores, Main Hall. 3:00 Networking and closing. Tickets: $60, or $45 before September 20. Groups of five or more receive an additional 10 percent off.
+T From: Luis Romero. To: Forum Office. Date: September 12.
+T Hello, I would like to register six members of my team for the forum. Four of us want to attend the workshop on online sales, and two prefer the one on team management. Two of my colleagues do not eat meat. Could you confirm that vegetarian lunches will be available? In addition, our train arrives at 9:20, so we will miss registration. Is it possible to pick up our badges after the opening speech? Thank you, Luis
+? How much is the price per person before any group discount for Luis? | $45 | $60 | $54 | $40
+? Why can Luis's team get an additional discount? | There are six of them | They are students | They booked in October | They are speakers
+? Where will most of Luis's team be at 10:30? | In Room 2 | In Room 5 | In the lobby | In the Main Hall
+? What problem does Luis mention? | His team will arrive after registration starts | The tickets are sold out | The train was canceled | He can't find the room
+? What does Luis ask about lunch? | If there is food without meat | What time it begins | How much it costs | Whether he can bring his own
+F The panel discussion takes place after lunch. | T
+F All six people want to attend the same workshop. | F
+F Luis has attended the forum before. | N
+# B2 | Bài báo | Ngôn ngữ biến mất
+T Of the roughly seven thousand languages spoken today, linguists estimate that as many as half may fall silent by the end of the century. A language rarely dies suddenly. More often, parents decide that their children will have better chances in life if they speak something else, and within two generations only the grandparents remain fluent.
+T Does it matter? Some argue that fewer languages would make communication easier. Those who study endangered languages see it differently. Each one contains knowledge that exists nowhere else: names for medicinal plants, methods of reading the weather, ways of describing time. When the last speaker is gone, that knowledge usually goes too.
+T There are reasons for hope. In New Zealand, Māori was in serious decline until the 1980s, when communities opened preschools where only Māori was spoken. Today it can be heard on television and in parliament. Technology is helping as well, as speakers record stories on their phones and build online dictionaries. None of this works, however, unless children have a reason to use the language outside the classroom.
+? How do most languages disappear? | Gradually, over generations | Suddenly, after disasters | Because schools ban them | When linguists stop studying them
+? Why do some parents not pass on their language? | They think another will give their children more chances | They have forgotten it | It is against the law | They dislike the grandparents
+? What do supporters of endangered languages say is lost? | Unique knowledge | Easy communication | Good schools | Modern technology
+? What helped Māori recover? | Preschools that used only Māori | A ban on English | Online games | Moving to cities
+? What is the writer's final point? | Children must need the language in daily life | Technology will solve the problem | Television is harmful | Dictionaries are useless
+F About seven thousand languages are spoken today. | T
+F Māori is no longer used in public life. | F
+F New Zealand spends more on languages than any other country. | N

@@ -1,0 +1,78 @@
+# mức | câu | đúng | sai | sai | sai > giải thích
+A1 | My brother ___ in a hospital. | works | work | working | is work > He/she/it thì động từ thêm s.
+A1 | ___ you like some tea? | Would | Do | Are | Can > Mời lịch sự: Would you like...?
+A1 | There ___ three chairs in the kitchen. | are | is | be | has > Danh từ số nhiều đi với there are.
+A1 | I usually have lunch ___ noon. | at | on | in | to > Giờ và noon đi với at.
+A1 | This is my friend. ___ name is Hugo. | His | He | Him | He's > Trước danh từ dùng tính từ sở hữu: his name.
+A1 | We ___ TV right now. | are watching | watch | watches | watching > Right now: hiện tại tiếp diễn be + V-ing.
+A1 | How ___ is this bag? | much | many | old | long > Hỏi giá: How much is...?
+A1 | She can ___ very well. | sing | sings | to sing | singing > Sau can là động từ gốc.
+A1 | I don't have ___ money today. | any | some | a | many > Câu phủ định dùng any.
+A1 | Is that ___ car? | your parents' | your parents | you're parents | your parent > Sở hữu của danh từ số nhiều: thêm dấu ' sau s.
+A1 | My birthday is ___ July. | in | on | at | by > Tháng đi với in.
+A1 | ___ does the store open? | What time | Who | How many | Which > Hỏi giờ: What time.
+A2 | I ___ my keys yesterday. | lost | lose | have lost | losing > Yesterday: quá khứ đơn. Lose → lost.
+A2 | This coffee is ___ than the one at home. | better | good | best | more good > Good → better → best.
+A2 | She has ___ been to Canada. | never | ever | yet | ago > Chưa bao giờ: have never + V3.
+A2 | You ___ wear a helmet on a motorbike. It's the law. | must | can | might | would > Luật bắt buộc: must.
+A2 | I'm going to the store ___ some bread. | to buy | for buy | buying | buy > Chỉ mục đích: to + động từ.
+A2 | There isn't ___ milk in the fridge. | much | many | a few | some > Milk không đếm được, câu phủ định: much.
+A2 | They were tired, ___ they went to bed early. | so | because | but | or > So nối nguyên nhân với kết quả.
+A2 | What ___ when I called you? | were you doing | did you do | are you doing | you were doing > Việc đang diễn ra ở quá khứ: were you doing.
+A2 | He speaks English very ___. | well | good | nice | fluent > Bổ nghĩa cho động từ cần trạng từ: well.
+A2 | I enjoy ___ in the rain. | walking | walk | to walk | walked > Enjoy + V-ing.
+A2 | How long does it ___ to get there? | take | need | make | go > It takes + thời gian.
+A2 | My sister is interested ___ history. | in | on | at | about > Interested in.
+A2 | You don't ___ come if you're busy. | have to | must | should | need > Don't have to: không cần phải.
+A2 | That's the ___ movie I've ever seen. | worst | worse | bad | baddest > Bad → worse → worst.
+A2 | Would you mind ___ the window? | closing | close | to close | closed > Mind + V-ing.
+A2 | I'll call you when I ___ home. | get | will get | got | getting > Sau when chỉ tương lai vẫn dùng hiện tại đơn.
+B1 | The report ___ by the manager yesterday. | was signed | signed | has signed | is signed > Bị động quá khứ: was + V3.
+B1 | If I had more time, I ___ a language. | would learn | will learn | learned | learn > Điều kiện loại 2: would + động từ gốc.
+B1 | She asked me where I ___. | lived | do live | did live | live in > Câu hỏi gián tiếp: không đảo trợ động từ, lùi thì.
+B1 | He's used to ___ up early. | getting | get | got | gets > Be used to + V-ing: quen với.
+B1 | We've lived here ___ ten years. | for | since | during | from > For + khoảng thời gian.
+B1 | Neither the teacher nor the students ___ late. | were | was | is | has been > Neither...nor: chia theo danh từ gần động từ nhất.
+B1 | You'd better ___ a doctor. | see | to see | seeing | saw > Had better + động từ gốc.
+B1 | The man ___ car was stolen called the police. | whose | who | which | whom > Whose + danh từ: xe của người đó.
+B1 | I haven't finished the book ___. | yet | already | still | ever > Yet đứng cuối câu phủ định.
+B1 | He drove ___ that he missed the exit. | so fast | such fast | too fast | very fast > So + tính từ/trạng từ + that.
+B1 | By the time we arrived, the movie ___. | had started | has started | starts | was start > Việc xảy ra trước: quá khứ hoàn thành.
+B1 | All employees are required ___ a badge. | to wear | wearing | wear | worn > Be required to + động từ.
+B1 | Please turn off the lights before ___. | leaving | leave | to leave | left > Before + V-ing.
+B1 | The price ___ breakfast and Wi-Fi. | includes | contains of | consists | involves in > Include: bao gồm, không cần giới từ.
+B1 | I'd rather ___ at home tonight. | stay | to stay | staying | stayed > Would rather + động từ gốc.
+B1 | She's the only person ___ knows the password. | who | which | whose | what > Người làm chủ ngữ: who.
+B1 | There's no point in ___ about it. | worrying | worry | to worry | worried > No point in + V-ing.
+B1 | The new software is much ___ to use. | easier | easy | more easier | easiest > Much + so sánh hơn.
+B2 | Had I known about the traffic, I ___ earlier. | would have left | would leave | had left | will leave > Đảo ngữ điều kiện loại 3: would have + V3.
+B2 | Not only ___ late, but he also forgot the documents. | did he arrive | he arrived | he did arrive | arrived he > Not only đứng đầu: đảo trợ động từ.
+B2 | The project was completed ahead of ___. | schedule | time table | plan | calendar > Cụm cố định: ahead of schedule.
+B2 | She insisted that he ___ the bill. | pay | pays | paid for to | paying > Insist that + động từ gốc (giả định).
+B2 | ___ the high cost, demand remains strong. | Despite | Although | Because | However > Despite + cụm danh từ.
+B2 | The results are ___ with those of earlier studies. | consistent | consisted | consist | consistently > Consistent with: nhất quán với.
+B2 | He is said ___ a fortune in the 1990s. | to have made | making | to make | having made > Việc xảy ra trước: is said to have + V3.
+B2 | It's high time we ___ something about it. | did | do | have done | will do > It's high time + quá khứ đơn.
+B2 | The manager had the reports ___ before the meeting. | printed | print | printing | to print > Have something done: nhờ ai làm.
+B2 | Sales have risen ___ since the campaign began. | steadily | steady | steadiness | more steady > Bổ nghĩa động từ: trạng từ.
+B2 | The committee has yet ___ a decision. | to reach | reaching | reached | reach > Have yet to + động từ: vẫn chưa.
+B2 | Applicants must submit the form ___ March 31. | no later than | not late | until no | lately than > No later than: không muộn hơn.
+B2 | I regret ___ you that your application was unsuccessful. | to inform | informing | inform | informed > Regret to inform: rất tiếc phải báo.
+B2 | ___ of the two candidates has the right experience. | Neither | None | No | Both > Neither of the two + động từ số ít.
+B2 | The bridge, ___ in 1920, is still in use. | built | building | was built | which built > Rút gọn mệnh đề bị động: V3.
+B2 | She wouldn't have been late if she ___ the train. | hadn't missed | didn't miss | wouldn't miss | hasn't missed > Điều kiện loại 3: if + had + V3.
+B2 | The company is committed to ___ waste. | reducing | reduce | reduction of the | reduced > Committed to + V-ing.
+B1 | Ms. Reyes is responsible ___ training new staff. | for | of | to | with > Responsible for.
+B1 | The store will remain ___ during the renovation. | open | opening | opened up | openly > Remain + tính từ.
+B1 | Customers can ___ advantage of the sale until Sunday. | take | make | get | do > Cụm cố định: take advantage of.
+B1 | ___ arriving at the hotel, guests should go to reception. | Upon | Since | During | At > Upon + V-ing: ngay khi.
+B1 | The package should arrive ___ three business days. | within | by | until | since > Within + khoảng thời gian.
+B2 | The shipment was delayed; ___, we lost an important client. | consequently | whereas | otherwise | likewise > Consequently: do đó.
+B2 | Every effort has been made to ensure the ___ of this information. | accuracy | accurate | accurately | accurateness of > Sau the cần danh từ: accuracy.
+B2 | Mr. Holt spoke ___ about the team's achievements. | enthusiastically | enthusiastic | enthusiasm | enthusiast > Bổ nghĩa động từ spoke: trạng từ.
+B1 | We need to hire ___ workers for the summer. | additional | addition | additionally | add > Trước danh từ cần tính từ.
+B1 | The meeting has been postponed ___ further notice. | until | by | for | since > Until further notice: cho đến khi có thông báo mới.
+A2 | The bank is ___ the post office and the bakery. | between | among | across | next > Giữa hai vật: between.
+A2 | Lena is ___ tall as her mother. | as | so | more | than > As + tính từ + as: bằng.
+A2 | We ___ to the beach last summer. | went | go | have gone | were go > Last summer: quá khứ đơn.
+A2 | Can you tell me ___ the station is? | where | what | which | who > Hỏi nơi chốn: where.

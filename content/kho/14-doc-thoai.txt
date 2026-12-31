@@ -1,0 +1,46 @@
+# mức | tựa ; dòng T là lời nói
+# A1 | Loa trường học
+T Good morning, everyone. This is Ms. Parker. There is no soccer practice today because of the rain. The bus will leave at three o'clock, not at four. Please don't forget your umbrellas. Lunch today is chicken and rice. Have a great day!
+? Why is there no soccer practice? | It is raining | Ms. Parker is sick | The bus is late | It is a holiday
+? When will the bus leave? | At three | At four | At noon | At five
+? What is for lunch? | Chicken and rice | Fish and rice | Soup | Sandwiches
+# A2 | Hướng dẫn viên
+T Welcome to the Old Harbor tour! My name is Jenna, and I'll be your guide for the next two hours. First, we'll visit the fish market, which is more than a hundred years old. After that, we'll walk to the lighthouse. There are eighty steps, so please tell me if you'd rather wait downstairs. We'll finish at a small cafe, where you can try the best lemon cake in town. Photos are welcome everywhere except inside the church.
+? How long is the tour? | Two hours | One hour | Eight hours | A hundred minutes
+? What does Jenna say about the lighthouse? | It has many steps | It is closed | It sells cake | It is a hundred years old
+? Where can't visitors take photos? | In the church | At the market | In the cafe | At the harbor
+# A2 | Tin nhắn thoại của phòng khám
+T Hello, you have reached the Hillside Animal Clinic. We are closed right now. Our opening hours are Monday to Friday from eight to six, and Saturday from nine to one. If your pet needs help immediately, please call the emergency number, 555-0142. To make an appointment, leave your name, your phone number, and your pet's name after the tone. We will call you back on the next working day.
+? What kind of business is this? | An animal clinic | A pet store | A hospital for children | A zoo
+? When does it close on Saturday? | At one | At six | At nine | At eight
+? What should callers leave in the message? | The pet's name | Their address | The emergency number | A credit card number
+# B1 | Thông báo trong siêu thị
+T Attention, shoppers. Fresh Valley Market will be closing in thirty minutes. Before you go, visit our bakery, where all bread and pastries are half price until closing time. If you spend more than fifty dollars today, ask your cashier for a free shopping bag. We would also like to remind you that our underground parking garage will be locked at ten fifteen. Starting next Monday, we'll be open one hour later every weekday. Thank you for shopping with us.
+? What is half price? | Baked goods | Shopping bags | Parking | Vegetables
+? How can customers get a free bag? | By spending over fifty dollars | By visiting the bakery | By leaving early | By using the garage
+? What will change next week? | The closing time | The location | The parking fee | The cashiers
+# B1 | Giới thiệu diễn giả
+T Good evening, and thank you for coming to the Westside Library. Tonight's speaker, Elena Fischer, spent twelve years as a nurse before she wrote her first novel. She used to write on the bus on her way to work, and that book, "Night Shift," has now been translated into twenty languages. Tonight she'll read from her new book, which will be published in the fall. Afterward, she'll answer your questions. There are signed copies of "Night Shift" for sale at the back of the room.
+? What was Elena Fischer's job in the past? | She was a nurse | She was a bus driver | She was a librarian | She was a translator
+? Where did she write her first book? | On the bus | In a library | At a hospital | On vacation
+? What will happen after the reading? | People can ask questions | A film will be shown | Dinner will be served | The library will close
+# B1 | Podcast mẹo ngủ ngon
+T Welcome back to Healthy in Five Minutes. Today, let's talk about sleep. Many of you wrote to say that you fall asleep easily but wake up at three in the morning. One common reason is coffee. Even if you drink it at four in the afternoon, half of it may still be in your body at ten at night. So try this for a week: no coffee after lunch. Also, if you do wake up, don't look at the clock. It only makes you worry. Tomorrow, we'll talk about naps.
+? What problem do many listeners have? | Waking up at night | Falling asleep at work | Drinking too much tea | Having bad dreams
+? What does the speaker advise? | No coffee after lunch | A nap every day | Looking at the clock | Going to bed at ten
+? What is the topic of the next show? | Naps | Coffee | Clocks | Breakfast
+# B2 | Bản tin kinh doanh
+T In business news, the furniture maker Alder and Sons announced today that it will close its factory in Ridgeport at the end of the year. The company says that rising transportation costs have made the location unprofitable. About two hundred workers will be affected. However, a spokesperson said that half of them will be offered positions at the company's newer plant, forty kilometers away. The mayor called the decision disappointing and said the city is already talking with other companies about using the site.
+? What did the company announce? | The closing of a factory | The opening of a store | A rise in salaries | A new product
+? What reason was given? | Higher transportation costs | A lack of workers | Poor quality | New laws
+? What will some workers be offered? | Jobs at another plant | Free training | Early retirement | A bonus
+# B2 | Bài giảng về kiến
+T Today I'd like to look at how ants solve traffic problems. When humans drive on a crowded road, everyone slows down, and eventually nothing moves. Ants don't have this problem. In one experiment, researchers let ants cross a narrow bridge to reach food. Even when the bridge was eighty percent full, the ants kept moving at almost the same speed. Why? First, ants don't try to overtake each other. Second, when it gets too crowded, some of them simply wait before joining the line. There's no ego involved. Some engineers believe that self-driving cars could follow similar rules.
+? What is the lecture mainly about? | How ants avoid traffic jams | Why ants need bridges | How to build roads | What ants eat
+? What did the ants do when the bridge was crowded? | Some of them waited | They pushed each other | They found another bridge | They stopped completely
+? How might this research be useful? | For self-driving cars | For growing food | For protecting ants | For building stronger bridges
+# B2 | Lời nhắn của trưởng phòng
+T Hi, Marcus, this is Yolanda. I've just gone through your draft of the annual report, and overall it reads really well. There are two things I'd change. The section on customer complaints comes across as a bit defensive, so could you focus more on what we've done to improve? And the chart on page nine uses last year's figures, not this year's. I know the printer needs everything by Thursday, so if you're short on time, let me know, and I'll ask Ben to take care of the chart. Thanks again for your hard work.
+? Why is Yolanda calling? | To comment on a report | To complain about a customer | To order printing | To introduce Ben
+? What is wrong with the chart? | The numbers are old | It is on the wrong page | It is too small | The colors are unclear
+? What does Yolanda offer to do? | Ask someone to help | Move the deadline | Write the report herself | Call the printer

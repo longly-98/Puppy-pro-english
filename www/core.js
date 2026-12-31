@@ -73,7 +73,7 @@ const Auth = {
 /* ---------- Tiến độ ---------- */
 const day = (t = new Date()) => Math.floor((t.getTime() - t.getTimezoneOffset() * 60000) / 864e5);
 const BOX = [1, 2, 4, 8, 16, 35, 70]; // số ngày chờ ở mỗi hộp ôn tập
-const fresh = () => ({ v: 1, lv: '', tr: 'gt', goal: 40, xp: 0, bone: 0, st: 0, best: 0, last: 0, hist: {}, q: {}, done: {}, srs: {}, ps: {}, miss: [], seen: [], own: [], wear: '', n: { npc: 0, spoke: 0, games: 0 }, bd: [], rate: 1, mic: 1, bk: 0, theme: 'auto', hi: {}, spent: 0, set: { mus: .35, sfx: .7, voi: 1, vib: 1, lm: 0, track: 'rand', trackH: 'rand', va: '', vf: '', vm: '' }, pet: null, frz: 0, ck: null, mo: 0, unl: {} });
+const fresh = () => ({ v: 1, lv: '', tr: 'gt', goal: 40, xp: 0, bone: 0, st: 0, best: 0, last: 0, hist: {}, q: {}, done: {}, srs: {}, ps: {}, miss: [], seen: [], own: [], wear: '', n: { npc: 0, spoke: 0, games: 0 }, bd: [], rate: 1, mic: 1, bk: 0, theme: 'auto', hi: {}, spent: 0, set: { mus: .35, sfx: .7, voi: 1, vib: 1, lm: 0, track: 'rand', trackH: 'rand', va: '', vf: '', vm: '' }, pet: null, frz: 0, ck: null, mo: 0, unl: {}, ex: [] });
 let U = null, P = null;
 const save = () => { if (U) KV.set('d.' + U, P); };
 function open_(u) { U = u; P = Object.assign(fresh(), KV.get('d.' + u, {})); P.set = { ...fresh().set, ...P.set }; P.pet = cleanPet(P.pet, P); const d = day();

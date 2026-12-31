@@ -230,9 +230,9 @@ const STEPS = [
   ['Nói, viết', 'pen', u => [...u.s.slice(0, 4).map(s => ({ t: 'speak', en: s[0], vi: s[1] })), ...pick(u.v.map(w => [w[2], w[3]]), 2).map(s => ({ t: 'write1', mode: 'tr', en: s[0], vi: s[1] })), { t: 'essay', w: u.w }]]
 ];
 function startStep(u, i) {
-  if (u.gen) { const l = GSTEP[i](u); if (l) return play(l, { title: STEPS[i][0], onEnd: acc => finish(u, i, acc) }); u.d = chat(u.tr); }
+  if (u.gen) { const l = GSTEP[i](u); if (l) return play([...l, ...extra_(i, u.lv, 2, i ? null : u.w)], { title: STEPS[i][0], onEnd: acc => finish(u, i, acc) }); u.d = chat(u.tr); }
   if (i === 3) return talk(u);
-  play([...STEPS[i][2](u), ...mix(2, trOf())], { title: STEPS[i][0], onEnd: acc => finish(u, i, acc) });
+  play([...STEPS[i][2](u), ...extra_(i, u.lv, 3, i ? null : u.v), ...mix(2, trOf())], { title: STEPS[i][0], onEnd: acc => finish(u, i, acc) });
 }
 function finish(u, i, acc) {
   const st = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, d = P.done[u.id] = P.done[u.id] || [0, 0, 0, 0, 0], first = !d[i]; d[i] = Math.max(d[i], st);
@@ -244,8 +244,8 @@ function finish(u, i, acc) {
   endScreen({ h: st === 3 ? 'Xuất sắc!' : st === 2 ? 'Làm tốt lắm!' : 'Xong rồi!', sub: `${u.vi}: ${STEPS[i][0].toLowerCase()}`, st, xp, bone, rw, next: nx >= 0 ? [`Tiếp: ${STEPS[nx][0]}`, () => startStep(u, nx)] : (() => { const n = nextStep(); return n ? [`Bài mới: ${n[0].vi}`, () => startStep(...n)] : null; })() });
 }
 /** Màn tổng kết: hiện dần từng phần, nút bấm chỉ xuất hiện sau cùng để không bấm nhầm */
-function endScreen({ h, sub, st, xp, bone, rw = [], next, again, big, rank, good = true }) {
-  const root = el(`<div class="play endv"><div class="rays${good ? '' : ' dim_'}"></div><div class="stage"><div class="c" style="align-content:center">${trio(st === 1 || !good ? 'hi' : 'yay', 'ep')}${st ? `<div class="sts" aria-label="${st} trên 3 sao">${[0, 1, 2].map(i => `<span class="${i < st ? 'on' : ''}">⭐</span>`).join('')}</div>` : ''}${rank ? `<div class="row rkr"><span class="rk rk${rank}" aria-label="Hạng ${rank}">${rank}</span><div><span class="num_">0</span><div class="mut">${big[1]}</div></div></div>` : ''}<h1>${h}</h1><p class="mut">${sub}</p><div class="row ern"><span class="stat">${coinI()} +<span data-x>0</span> XP</span><span class="stat">🦴 +${bone}</span></div><div class="stack rws">${rw.map(r => `<div class="card row"><span style="font-size:26px">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div></div><div class="foot"><div></div></div></div>`);
+function endScreen({ h, sub, st, head = '', xp, bone, rw = [], next, again, big, rank, good = true }) {
+  const root = el(`<div class="play endv"><div class="rays${good ? '' : ' dim_'}"></div><div class="stage"><div class="c" style="align-content:center">${trio(st === 1 || !good ? 'hi' : 'yay', 'ep')}${st ? `<div class="sts" aria-label="${st} trên 3 sao">${[0, 1, 2].map(i => `<span class="${i < st ? 'on' : ''}">⭐</span>`).join('')}</div>` : ''}${rank ? `<div class="row rkr"><span class="rk rk${rank}" aria-label="Hạng ${rank}">${rank}</span><div><span class="num_">0</span><div class="mut">${big[1]}</div></div></div>` : ''}${head}<h1>${h}</h1><p class="mut">${sub}</p><div class="row ern"><span class="stat">${coinI()} +<span data-x>0</span> XP</span><span class="stat">🦴 +${bone}</span></div><div class="stack rws">${rw.map(r => `<div class="card row"><span style="font-size:26px">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div></div><div class="foot"><div></div></div></div>`);
   const f = $('.foot div', root), live = () => root.isConnected, at = (ms, fn) => setTimeout(() => { if (live()) fn(); }, T_(ms)), roll = (e, to, ms) => { if (!T_(1) || to < 1) { e.textContent = to; return; } const t0 = performance.now(); let was = -1; const go = t => { if (!live()) return; const v = Math.round(to * Math.min(1, (t - t0) / ms)); if (v !== was) { e.textContent = v; was = v; if (v % Math.ceil(to / 14) === 0) sfx('count'); } if (v < to) requestAnimationFrame(go); }; requestAnimationFrame(go); };
   const quit = fn => { root.remove(); playing = null; fn(); }, add = (t, fn, c = '') => { const b = el(`<button class="btn ${c}">${t}</button>`); b.onclick = () => { sfx('tap'); quit(fn); }; f.append(b); };
   let ready = false; playing = { leave: () => { if (ready) quit(render); }, end: 1 }; $('#app').append(root); Music.play('');

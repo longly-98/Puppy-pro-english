@@ -1,0 +1,21 @@
+# mức | kiểu | khác | giống | giống | giống > giải thích (chữ cần chú ý đặt trong _ _)
+A2 | Phát âm -ed | want_ed_ | play_ed_ | call_ed_ | open_ed_ > Sau t và d đọc /ɪd/: wanted. Các từ còn lại đọc /d/.
+A2 | Phát âm -ed | rain_ed_ | work_ed_ | wash_ed_ | stopp_ed_ > Rained đọc /d/, các từ còn lại đọc /t/ vì đứng sau âm gió.
+A2 | Phát âm -s | book_s_ | dog_s_ | car_s_ | pen_s_ > Sau k đọc /s/, các từ còn lại đọc /z/.
+A2 | Phát âm -es | watch_es_ | lov_es_ | driv_es_ | mov_es_ > Watches đọc thêm một âm tiết /ɪz/.
+A2 | Nguyên âm | br_ea_d | m_ea_t | t_ea_ | s_ea_t > Bread đọc /ɛ/, còn lại /i/.
+A2 | Nguyên âm | f_oo_d | b_oo_k | g_oo_d | c_oo_k > Food đọc /u/ dài, còn lại /ʊ/ ngắn.
+A2 | Phụ âm | _th_is | _th_ink | _th_ree | _th_anks > This đọc /ð/ rung, còn lại /θ/ gió.
+A2 | Phụ âm | _ch_ef | _ch_air | _ch_eese | _ch_ild > Chef đọc /ʃ/, còn lại /tʃ/.
+B1 | Nguyên âm | w_o_man | n_o_ | h_o_me | ph_o_ne > Woman đọc /ʊ/, còn lại /oʊ/.
+B1 | Nguyên âm | h_ea_rt | l_ea_rn | _ea_rth | s_ea_rch > Heart đọc /ɑr/, còn lại /ɝ/.
+B1 | Phụ âm | _h_our | _h_ouse | _h_appy | _h_elp > Chữ h trong hour là âm câm.
+B1 | Phụ âm | _g_iant | _g_ame | _g_irl | _g_ood > Giant đọc /dʒ/, còn lại /ɡ/.
+B1 | Phụ âm | _s_ugar | _s_even | _s_ing | _s_ummer > Sugar đọc /ʃ/, còn lại /s/.
+B1 | Phụ âm | ma_ch_ine | tea_ch_er | kit_ch_en | lun_ch_ > Machine đọc /ʃ/, còn lại /tʃ/.
+B1 | Âm câm | clim_b_ | jo_b_ | clu_b_ | ta_b_ > Chữ b trong climb là âm câm.
+B1 | Âm câm | _k_nife | _k_ing | _k_ey | _k_ind > Chữ k trong knife là âm câm.
+B2 | Nguyên âm | en_ou_gh | th_ou_ght | b_ou_ght | f_ou_ght > Enough đọc /ʌ/, còn lại /ɔ/.
+B2 | Phụ âm | mea_s_ure | plea_s_e | bu_s_y | rea_s_on > Measure đọc /ʒ/, còn lại /z/.
+B2 | Phụ âm | an_x_ious | e_x_tra | te_x_t | mi_x_ > Anxious đọc /ŋkʃ/, còn lại /ks/.
+B2 | Phát âm -ed | nak_ed_ | bak_ed_ | lik_ed_ | look_ed_ > Naked là tính từ, đọc /ɪd/. Còn lại đọc /t/.

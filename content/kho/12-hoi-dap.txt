@@ -1,0 +1,39 @@
+# mức | câu hỏi nghe | đáp đúng | sai | sai
+A1 | Where did you put the keys? | On the kitchen table. | At eight o'clock. | Yes, I did.
+A1 | Who is that woman in the red coat? | That's my aunt. | It's red. | She's fine, thanks.
+A1 | When does the class begin? | In ten minutes. | In room six. | With Mr. Ford.
+A1 | How do you get to work? | I take the train. | At seven thirty. | It's a good job.
+A1 | Is there any coffee left? | No, I just finished it. | I left at noon. | Turn left here.
+A1 | Whose bike is this? | It's Kevin's. | It's very fast. | By bike.
+A1 | Do you want to sit here? | Thanks, that's very kind. | It's a chair. | I sat there yesterday.
+A1 | What's in this box? | Some old photos. | It's under the bed. | Yes, please.
+A2 | Why is the store closed? | It's a holiday today. | At nine tonight. | It's close to my house.
+A2 | How long have you been waiting? | About twenty minutes. | Two meters. | For my brother.
+A2 | Could you help me with this suitcase? | Sure, it looks heavy. | In case it rains. | I packed yesterday.
+A2 | Have you seen my glasses? | They're on your head! | A glass of water, please. | I saw that movie.
+A2 | Would you rather walk or take a taxi? | Let's walk. It's a nice evening. | Yes, I would. | The driver was friendly.
+A2 | What did the doctor say? | I should rest for a few days. | He's on the second floor. | At the clinic.
+A2 | This soup is delicious. Did you make it? | Yes, it's my grandmother's recipe. | No, I don't like soap. | It takes two hours.
+A2 | You're not from here, are you? | No, I moved here last year. | Yes, it's over there. | I'm hearing you.
+A2 | Can I pay by card? | Sorry, we only take cash. | Yes, it's a birthday card. | It's ten percent.
+A2 | How was your trip to Da Nang? | Amazing. The beaches were beautiful. | By plane. | For four days next week.
+B1 | Who's going to pick up the clients at the airport? | Marta said she would do it. | Terminal two. | They picked the blue one.
+B1 | Hasn't the package arrived yet? | It came this morning, actually. | I'll pack it now. | A small brown one.
+B1 | Do you mind if I open the window? | Not at all. It's warm in here. | Yes, it's open until nine. | The window seat, please.
+B1 | When will the new software be installed? | The technician is coming on Friday. | On every computer. | It's not very hard.
+B1 | Why don't we ask Sam to join the team? | Good idea. He has a lot of experience. | Because he's in the office. | He joined us for lunch.
+B1 | Should I print the report or email it? | Email is fine, thanks. | It's a long report. | I printed my name.
+B1 | How come you weren't at the meeting? | Nobody told me about it. | It was in room four. | I came by bus.
+B1 | The copier is out of paper again. | I'll get some from the supply room. | Two copies, please. | Yes, it's a newspaper.
+B1 | Did you hear that Lisa is leaving the company? | Really? When is her last day? | She left it on the desk. | The company is downtown.
+B1 | Where should I send the invoice? | To the accounting department. | By the end of the month. | It's for three hundred dollars.
+B2 | You've finished the budget, haven't you? | Almost. I'm waiting for two numbers. | It was quite expensive. | Yes, he's finished.
+B2 | Which candidate impressed you the most? | The one we saw this morning. | It was very impressive. | Three candidates in total.
+B2 | Isn't the conference usually held in May? | They moved it up this year. | Yes, I held it for her. | In a hotel ballroom.
+B2 | I can't get this door to open. | You have to enter a code first. | It opens at nine. | The door is made of glass.
+B2 | What are the chances of finishing early? | Pretty slim, to be honest. | At four thirty. | I took a chance on it.
+B2 | Would it be possible to extend the deadline? | Only until Wednesday, I'm afraid. | The line is very long. | Extension 204.
+B2 | How did the negotiations turn out? | Better than we had expected. | Turn right at the corner. | They were out of town.
+B2 | Someone should let the visitors know about the change. | I'll put up a sign in the lobby. | I don't have any change. | They visited last year.
+B2 | Are you attending the workshop in person or online? | I haven't decided yet. | A very nice person. | It's about marketing.
+B2 | Why was the shipment sent back? | The address was incomplete. | It'll be back by six. | On a large ship.

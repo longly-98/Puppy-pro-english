@@ -1,6 +1,6 @@
 /* Kiểm tra bộ chấm câu trên toàn bộ giáo trình: node scripts/test.js */
 const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert');
-const c = { window: {}, Math, document: { querySelector: () => null }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, crypto: globalThis.crypto, TextEncoder, setTimeout, clearTimeout, console };
+const c = { window: {}, Math, navigator: { userAgent: '' }, document: { querySelector: () => null }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, crypto: globalThis.crypto, TextEncoder, setTimeout, clearTimeout, console };
 c.window = c; vm.createContext(c);
 vm.runInContext(['ver', 'content', 'bank', 'data', 'core', 'gen', 'lesson', 'path'].map(f => fs.readFileSync(path.join(__dirname, '../www', f + '.js'), 'utf8')).join('\n') + '\n;Object.assign(globalThis,{lint,align,same,toks,Auth,pbk,pbkJS,fresh,gain,grade,learn,due,setP:x=>{P=x},getP:()=>P,day,make,PAT,JOB,STORY,STORY_JOB,CHAT,CHAT_JOB,ACT,BANK,REPLY,ESSAY,genUnit,GSTEP,road,noteMiss,missDue,mix,themes,SHA,sent,VOCAB,word,isDone,NMAX:NAMES})', c);
 let n = 0, bad = 0;

@@ -1,21 +1,24 @@
 {
- "v": 3,
- "name": "1.1.1",
+ "v": 4,
+ "name": "1.2.0",
  "shell": 2,
  "notes": [
-  "Bài nói dùng được micro trên bàn phím điện thoại"
+  "Micro tự bật khi đến lượt bạn nói, không cần bấm",
+  "Trò chuyện rảnh tay với nhân vật ở chế độ Tự nói",
+  "Nói thay vì gõ trong bài viết",
+  "Sửa lỗi báo nhầm máy không nhận dạng được"
  ],
  "files": {
   "app.css": "79c35dee51301625acf5f48645e33329aa71b39dc1819d76f250953df2c19b95",
-  "app.js": "3b169998b24c6d656a18d239a9b5db55706f4ef19219e1395a751ca2dd67ee45",
+  "app.js": "2d76a59b4aa0853e95db3afb1af6f093c31f2f9503defec5a34a84646d597dba",
   "bank.js": "f45b00450e74b6989bec80b4a81f66cafa16031332f83050d43b491765980881",
   "content.js": "ac39d70cb5453c801cde8a9db4e9fffafbcc49261c019dc3ed01860e4ede2147",
-  "core.js": "1d4d9fcfda365ea3048806ccf5a727e96cb3e862fe4a930a1c9a508195172bea",
+  "core.js": "68d5d412bd93f350732c443173a08240c478fb3cfc8727270176993de7e6f907",
   "data.js": "06c1ccbfb2a7fa2c228f0ba3a8bc7f4ee471743ca992a8078bd800c97e82fcb7",
   "gen.js": "4284ce58d2ec1c71aff19549442e93289a36ec1139d4cd9deb497d01f2f665ca",
   "index.html": "19fae9b3d7754321d3ece0011ddc9e0097ec390346f8f6fb7b2192899b81c8d3",
-  "lesson.js": "b1158bb9a183abc1f19d74c8f4e60ec467eb1b6f3ac06ee644e76d312282f23f",
+  "lesson.js": "fee9d6b4e459df10f479c6ac2fee5c78e74095016f3f95bfa7fb0b52885bcccb",
   "path.js": "6c47cb6ec350ee794b05f17315d456c5230d9a669d6daf1aa00510c78113a4d9",
-  "ver.js": "61f967c26312930bf0dd019ce470ef833525f241a2bad32068eaa8d59be0542e"
+  "ver.js": "93e15da1a38d2722667391e13716559a7d340a9a710ae6c8cfb88d6bb826c768"
  }
 }

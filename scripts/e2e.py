@@ -20,7 +20,7 @@ def solve(pg, limit=60):
           if(k.startsWith('Điền')){const vi=A('.mut')[0].textContent;S('input').value=window.__ex.ans;btn('Kiểm tra').click();return 'type'}
           if(k.startsWith('Nghe và chép')){S('textarea').value=__said[__said.length-1];btn('Kiểm tra').click();return 'dic'}
           if(k.startsWith('Viết câu')){S('textarea').value=window.__ex.en;btn('Kiểm tra').click();return 'tr'}
-          if(k.startsWith('Đọc to')){S('.mic').click();return 'speak'}
+          if(k.startsWith('Đọc to')){return 'speak'}
           if(k.startsWith('Viết tự do')){S('textarea').value=window.__ex.w[2];btn('Kiểm tra').click();return 'essay'}
           const O=A('.opt'),X=window.__ex;let ans=X&&X.opts?el('<i>'+X.opts[0]+'</i>').textContent:null;
           if(!ans)return 'STUCK '+k;
@@ -78,11 +78,12 @@ with sync_playwright() as p:
     print('nối dài: đạt; từ đã học',pg.evaluate("Object.keys(P.srs).length"),'mẫu câu',pg.evaluate("Object.keys(P.ps).length"),flush=True)
     pg.evaluate("P.tr='gt';P.lv=P.flt='A1';UNITS.forEach(u=>{P.done[u.id]=[3,3,3,3,3];u.v.forEach((_,i)=>learn(u.id+':'+i))})")
     # tự nói với NPC
-    pg.evaluate("window.__speech=UNITS[0].d.t[0][2][0];talk(UNITS[0],true)"); pg.click('text=Nói >> nth=-1'); pg.wait_for_function("document.querySelectorAll('.play .npc').length===2"); shot('09-tu-noi'); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
+    pg.evaluate("window.__speech=UNITS[0].d.t[0][2][0];talk(UNITS[0],true)"); pg.wait_for_function("document.querySelectorAll('.play .npc').length===2"); shot('09-tu-noi'); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
     # ảnh từng dạng bài
     for nm,js in dict(nghe="startStep(UNITS[4],2)",).items(): pg.evaluate(js); shot('10-'+nm); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
     pg.evaluate("play([STEPS[1][2](UNITS[1]).find(x=>x.t==='order')],{title:'x',onEnd(){}})"); pg.evaluate("[...document.querySelectorAll('.pool .tile')].slice(0,2).forEach(t=>t.click())"); shot('11-xep-cau'); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
-    pg.evaluate("window.__speech='she work in a bank';play([{t:'speak',en:'She works in a bank.',vi:'Cô ấy làm ở ngân hàng.'}],{title:'x',onEnd(){}})"); pg.click('.mic'); shot('12-noi'); assert 'âm cuối' in pg.inner_text('.play'); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
+    pg.evaluate("window.__speech='she work in a bank';play([{t:'speak',en:'She works in a bank.',vi:'Cô ấy làm ở ngân hàng.'}],{title:'x',onEnd(){}})"); pg.wait_for_selector('.foot.ok'); shot('12-noi'); assert 'âm cuối' in pg.inner_text('.play'); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
+    pg.evaluate("window.__speech='banana';play([{t:'speak',en:'She works in a bank.',vi:'x'}],{title:'x',onEnd(){}})"); pg.wait_for_function("document.querySelector('[data-t]')&&/Nghe lại mẫu/.test(document.querySelector('[data-t]').textContent)"); assert pg.locator('[data-r] .btn').count()==0; pg.wait_for_selector('.foot.ok',timeout=9000); assert '3 lần' in pg.inner_text('.foot'); print('đọc sai tự nghe lại 3 lần: đạt',flush=True); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
     pg.evaluate("play([{t:'essay',w:UNITS[2].w}],{title:'x',onEnd(){}})"); pg.fill('textarea','I very like coffee and she go to work at eight'); pg.click('text=Kiểm tra'); shot('13-viet'); assert 'really like' in pg.inner_text('.play'); pg.evaluate("void playing.leave()"); pg.click('.sheet .bad')
     # ôn tập, trò chơi
     pg.evaluate("for(const k in P.srs)P.srs[k][1]=day();tab='rev';render()"); shot('14-on-tap'); pg.click('[data-go]'); solve(pg); assert pg.evaluate("quest('rev')")>=10; pg.evaluate("document.querySelectorAll('.play').forEach(x=>x.remove());tab='game';render()"); shot('15-choi')

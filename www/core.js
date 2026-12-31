@@ -73,7 +73,7 @@ const Auth = {
 /* ---------- Tiến độ ---------- */
 const day = (t = new Date()) => Math.floor((t.getTime() - t.getTimezoneOffset() * 60000) / 864e5);
 const BOX = [1, 2, 4, 8, 16, 35, 70]; // số ngày chờ ở mỗi hộp ôn tập
-const fresh = () => ({ v: 1, lv: '', tr: 'gt', goal: 40, xp: 0, bone: 0, st: 0, best: 0, last: 0, hist: {}, q: {}, done: {}, srs: {}, ps: {}, miss: [], seen: [], own: [], wear: '', n: { npc: 0, spoke: 0, games: 0 }, bd: [], rate: 1, theme: 'auto', hi: {} });
+const fresh = () => ({ v: 1, lv: '', tr: 'gt', goal: 40, xp: 0, bone: 0, st: 0, best: 0, last: 0, hist: {}, q: {}, done: {}, srs: {}, ps: {}, miss: [], seen: [], own: [], wear: '', n: { npc: 0, spoke: 0, games: 0 }, bd: [], rate: 1, mic: 1, theme: 'auto', hi: {} });
 let U = null, P = null;
 const save = () => { if (U) KV.set('d.' + U, P); };
 function open_(u) { U = u; P = Object.assign(fresh(), KV.get('d.' + u, {})); const d = day(); if (P.last && P.last < d - 1) P.st = 0; for (const k in P.hist) if (k < d - 60) delete P.hist[k]; save(); }
@@ -159,6 +159,8 @@ window.__native = m => {
   const f = Nat.on[m.ev]; if (f) f(m);
 };
 if (Nat.post) Nat.post({ c: 'caps' });
+/* Web app trên iPhone/iPad (không có vỏ native) */
+const IOSW = !Nat.post && (/iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const Voice = {
   pick() { const v = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(x => /^en[-_]US/i.test(x.lang)); return v.find(x => /samantha|ava|google us|aria|jenny/i.test(x.name)) || v[0]; },
@@ -169,7 +171,7 @@ const Voice = {
     Voice.stop(); const rate = (P ? P.rate : 1) * (slow ? 0.6 : 0.95);
     text = text.replace(/___/g, ' ');
     return new Promise(res => {
-      const id = ++Nat.id, t = setTimeout(done, 2500 + text.length * 160 / rate); function done() { clearTimeout(t); delete Nat.wait[id]; res(); }
+      const id = ++Nat.id, t = setTimeout(done, 2500 + text.length * 160 / rate); function done() { clearTimeout(t); delete Nat.wait[id]; Voice.ended = Date.now(); res(); }
       Nat.wait[id] = done;
       if (Nat.post) return Nat.post({ c: 'say', text, rate, pitch, id });
       if (!window.speechSynthesis) return done();
@@ -178,21 +180,33 @@ const Voice = {
   },
   canHear: () => Nat.post ? Nat.caps.stt : !!SR && !window.PP_NOSTT,
   cur: null,
-  /** Nghe người học nói. Trả về mảng các phương án nhận dạng. */
-  hear(onPart) {
-    Voice.stop();
-    return new Promise((res, rej) => {
-      if (Nat.post) {
-        const t = setTimeout(() => fin(rej, 'timeout'), 15000);
+  /** Nghe người học nói. Trả về mảng các phương án nhận dạng.
+      Safari trên iOS 27 hay "điếc" sau lượt đầu (WebKit bug 321436). Cách chạy được: đọc một câu ngay trước mỗi lượt,
+      mở micro liền sau khi đọc xong, và không bao giờ cắt ngang một lượt đang nghe. */
+  live: null, ended: 0, deny: 0,
+  async hear(onPart, prompt) {
+    if (Nat.post) {
+      Voice.stop();
+      return new Promise((res, rej) => {
+        const t = setTimeout(() => fin(rej, 'timeout'), 30000);
         const fin = (f, x) => { clearTimeout(t); Nat.on = {}; Voice.cur = null; f(x); };
         Nat.on = { part: m => onPart && onPart(m.text), stt: m => fin(res, m.alts), err: m => fin(rej, m.code) };
-        Voice.cur = { stop: () => Nat.post({ c: 'unhear' }) }; return Nat.post({ c: 'hear' });
-      }
-      const r = new SR(); r.lang = 'en-US'; r.maxAlternatives = 5; r.interimResults = true; let got = null;
-      r.onresult = e => { const x = e.results[e.results.length - 1]; if (x.isFinal) got = [...x].map(a => a.transcript); else if (onPart) onPart(x[0].transcript); };
-      r.onerror = e => { Voice.cur = null; rej(e.error); }; const w8 = setTimeout(() => { try { r.abort(); } catch (e) {} Voice.cur = null; rej('hung'); }, 12000); // iOS: web app đôi khi treo khi nhận dạng
-      r.onend = () => { clearTimeout(w8); Voice.cur = null; got ? res(got) : rej('no-speech'); };
-      Voice.cur = r; try { r.start(); } catch (e) { rej(String(e)); }
+        Voice.cur = { stop: () => Nat.post({ c: 'unhear' }), drop: () => { Nat.post({ c: 'unhear' }); fin(rej, 'cancel'); } }; Nat.post({ c: 'hear' });
+      });
+    }
+    if (IOSW) {
+      if (Voice.live) await Promise.race([Voice.live, new Promise(k => setTimeout(k, 3000))]);
+      if (!Voice.deny && Date.now() - Voice.ended > 700) await Voice.say(prompt || 'Your turn.');
+    } else Voice.stop();
+    return new Promise((res, rej) => {
+      const r = new SR(); r.lang = 'en-US'; r.maxAlternatives = 5; r.interimResults = true; r.continuous = false; let got = null, part = '', over = false, free; Voice.live = new Promise(k => { free = k; });
+      const w8 = setTimeout(() => { if (!IOSW) try { r.abort(); } catch (e) {} fin(rej, 'hung'); }, 12000);
+      const fin = (f, x) => { if (over) return; over = true; clearTimeout(w8); if (Voice.cur === me) Voice.cur = null; f(x); };
+      const me = { stop() { if (IOSW) fin(part ? res : rej, part ? [part] : 'cancel'); else r.stop(); }, drop() { if (!IOSW) try { r.abort(); } catch (e) {} fin(rej, 'cancel'); } };
+      r.onresult = e => { const x = e.results[e.results.length - 1]; if (x.isFinal) got = [...x].map(a => a.transcript); else { part = x[0].transcript; if (onPart && !over) onPart(part); } if (got && IOSW) fin(res, got); };
+      r.onerror = e => { if (/not-allowed/.test(e.error)) Voice.deny++; fin(rej, e.error); };
+      r.onend = () => { Voice.live = null; free(); fin(got || part ? res : rej, got || (part ? [part] : 'no-speech')); };
+      Voice.cur = me; try { r.start(); } catch (e) { Voice.live = null; free(); fin(rej, String(e)); }
     });
   },
   /** Ghi âm để tự nghe lại khi máy không có nhận dạng giọng nói. */

@@ -61,16 +61,16 @@ function play(list, { title, onEnd, retry = true }) {
   const total = list.length; let i = 0, right = 0, scored = 0, dead = false; const q = [...list];
   const root = el(`<div class="play"><header><button class="ib" aria-label="Thoát">${ico('x')}</button><div class="meter grow" role="progressbar" aria-label="${esc(title)}"><i style="width:0"></i></div></header><div class="stage"></div><div class="foot"><div></div></div></div>`);
   $('#app').append(root); const stage = $('.stage', root), foot = $('.foot', root);
-  const quit = () => { dead = true; Voice.stop(); if (Voice.cur) Voice.cur.stop(); root.remove(); playing = null; };
+  const quit = () => { dead = true; if (Voice.cur) Voice.cur.drop(); Voice.stop(); root.remove(); playing = null; };
   const leave = async () => { if (await ask('Thoát bài này? Phần đang làm sẽ không được lưu.', 'Thoát')) { quit(); render(); } };
   $('.ib', root).onclick = leave; playing = { leave };
   function next() {
-    if (dead) return; Voice.stop(); $('.meter i', root).style.width = Math.min(100, i / q.length * 100) + '%';
+    if (dead) return; if (Voice.cur) Voice.cur.drop(); Voice.stop(); $('.meter i', root).style.width = Math.min(100, i / q.length * 100) + '%';
     if (i >= q.length) { quit(); return onEnd(scored ? right / scored : 1); }
     const ex = q[i++]; foot.className = 'foot'; const fb = foot.firstElementChild; fb.innerHTML = ''; stage.innerHTML = '<div></div>'; stage.scrollTop = 0; let closed = false;
     const ctl = {
       btn(label, fn, cls = '') { const b = el(`<button class="btn ${cls}">${label}</button>`); b.onclick = fn; fb.append(b); return b; },
-      clear() { fb.innerHTML = ''; }, next, live: () => !dead && !closed,
+      clear() { fb.innerHTML = ''; }, next() { closed = true; next(); }, live: () => !dead && !closed,
       /** Báo kết quả. ok: đúng/sai; ans: đáp án; note: giải thích; free: không tính điểm */
       done(ok, { ans, note, free, k, hd } = {}) {
         if (closed || dead) return; closed = true;
@@ -130,16 +130,19 @@ const EX = {
       }
       c.done(ok, { ans: ok && r.score === 1 ? '' : words(en, r), note: tip || (dic ? vi : '') }); if (!dic) Voice.say(en);
     };
-    c.btn('Kiểm tra', go); t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; if (!dic) t.focus({ preventScroll: true });
+    c.btn('Kiểm tra', go); t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; if (!dic) dictate(t, c.live);
   },
   /* Nói theo mẫu */
   speak(b, { en, vi }, c) {
-    b.innerHTML = `<p class="kick">Đọc to câu này</p><div class="card stack c"><p class="big" data-w>${en}</p><p class="mut">${vi}</p>${sndBtns}</div><div data-m></div>`; bindSnd(b, en); Voice.say(en);
-    micBox($('[data-m]', b), c, alts => {
+    b.innerHTML = `<p class="kick">Đọc to câu này</p><div class="card stack c"><p class="big" data-w>${en}</p><p class="mut">${vi}</p>${sndBtns}</div><div data-m></div>`; let tok = 0;
+    /* đọc mẫu xong thì micro tự bật */
+    const lead = slow => { const k = ++tok; if (Voice.cur) Voice.cur.drop(); Voice.say(en, slow).then(() => { if (k === tok && c.live() && P.mic) mb.start(); }); };
+    $('[data-s]', b).onclick = () => lead(false); $('[data-sl]', b).onclick = () => lead(true);
+    const mb = micBox($('[data-m]', b), c, alts => {
       let best = null; for (const a of alts) { const r = align(en, a); if (!best || r.score > best.score) best = { ...r, said: a }; }
       $('[data-w]', b).innerHTML = words(en, best); const ok = best.score >= .75; if (ok) { P.n.spoke++; }
       const n = best.near[0]; return { ok, msg: `Máy nghe được: “${esc(best.said)}”.` + (n ? ` Nhớ bật âm cuối của <b>${n[0]}</b>, máy đang nghe thành “${esc(n[1])}”.` : '') };
-    }, () => { P.n.spoke++; });
+    }, () => { P.n.spoke++; }, en, () => lead(false)); lead(false);
   },
   /* Ghép cặp Anh - Việt */
   match(b, { pairs, kick }, c) {
@@ -162,33 +165,52 @@ const EX = {
       o.innerHTML = `<div class="stack"><div class="card stack"><h3>${e.length ? 'Nên sửa' : 'Không thấy lỗi thường gặp nào'}</h3>${e.length ? `<ul class="note">${e.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${miss.length ? `<p>Chưa dùng: <b>${miss.join(', ')}</b></p>` : ''}<p class="sm mut">Máy chỉ bắt được lỗi phổ biến, không thay được giáo viên.</p></div><div class="card stack"><h3>Bài mẫu</h3><p>${w[2]}</p></div></div>`;
       o.scrollIntoView({ block: 'start', behavior: 'smooth' });
       if (e.length && tries < 3) c.btn('Sửa rồi kiểm lại', () => { t.focus(); c.clear(); c.btn('Kiểm tra', go); }, 'alt'); c.btn('Xong', () => c.next());
-    }; c.btn('Kiểm tra', go);
+    }; c.btn('Kiểm tra', go); dictate(t, c.live);
   }
 };
 /** Tô màu từng từ theo kết quả so khớp */
 function words(en, r) { let i = 0; return en.split(' ').map(w => { const n = toks(w).length, ok = r.hit.slice(i, i + n).every(Boolean); i += n; return `<span class="wd ${ok ? 'y' : 'n'}">${w}</span>`; }).join(' '); }
-/** Nút micro. Có nhận dạng thì chấm, không thì ghi âm để tự nghe lại. */
-function micBox(box, c, judge, selfOk) {
-  let n = 0; const can = Voice.canHear();
-  box.innerHTML = `<button class="mic" aria-label="Bấm để nói">${ico('mic')}</button><p class="c mut" data-t style="margin-top:10px">${can ? 'Bấm rồi nói' : 'Bấm để ghi âm, rồi nghe lại và tự so với mẫu'}</p><div data-r class="stack" style="margin-top:10px"></div>${Nat.post ? '' : `<div class="card stack"><p class="sm">Hoặc chạm vào ô dưới, bấm <b>micro trên bàn phím</b> (bàn phím tiếng Anh) rồi nói:</p><div class="row"><input class="grow" data-d lang="en" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Câu bạn nói" placeholder="Câu bạn nói hiện ở đây"><button class="ib" data-dg style="background:var(--soft)" aria-label="Chấm câu này">${ico('go')}</button></div></div>`}`;
-  const m = $('.mic', box), t = $('[data-t]', box), r = $('[data-r]', box); let rec = null, bypass = false;
+/** Nút micro của bài đọc to. Có nhận dạng thì chấm, không thì ghi âm để tự nghe lại.
+    again: đọc lại mẫu rồi tự nghe tiếp sau một lần chưa đạt. Trả về { start }. */
+function micBox(box, c, judge, selfOk, prompt, again) {
+  let n = 0, rec = null, fail = 0, bypass = !Voice.canHear();
+  box.innerHTML = `<button class="mic" aria-label="Bấm để nói">${ico('mic')}</button><p class="c mut" data-t style="margin-top:10px">${bypass ? 'Bấm để ghi âm, rồi nghe lại và tự so với mẫu' : P.mic ? 'Nghe mẫu xong, micro sẽ tự bật' : 'Bấm rồi nói'}</p><div data-r class="stack" style="margin-top:10px"></div>`;
+  const m = $('.mic', box), t = $('[data-t]', box), r = $('[data-r]', box), on = v => m.classList.toggle('on', v);
   c.btn('Bây giờ không tiện nói', () => c.next(), 'txt');
-  const res = alts => { const v = judge(alts); n++; if (v.ok || n >= 3) { t.textContent = ''; c.clear(); c.done(true, { free: !v.ok, hd: v.ok ? '' : 'Đã luyện 3 lần', note: v.msg + (v.ok ? '' : ' Câu này khó, lần sau luyện tiếp nhé.') }); } else t.innerHTML = v.msg + ' Thử lại nhé.'; };
-  const d = $('[data-d]', box); if (d) { const go = () => { const s = d.value.trim(); if (!s || !c.live()) return d.focus(); d.blur(); d.value = ''; res([s]); }; $('[data-dg]', box).onclick = go; d.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } }; }
-  const self = url => { m.innerHTML = ico('mic'); m.classList.remove('on'); t.textContent = 'Nghe lại rồi so với giọng mẫu'; r.innerHTML = ''; const a = el('<audio controls style="width:100%"></audio>'); a.src = url; r.append(a); a.play().catch(() => {}); c.clear(); c.btn('Nghe ổn rồi', () => { selfOk(); c.done(true, { free: true }); }); };
-  m.onclick = async () => {
-    if (rec) { const x = rec; rec = null; return self(await x.stop()); }
-    if (can && !bypass) {
-      if (Voice.cur) return Voice.cur.stop(); m.classList.add('on'); t.textContent = 'Đang nghe…';
-      try {
-        const alts = await Voice.hear(p => { t.textContent = p; }); if (!c.live()) return; m.classList.remove('on'); res(alts);
-        if (v.ok || n >= 3) { t.textContent = ''; c.clear(); c.done(true, { free: !v.ok, hd: v.ok ? '' : 'Đã luyện 3 lần', note: v.msg + (v.ok ? '' : ' Câu này khó, lần sau luyện tiếp nhé.') }); } else t.innerHTML = v.msg + ' Thử lại nhé.';
-      } catch (e) {
-        if (!c.live()) return; m.classList.remove('on'); if (/no-speech|timeout|no-match/.test(e)) t.textContent = 'Chưa nghe rõ. Bấm rồi nói to hơn một chút.'; else { bypass = true; t.textContent = /not-allowed|perm/.test(e) ? 'App chưa được dùng micro. Bật quyền micro trong cài đặt máy.' : 'Máy chưa nhận dạng được giọng nói lúc này. Bấm để ghi âm và tự nghe lại.'; }
-      } return;
+  const res = alts => {
+    const v = judge(alts); n++;
+    if (v.ok || n >= 3) { t.textContent = ''; c.clear(); c.done(true, { free: !v.ok, hd: v.ok ? '' : 'Đã luyện 3 lần', note: v.msg + (v.ok ? '' : ' Câu này khó, lần sau luyện tiếp nhé.') }); }
+    else { t.innerHTML = v.msg + (P.mic ? ' Nghe lại mẫu rồi nói lần nữa nhé.' : ' Thử lại nhé.'); if (P.mic) setTimeout(() => { if (c.live() && !Voice.cur) again(); }, 1800); }
+  };
+  const start = async () => {
+    if (bypass || !c.live()) return; if (Voice.cur) return Voice.cur.stop(); on(true); t.textContent = 'Đang nghe, bạn nói đi…'; let alts;
+    try { alts = await Voice.hear(p => { t.textContent = p; }, prompt); }
+    catch (e) {
+      if (!c.live()) return; on(false);
+      if (/no-speech|timeout|no-match|cancel|aborted/.test(e)) t.textContent = 'Bấm micro rồi nói.';
+      else if (/not-allowed|perm/.test(e)) { const soft = IOSW && Voice.deny < 2; t.textContent = soft ? 'Bấm micro rồi nói.' : 'App chưa được dùng micro. Bật quyền micro trong cài đặt máy.'; if (!soft) other(); }
+      else { t.textContent = 'Máy chưa nhận dạng được lúc này. Bấm micro để thử lại.'; if (++fail > 1) other(); }
+      return;
     }
-    try { rec = await Voice.record(); if (!c.live()) { rec.stop(); return; } m.classList.add('on'); m.innerHTML = ico('stop'); t.textContent = 'Đang ghi. Bấm để dừng.'; const me = rec; rec.end.then(u => { if (rec === me) { rec = null; self(u); } }); }
+    if (c.live()) { on(false); res(alts); }
+  };
+  /* lối phụ, chỉ hiện khi nhận dạng không chạy */
+  const other = () => { if (r.firstChild) return; const b = el('<button class="btn alt">Ghi âm rồi tự nghe lại</button>'); b.onclick = () => { bypass = true; r.innerHTML = ''; record(); }; r.append(b); };
+  const self = url => { m.innerHTML = ico('mic'); on(false); t.textContent = 'Nghe lại rồi so với giọng mẫu'; r.innerHTML = ''; const a = el('<audio controls style="width:100%"></audio>'); a.src = url; r.append(a); a.play().catch(() => {}); c.clear(); c.btn('Nghe ổn rồi', () => { selfOk(); c.done(true, { free: true }); }); };
+  const record = async () => {
+    if (rec) { const x = rec; rec = null; return self(await x.stop()); }
+    try { rec = await Voice.record(); if (!c.live()) { rec.stop(); return; } on(true); m.innerHTML = ico('stop'); t.textContent = 'Đang ghi. Bấm để dừng.'; const me = rec; rec.end.then(u => { if (rec === me) { rec = null; self(u); } }); }
     catch (e) { t.textContent = 'Không mở được micro. Hãy đọc to theo mẫu rồi bấm tiếp.'; c.clear(); c.btn('Tôi đã đọc to', () => { selfOk(); c.done(true, { free: true }); }); }
+  };
+  m.onclick = () => bypass ? record() : start(); return { start };
+}
+/** Nút nói thay cho gõ: nhận dạng rồi viết vào ô */
+function dictate(box, live) {
+  if (!Voice.canHear()) return; const b = el(`<button class="btn alt">${ico('mic')}<span>Nói thay vì gõ</span></button>`), l = b.lastChild; box.after(b);
+  b.onclick = async () => {
+    if (box.disabled) return; if (Voice.cur) return Voice.cur.stop(); const old = box.value.trim(), put = x => { if (box.disabled) return; const p = old && !/[.!?]$/.test(old) ? old + '.' : old; box.value = (p ? p + ' ' : '') + cap(x); }; l.textContent = 'Đang nghe…';
+    try { const a = await Voice.hear(put); if (live() && !box.disabled) { put(a[0]); if (!/[.!?]$/.test(box.value)) box.value += /^(do|does|did|is|are|was|were|can|could|would|will|what|where|when|why|who|how|have|has)\b/i.test(a[0]) ? '?' : '.'; } }
+    catch (e) { if (live() && e !== 'cancel') toast(/not-allowed|perm/.test(e) ? 'App chưa được dùng micro.' : 'Chưa nghe rõ. Bấm nút rồi nói lại nhé.'); } l.textContent = 'Nói tiếp';
   };
 }
 /* ---------- Soạn bài tự động từ giáo trình ---------- */
@@ -229,17 +251,17 @@ function endScreen({ h, sub, st, xp, bone, rw = [], next, again }) {
 /* ---------- Đối đáp với NPC ---------- */
 const PITCH = { '👩‍🦰': 1.15, '👵': 1.05, '🏃': .9, '👨‍🍳': .8, '👮‍♀️': 1, '💁‍♀️': 1.2, '🧑‍✈️': .75, '👨‍⚕️': .85, '🧔': .75, '👨‍💼': .75, '😤': .7, '👷': .75, '🧓': .7 };
 function talk(u, free) {
-  const d = u.d, pit = PITCH[d.e] || 1; let i = 0, mood = 5, miss = 0, hide = !!free, dead = false;
+  const d = u.d, pit = PITCH[d.e] || 1; let listen = null, i = 0, mood = 5, miss = 0, hide = !!free, dead = false;
   const root = el(`<div class="play"><header><button class="ib" aria-label="Thoát">${ico('x')}</button><div class="grow"><b class="hd">${d.n}</b><div class="sm mut" data-m aria-live="polite"></div></div><button class="chip" aria-pressed="${hide}" data-h>Tự nói</button></header><div class="stage"><div class="chat"></div></div><div class="foot"><div></div></div></div>`);
   $('#app').append(root); const chat = $('.chat', root), st = $('.stage', root), f = $('.foot div', root);
-  const quit = () => { dead = true; Voice.stop(); if (Voice.cur) Voice.cur.stop(); root.remove(); playing = null; }, leave = async () => { if (await ask(`Dừng nói chuyện với ${d.n}?`, 'Dừng')) { quit(); render(); } };
-  $('.ib', root).onclick = leave; playing = { leave }; $('[data-h]', root).onclick = e => { hide = !hide; e.currentTarget.setAttribute('aria-pressed', hide); if (i < d.t.length) reply(); };
+  const quit = () => { dead = true; if (Voice.cur) Voice.cur.drop(); Voice.stop(); root.remove(); playing = null; }, leave = async () => { if (await ask(`Dừng nói chuyện với ${d.n}?`, 'Dừng')) { quit(); render(); } };
+  $('.ib', root).onclick = leave; playing = { leave }; $('[data-h]', root).onclick = e => { hide = !hide; e.currentTarget.setAttribute('aria-pressed', hide); if (Voice.cur) Voice.cur.drop(); if (i < d.t.length) { reply(); if (hide && P.mic && listen) listen(); } };
   const face = () => { $('[data-m]', root).textContent = `Thiện cảm: ${'❤️'.repeat(mood)}${'🤍'.repeat(5 - mood)}`; }, down = () => { st.scrollTop = st.scrollHeight; };
   const put = h => { const x = el(h); chat.append(x); down(); return x; };
   put(`<div class="card sm">${d.c} <span class="mut">Bật “Tự nói” để ẩn gợi ý và tự trả lời.</span></div>`); face();
   function npc() {
     const t = d.t[i], x = put(`<div class="npc"><span class="fa">${d.e}</span><button class="bub"><div>${t[0]}</div><div class="sm mut" hidden>${t[1]}</div></button></div>`);
-    $('.bub', x).onclick = () => { $('.mut', x).hidden = false; Voice.say(t[0], false, pit); down(); }; Voice.say(t[0].replace(/^\.\.\. /, ''), false, pit); reply();
+    $('.bub', x).onclick = () => { $('.mut', x).hidden = false; Voice.say(t[0], false, pit); down(); }; { const at = i; Voice.say(t[0].replace(/^\.\.\. /, ''), false, pit).then(() => { if (!dead && at === i && hide && P.mic && listen && !Voice.cur) listen(); }); } reply();
     if (!i) put('<p class="sm mut c">Chạm vào lời thoại để nghe lại và xem nghĩa.</p>');
   }
   function good(text) { put(`<div class="bub me">${esc(text)}</div>`); f.innerHTML = ''; const go = () => { if (dead) return; i++; if (i < d.t.length) npc(); else { quit(); const acc = Math.max(0, 1 - miss / d.t.length * .6); if (u.once) { quest(); P.q.npc++; P.n.npc++; const rw = gain(12, 3); endScreen({ h: 'Nói chuyện vui đấy!', sub: `${d.n} đã chào tạm biệt bạn`, st: acc >= .9 ? 3 : acc >= .7 ? 2 : 1, xp: 12, bone: 3, rw, next: ['Gặp người khác', meet] }); } else finish(u, 3, acc); } }; if (hide) setTimeout(go, 500); else Voice.say(text).then(() => setTimeout(go, 250)); }
@@ -248,16 +270,24 @@ function talk(u, free) {
     const t = d.t[i]; let best = [0]; for (const a of alts) { t[2].forEach(g => { const s = align(g, a).score; if (s > best[0]) best = [s, 1, g, '', a]; }); t[3].forEach(g => { const s = align(g[0], a).score; if (s > best[0] + .02) best = [s, 0, g[0], g[1], a]; }); }
     const said = best[4] || alts[0];
     if (best[1] && best[0] >= .5) { if (best[0] < .95) put(`<div class="card sm">Cách nói mẫu: <b>${best[2]}</b></div>`); good(said); } else if (best[1] === 0 && best[0] >= .85) bad(said, best[3]);
-    else { put(`<div class="bub me x">${esc(said)}</div>`); const e = lint(said.charAt(0).toUpperCase() + said.slice(1).replace(/[^.!?]$/, '$&.'))[0]; put(`<div class="card stack sm"><p>${e ? '<b>Lỗi:</b> ' + esc(e) : 'Câu này khác mẫu nên máy không chấm được.'} Có thể nói: <b>${t[2][0]}</b></p></div>`); f.innerHTML = ''; add('Câu của tôi cũng hợp lý', () => good(said)); add('Thử lại', reply, 'alt'); }
+    else { put(`<div class="bub me x">${esc(said)}</div>`); const e = lint(said.charAt(0).toUpperCase() + said.slice(1).replace(/[^.!?]$/, '$&.'))[0]; put(`<div class="card stack sm"><p>${e ? '<b>Lỗi:</b> ' + esc(e) : 'Câu này khác mẫu nên máy không chấm được.'} Có thể nói: <b>${t[2][0]}</b></p></div>`); f.innerHTML = ''; add('Câu của tôi cũng hợp lý', () => good(said)); add('Thử lại', () => { reply(); if (P.mic && listen) listen(); }, 'alt'); }
   }
   const add = (t, fn, c = '') => { const b = el(`<button class="btn ${c}">${t}</button>`); b.onclick = fn; f.append(b); return b; };
   function reply() {
-    const t = d.t[i]; f.innerHTML = '';
+    const t = d.t[i]; f.innerHTML = ''; listen = null;
     if (!hide) shuf([[t[2][0], ''], ...t[3]]).forEach(o => { const b = el(`<button class="opt">${o[0]}</button>`); b.onclick = () => { if (o[1]) { bad(o[0], o[1]); } else good(o[0]); }; f.append(b); });
     else {
-      const r = el(`<div class="row"><input class="grow" lang="en" autocomplete="off" aria-label="Câu trả lời" placeholder="${Nat.post ? 'Trả lời bằng tiếng Anh' : 'Gõ, hoặc nói bằng micro bàn phím'}"><button class="ib" style="background:var(--soft)" aria-label="Gửi">${ico('go')}</button></div>`), inp = $('input', r), send = () => { const s = inp.value.trim(); if (s) judge([s]); };
-      $('button', r).onclick = send; inp.onkeydown = e => { if (e.key === 'Enter') send(); }; f.append(r);
-      if (Voice.canHear()) { const b = add(ico('mic') + 'Nói', async () => { if (Voice.cur) return Voice.cur.stop(); b.lastChild.textContent = 'Đang nghe…'; try { const a = await Voice.hear(p => { inp.value = p; }); if (!dead) { P.n.spoke++; judge(a); } } catch (e) { if (!dead) { b.lastChild.textContent = 'Nói'; toast(/not-allowed|perm/.test(e) ? 'App chưa được dùng micro.' : Nat.post ? 'Chưa nghe rõ, thử lại hoặc gõ câu trả lời.' : 'Chưa nghe được. Hãy chạm ô trả lời rồi dùng micro trên bàn phím.'); } } }, 'alt'); }
+      const can = Voice.canHear(), r = el(`<div class="row"><input class="grow" lang="en" autocomplete="off" aria-label="Câu trả lời" placeholder="${can ? 'Hoặc gõ câu trả lời' : 'Trả lời bằng tiếng Anh'}"><button class="ib" style="background:var(--soft)" aria-label="Gửi">${ico('go')}</button></div>`), inp = $('input', r), send = () => { const s = inp.value.trim(); if (s) { if (Voice.cur) Voice.cur.drop(); judge([s]); } };
+      $('button', r).onclick = send; inp.onkeydown = e => { if (e.key === 'Enter') send(); };
+      if (can) {
+        const w = el(`<div class="c"><button class="mic" style="width:76px;height:76px" aria-label="Nói">${ico('mic')}</button><p class="mut" style="margin-top:6px">${P.mic ? 'Nghe xong, micro sẽ tự bật' : 'Bấm rồi nói'}</p></div>`), m = $('.mic', w), l = $('p', w); f.append(w);
+        listen = m.onclick = async () => {
+          if (Voice.cur) return Voice.cur.stop(); m.classList.add('on'); l.textContent = 'Đang nghe, bạn nói đi…';
+          try { const a = await Voice.hear(p => { l.textContent = p; }); if (!dead && f.contains(w)) { P.n.spoke++; judge(a); } }
+          catch (e) { m.classList.remove('on'); if (!dead) l.textContent = /not-allowed|perm/.test(e) && (!IOSW || Voice.deny > 1) ? 'App chưa được dùng micro. Bật quyền trong cài đặt máy.' : 'Bấm micro rồi nói.'; }
+        };
+      }
+      f.append(r);
       add('Xem gợi ý', () => { hide = false; $('[data-h]', root).setAttribute('aria-pressed', false); reply(); }, 'txt');
     }
     requestAnimationFrame(down);

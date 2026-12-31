@@ -1,0 +1,98 @@
+## 🔎 | Điều tra vụ mất dữ liệu | Đặt câu hỏi, nói về thời gian, hỏi đường, thuyết phục người khác
+# Ly cà phê nguội | ☕ | Quán cà phê, thứ Bảy
+! Where were you last night? | Tối qua bạn ở đâu?
+! That doesn't make sense. | Điều đó vô lý.
+! Let's start from the beginning. | Bắt đầu lại từ đầu nhé.
+@ally=priya PR: Let's start from the beginning. Where were you at two o'clock? | Bắt đầu lại từ đầu nhé. Lúc hai giờ cậu ở đâu?
+@ally=leo LE: Let's start from the beginning. Where were you at two o'clock? | Bắt đầu lại từ đầu nhé. Lúc hai giờ bạn ở đâu?
+MI: I was at home. I was sleeping when the phone rang. | Tôi ở nhà. Tôi đang ngủ thì điện thoại reo.
+@ally=priya PR: I believe you. Look at this door log. Somebody opened the office with your card at 1:40. | Tôi tin cậu. Nhìn nhật ký cửa này. Có người mở văn phòng bằng thẻ của cậu lúc 1 giờ 40.
+@ally=leo LE: I believe you. Priya sent me the door log. Somebody opened the office with your card at 1:40. | Mình tin bạn. Priya gửi mình nhật ký cửa. Có người mở văn phòng bằng thẻ của bạn lúc 1 giờ 40.
+/ That doesn't make sense. | Điều đó vô lý.
+MI: My card is right here. I've had it all week. | Thẻ của tôi ở ngay đây. Cả tuần nay tôi vẫn giữ nó.
+? What is strange about the door log? | Minh's card was used, but he was at home | The door was open all night | Nobody came to the office
+N: Minh thinks for a moment. Then he puts down his coffee. | Minh nghĩ một lát. Rồi anh đặt ly cà phê xuống.
+MI: Unless there are two cards with my name. | Trừ khi có hai chiếc thẻ mang tên tôi.
+MI: Who makes the cards for new people? | Ai làm thẻ cho người mới?
+@ally=priya PR: The finance team does. That's Victor's team. | Phòng tài chính làm. Đó là nhóm của Victor.
+@ally=leo LE: The finance team does. Uh-oh. That's Victor's team. | Phòng tài chính làm. Ôi thôi. Đó là nhóm của Victor.
+? Who makes the cards? | Victor's team | Ava's team | A company in Hanoi
+N: The coffee is cold now. Nobody wants it. | Cà phê đã nguội. Chẳng ai muốn uống nữa.
+^ We need to go back to the office tonight. | Tối nay chúng ta cần quay lại văn phòng.
+# Cánh cửa số bốn | 🚪 | Văn phòng, 11 giờ đêm
+! Be quiet. | Khẽ thôi.
+! Did you hear that? | Bạn có nghe thấy không?
+! There's something behind it. | Có gì đó ở phía sau.
+N: The office is dark. Only Biscuit is awake. | Văn phòng tối om. Chỉ có Biscuit còn thức.
+@ally=priya PR: Be quiet. We have ten minutes before the guard comes back. | Khẽ thôi. Ta có mười phút trước khi bảo vệ quay lại.
+@ally=leo LE: Be quiet. We have ten minutes before the guard comes back. | Khẽ thôi. Mình có mười phút trước khi bảo vệ quay lại.
+? How much time do they have? | Ten minutes | Two hours | All night
+MI: Remember the note? "Trust the dog." Biscuit, show us. | Nhớ mẩu giấy không? "Hãy tin con chó." Biscuit, chỉ cho bọn tao đi.
+BI: Woof! | Gâu!
+N: The dog runs past the server room and stops at door number four. | Con chó chạy qua phòng máy chủ rồi dừng ở cánh cửa số bốn.
+/ There's something behind the old desk. | Có gì đó phía sau cái bàn cũ.
+N: It is a visitor's badge. The name on it is Sam Ortiz. The date is last Tuesday. | Đó là một thẻ khách. Tên trên thẻ là Sam Ortiz. Ngày ghi là thứ Ba tuần trước.
+MI: Sam Ortiz was here this week? But he left in June! | Sam Ortiz mới ở đây tuần này ư? Nhưng anh ấy nghỉ từ tháng Sáu mà!
+? Why is the badge surprising? | Sam left months ago | Sam is a famous singer | The badge belongs to Ava
+N: There is an address on the back, written in blue pen. Union Street, Portland. | Mặt sau có một địa chỉ viết bằng bút xanh. Phố Union, Portland.
+N: Suddenly, they hear footsteps. Someone turns on the light. | Bỗng họ nghe tiếng bước chân. Có người bật đèn.
+VI: Working late on a Saturday? How nice. | Thứ Bảy còn làm muộn à? Hay thật.
+MI: I forgot my jacket. Good night, Mr. Hale. | Tôi để quên áo khoác. Chào ông Hale.
+VI: You weren't wearing a jacket, Minh. | Cậu đâu có mặc áo khoác, Minh.
+# Chuyến tàu tới Portland | 🚆 | Ga tàu, sáng Chủ nhật
+! What time does the next train leave? | Mấy giờ chuyến tàu tiếp theo chạy?
+! Is this seat taken? | Chỗ này có ai ngồi chưa?
+! It's worth a try. | Cũng đáng để thử.
+MI: Excuse me. What time does the next train to Portland leave? | Xin lỗi. Mấy giờ chuyến tàu tiếp theo đi Portland chạy?
+DR: At 8:25, from track three. You'd better hurry. | 8 giờ 25, ở đường ray số ba. Anh nên nhanh lên.
+? Where does the train leave from? | Track three | Track eight | Union Street
+/ Two tickets to Portland, please. | Cho tôi hai vé đi Portland.
+@ally=priya PR: What if he doesn't want to talk to us? | Nhỡ anh ấy không muốn nói chuyện với ta thì sao?
+@ally=leo LE: What if he doesn't want to talk to us? | Nhỡ anh ấy không muốn nói chuyện với mình thì sao?
+MI: It's worth a try. He sent me that email. I'm sure of it. | Cũng đáng để thử. Anh ấy đã gửi email đó cho tôi. Tôi chắc chắn.
+N: Three hours later, they are standing in front of a small blue house. | Ba tiếng sau, họ đứng trước một căn nhà nhỏ màu xanh.
+N: A tired man opens the door, but only a little. | Một người đàn ông mệt mỏi mở cửa, nhưng chỉ hé ra một chút.
+SA: Yes? Who are you? | Vâng? Các bạn là ai?
+> sam | Bạn nói gì với Sam?
+- true | I'm Minh. I think you wrote to me. | Tôi là Minh. Tôi nghĩ anh đã viết thư cho tôi.
+- lie | Hi! We're here to check your internet. | Chào anh! Chúng tôi tới kiểm tra mạng.
+@sam=true N: The man looks at Minh for a long time. Then he opens the door. | Người đàn ông nhìn Minh thật lâu. Rồi anh ấy mở cửa.
+@sam=true SA: You're faster than I thought. Come in. | Các bạn nhanh hơn tôi nghĩ. Vào đi.
+@sam=lie SA: My internet is fine. And you're Minh. I've seen your picture. | Mạng nhà tôi vẫn tốt. Còn bạn là Minh. Tôi thấy ảnh bạn rồi.
+@sam=lie MI: Okay, you got me. I'm sorry. Can we talk? | Được rồi, anh bắt được tôi rồi. Tôi xin lỗi. Ta nói chuyện được không?
+? What does the man do in the end? | He talks to Minh | He calls the police | He goes to work
+N: On his wall, there is a photo of a young dog. It is Biscuit. | Trên tường nhà anh có tấm ảnh một chú chó còn nhỏ. Đó là Biscuit.
+# Người gửi email | 🏠 | Nhà của Sam, Portland
+! I had no choice. | Tôi không có lựa chọn.
+! He used to be my best friend. | Nó từng là bạn thân nhất của tôi.
+! I should have said something earlier. | Đáng lẽ tôi nên nói sớm hơn.
+SA: Biscuit was my dog. He used to be my best friend. Now he guards the office for me. | Biscuit từng là chó của tôi. Nó từng là bạn thân nhất. Giờ nó canh văn phòng giúp tôi.
+MI: You wrote the clean-up job. Why does line 212 delete everything? | Anh viết chương trình dọn dẹp. Vì sao dòng 212 xóa hết mọi thứ?
+SA: I didn't write that line. Somebody added it after I left. | Tôi không viết dòng đó. Có người thêm vào sau khi tôi nghỉ.
+? Who added line 212? | Somebody else, after Sam left | Sam, before he left | Minh, during his test
+SA: In June, I saw an email by mistake. Victor wants to sell Brightpaw to a company called Nordfang. | Hồi tháng Sáu, tôi vô tình thấy một email. Victor muốn bán Brightpaw cho một công ty tên Nordfang.
+SA: If Brightpaw loses its data, the price goes down. Nordfang pays less, and Victor gets a gift. | Nếu Brightpaw mất dữ liệu thì giá sẽ giảm. Nordfang trả ít hơn, còn Victor được một món quà.
+/ So he needed someone to blame. | Vậy là ông ta cần một người để đổ lỗi.
+SA: Yes. A new person. Someone nobody knows. I should have said something earlier. | Đúng. Một người mới. Một người chưa ai quen. Đáng lẽ tôi nên nói sớm hơn.
+? Why would Victor want the data to disappear? | To sell the company for less | To buy a new dog | To help Mr. Grant
+MI: Then help us now. Is there another copy? | Vậy giờ hãy giúp chúng tôi. Còn bản sao nào khác không?
+N: For the first time, Sam smiles. | Lần đầu tiên, Sam mỉm cười.
+SA: There is one more. Last Tuesday, I went back and put the key in a safe place. | Còn một bản nữa. Thứ Ba tuần trước tôi quay lại và để chìa khóa ở một nơi an toàn.
+SA: I told you already, Minh. Trust the dog. | Tôi nói rồi mà, Minh. Hãy tin con chó.
+%% Ray | 👮‍♂️ | Nhiệm vụ: hỏi nhân chứng. Ray là bảo vệ ca đêm. Hãy hỏi lịch sự và đúng trọng tâm. | uncle
+Hey there. You look like you want to ask me something. | Chào cậu. Trông cậu như muốn hỏi gì đó.
++ Yes, if you have a minute. Were you working on Friday night?
+- Yes. Did you worked on Friday night? | Sau did dùng động từ nguyên mẫu: Did you work.
+- Tell me everything now! | Nhờ người khác thì nên mềm mỏng: if you have a minute.
+I was. It was a quiet night, until about 1:40. | Có. Đêm đó yên tĩnh, cho tới khoảng 1 giờ 40.
++ What did you see at 1:40?
+- What you saw at 1:40? | Câu hỏi quá khứ cần did: What did you see?
+- Why were you sleeping? | Ray không hề nói mình ngủ. Hãy hỏi tiếp về lúc 1 giờ 40.
+A man in a dark suit came in. He said he had forgotten his laptop. | Một người mặc com lê sẫm màu đi vào. Ông ấy nói để quên máy tính.
++ Could you describe him? How tall was he?
+- How he was tall? | Trật tự đúng: How tall was he?
+- That's not important. | Đây là manh mối lớn. Hãy hỏi thêm chi tiết.
+Tall, gray hair, expensive shoes. Do I need to tell someone about this? | Cao, tóc hoa râm, giày đắt tiền. Tôi có cần báo ai không?
++ Yes, please. Would you mind telling Mr. Grant on Monday morning?
+- Would you mind to tell Mr. Grant? | Sau would you mind dùng V-ing: telling.
+- No, forget it. | Bạn đang cần nhân chứng này đấy!

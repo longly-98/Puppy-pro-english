@@ -152,11 +152,47 @@ for l in body('15-noi-viet'):
     k, lv, q, kw, sm = opts(l); kw = kw.split(','); KHO['SW'].append([k, lv, q, kw, sm])
     for z in kw:
         if z.lower() not in sm.lower(): errs.append(f'nói viết: mẫu thiếu "{z}": {q}')
+# ---------- Truyện dài kỳ ----------
+SG, WHO = [], {'N','MI','AV','LE','GR','PR','VI','SA','BI','DR'}
+for f in sorted(glob.glob(ROOT+'/content/truyen/*.txt')):
+    for l in [z.rstrip('\n') for z in open(f, encoding='utf8') if z.strip()]:
+        a = [z.strip() for z in l.split(' | ')]
+        try:
+            if l.startswith('## '): SG.append(dict(ic=a[0][3:], n=a[1], d=a[2], e=[], m=None)); continue
+            C = SG[-1]
+            if l.startswith('# '): C['e'].append(dict(t=a[0][2:], ic=a[1], p=a[2], w=[], x=[])); continue
+            if l.startswith('%% '): C['m'] = dict(n=a[0][3:], e=a[1], c=a[2], v=a[3], t=[]); continue
+            if C['m']:
+                T = C['m']['t']
+                if l[0] == '+': T[-1][2].append(l[2:])
+                elif l[0] == '-': assert len(a) == 2; T[-1][3].append([a[0][2:], a[1]])
+                else: assert len(a) == 2; T.append([a[0], a[1], [], []])
+                continue
+            X = C['e'][-1]['x']
+            if l[0] == '!': assert len(a) == 2; C['e'][-1]['w'].append([a[0][2:], a[1]])
+            elif l[0] == '?': assert len(a) == 4 and len(set(a)) == 4; X.append(['q', a[0][2:], a[1:]])
+            elif l[0] in '/^': assert len(a) == 2; X.append(['o' if l[0] == '/' else 'm', a[0][2:], a[1]])
+            elif l[0] == '>': X.append(['c', a[0][2:], a[1], []])
+            elif l[0] == '-': assert X[-1][0] == 'c' and len(a) == 3; X[-1][3].append([a[0][2:], a[1], a[2]])
+            else:
+                m = re.match(r'(?:@(\w+)=(\w+) )?([A-Z]{1,2}): (.+)$', a[0]); assert m and m[3] in WHO and len(a) == 2
+                X.append(['s', m[3], m[4], a[1]] + ([[m[1], m[2]]] if m[1] else []))
+        except Exception: errs.append(f'truyện {os.path.basename(f)}: {l[:90]}')
+for C in SG:
+    for e in C['e']:
+        if len(e['w']) != 3: errs.append('truyện, thiếu câu hay: '+e['t'])
+    if not C['m'] or any(len(t[2]) != 1 or len(t[3]) != 2 for t in C['m']['t']): errs.append('truyện, nhiệm vụ: '+C['n'])
+keys = {x[1]: {o[0] for o in x[3]} for C in SG for e in C['e'] for x in e['x'] if x[0] == 'c'}
+for C in SG:
+    for e in C['e']:
+        for x in e['x']:
+            if x[0] == 's' and len(x) > 4 and x[4][1] not in keys.get(x[4][0], ()): errs.append(f'truyện, điều kiện lạ {x[4]}: {e["t"]}')
 print('\n'.join(['LỖI '+e for e in errs]+['Lưu ý '+w for w in warn]))
 if errs: sys.exit(1)
 open(ROOT+'/www/content.js', 'w', encoding='utf8').write('/* Tự sinh bởi scripts/build_content.py. Sửa ở content/*.txt */\nvar UNITS='+json.dumps(units, ensure_ascii=False, separators=(',', ':'))+';\n')
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 open(ROOT+'/www/bank.js', 'w', encoding='utf8').write('/* Tự sinh từ content/kho */\nvar BANK='+J(bank)+',REPLY='+J(reply)+',ESSAY='+J(essay)+';\n')
+open(ROOT+'/www/truyen.js', 'w', encoding='utf8').write('/* Tự sinh từ content/truyen: truyện dài kỳ */\nvar SAGA='+J(SG)+';\n')
 open(ROOT+'/www/kho.js', 'w', encoding='utf8').write('/* Tự sinh từ content/kho: bài luyện và đề thi */\nvar '+',\n'.join(k+'='+J(v) for k, v in KHO.items())+';\n')
 print(', '.join(f'{k} {len(v)}' for k, v in KHO.items()))
 print(len(bank), 'chủ đề,', sum(len(b['w']) for b in bank), 'từ kho,', len(reply), 'cặp phản xạ,', len(essay), 'đề viết')

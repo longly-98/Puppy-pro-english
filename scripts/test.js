@@ -2,7 +2,7 @@
 const fs = require('fs'), vm = require('vm'), path = require('path'), assert = require('assert');
 const c = { window: {}, Math, navigator: { userAgent: '' }, document: { querySelector: () => null, documentElement: { dataset: {} } }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, crypto: globalThis.crypto, TextEncoder, setTimeout, clearTimeout, console };
 c.window = c; vm.createContext(c);
-vm.runInContext(['ver', 'content', 'bank', 'kho', 'data', 'core', 'gen', 'more', 'audio', 'pet', 'bless', 'lesson', 'path', 'drill', 'exam'].map(f => fs.readFileSync(path.join(__dirname, '../www', f + '.js'), 'utf8')).join('\n') + '\n;Object.assign(globalThis,{lint,align,same,toks,Auth,pbk,pbkJS,fresh,gain,grade,learn,due,setP:x=>{P=x},getP:()=>P,day,make,PAT,JOB,STORY,STORY_JOB,CHAT,CHAT_JOB,ACT,BANK,REPLY,ESSAY,genUnit,GSTEP,road,noteMiss,missDue,mix,themes,SHA,sent,cleanPet,freshPet,dogOf,BREED,WEAR,FOOD_,DECO,bless,wallet,DOC,CLO,MCQ,ERR,XF,GRP,PHO,PIC,ASK,DLG,TLK,SW,syl,VOCAB,word,isDone,NMAX:NAMES})', c);
+vm.runInContext(['ver', 'content', 'bank', 'kho', 'data', 'core', 'gen', 'more', 'audio', 'pet', 'bless', 'lesson', 'path', 'drill', 'exam', 'truyen', 'saga', 'plan'].map(f => fs.readFileSync(path.join(__dirname, '../www', f + '.js'), 'utf8')).join('\n') + '\n;Object.assign(globalThis,{lint,align,same,toks,Auth,pbk,pbkJS,fresh,gain,grade,learn,due,setP:x=>{P=x},getP:()=>P,day,make,PAT,JOB,STORY,STORY_JOB,CHAT,CHAT_JOB,ACT,BANK,REPLY,ESSAY,genUnit,GSTEP,road,noteMiss,missDue,mix,themes,SHA,sent,cleanPet,freshPet,dogOf,BREED,WEAR,FOOD_,DECO,bless,wallet,DOC,CLO,MCQ,ERR,XF,GRP,PHO,PIC,ASK,DLG,TLK,SW,syl,SAGA,NODES,SCN,CAST,BOX,Plan,Boss,road,rest,day_:day,VOCAB,word,isDone,NMAX:NAMES})', c);
 let n = 0, bad = 0;
 const clean = (s, at) => { n++; const l = c.lint(s).filter(x => !(/^(Kết thúc câu|Viết hoa)/.test(x) && /Dear|Hi |Best regards|Yours|From|Your friend|HOTEL|Lucy$|Love,|Luis$|^All staff|^Karen|^Elevator|^electricity/.test(s))); if (l.length) { bad++; console.log('BÁO NHẦM', at, s, l); } };
 for (const u of c.UNITS) {
@@ -42,6 +42,10 @@ let steps = 0; for (const tr of Object.keys(c.themes)) for (const n of [0, 1, 2,
   for (const d of [...c.DLG, ...c.TLK]) d.x.forEach(l => clean(Array.isArray(l) ? l[1] : l, d.t)); for (const x of c.ASK) { clean(x[1], 'ask'); clean(x[2][0], 'ask'); } for (const x of c.PIC) x[1].forEach(z => clean(z, 'pic')); for (const x of c.SW) clean(x[4], 'sw');
   for (const v of c.VOCAB) { const [n, at] = c.syl(v.w[4]); assert(n >= 1 && at >= 1 && at <= n, v.w[0] + v.w[4]); } assert(JSON.stringify([c.syl('/bəˈnænə/'), c.syl('/ˈwɔtɚ/'), c.syl('/ˌɪnfɚˈmeɪʃən/')]) === '[[3,2],[2,1],[4,3]]');
 }
+{ // truyện: câu thoại đúng ngữ pháp, đáp án không trùng, đủ cảnh
+  assert(c.NODES.length === 20 && c.SCN.length === 16); const say = x => clean(x.replace(/^[^"]*"|"$/g, m => m === '"' ? '' : m).replace(/"/g, ''), 'truyện');
+  for (const C of c.SAGA) { for (const e of C.e) { e.w.forEach(w => say(w[0])); let last = ''; for (const l of e.x) { if (l[0] === 's') { assert(c.CAST[l[1]] && l[2] && l[3]); say(l[2]); } else if (l[0] === 'q') { say(l[1]); assert(new Set(l[2]).size === 3); } else if (l[0] === 'c') { assert(l[3].length >= 2); l[3].forEach(o => say(o[1])); } else { say(l[1]); if (l[0] === 'o') assert(l[1].split(' ').length <= 10, l[1]); } } } for (const t of C.m.t) { say(t[0]); say(t[2][0]); } }
+}
 const firstLoop = c.UNITS.length + c.BANK.length * 2;
 console.log(`Sinh thử ${made}: ${all.size} câu khác nhau từ ${c.PAT.length} mẫu (ít nhất ${Object.entries(per).sort((a, b) => a[1] - b[1]).slice(0, 4).map(x => x.join(' '))}); ${txt.size} bài nghe; ${tk.size} hội thoại; ${c.VOCAB.length} từ; ${firstLoop} bài (${firstLoop * 5} chặng) trước khi hết từ mới.`);
 /* ---- Tệp cập nhật phải khớp ---- */
@@ -53,6 +57,6 @@ const up = JSON.parse(fs.readFileSync(path.join(__dirname, '../www/update.json')
   c.setP(c.fresh()); c.learn('a1-1:0'); assert(c.due().length === 0); c.getP().srs['a1-1:0'][1] = c.day(); assert(c.due().length === 1);
   c.grade('a1-1:0', true); assert(c.getP().srs['a1-1:0'][1] === c.day() + 2); c.grade('a1-1:0', false); assert(c.getP().srs['a1-1:0'][0] === 0);
   c.getP().last = c.day() - 1; c.getP().st = 2; c.gain(10, 0); assert(c.getP().st === 3); c.gain(10, 0); assert(c.getP().st === 3);
-  c.getP().last = c.day() - 3; c.gain(10, 0); assert(c.getP().st === 1);
+  c.getP().last = c.day() - 3; c.gain(10, 0); assert(c.getP().st === 4); { const P = c.getP(); P.pet = c.cleanPet(null, P); P.frz = c.day(); P.last = c.day() - 9; P.st = 9; P.pet.frz = 1; c.gain(10, 0); assert(P.st === 10 && P.pet.frz === 0, P.st); P.last = c.day() - 9; c.gain(10, 0); assert(P.st === 6, P.st); }
   console.log(`${n} câu mẫu, báo nhầm ${bad}; bắt đúng ${catches.length} lỗi thường gặp. Đạt.`); if (bad) process.exit(1);
 })();

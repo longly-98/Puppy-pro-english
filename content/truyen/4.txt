@@ -1,0 +1,107 @@
+## 🏆 | Thắng phiên họp cuối | Trình bày bằng chứng, phản biện lịch sự, thương lượng lời đề nghị
+# Chìa khóa trong vòng cổ | 🌉 | Trên đường về Seattle, đêm Chủ nhật
+! We're running out of time. | Chúng ta sắp hết thời gian.
+! I've got an idea. | Tôi có một ý này.
+! Keep your fingers crossed. | Cầu may nhé.
+N: Sam drives all night. It is almost five in the morning. | Sam lái xe suốt đêm. Đã gần năm giờ sáng.
+SA: The meeting starts at ten. We're running out of time. | Cuộc họp bắt đầu lúc mười giờ. Ta sắp hết thời gian.
+N: Ava opens the back door of the office for them. She is holding Biscuit. | Ava mở cửa sau văn phòng cho họ. Chị đang ôm Biscuit.
+AV: Hello, Sam. I knew you would come back. | Chào Sam. Tôi biết là cậu sẽ quay lại.
+? Who lets them into the building? | Ava | Victor | The guard
+MI: Trust the dog. It isn't about the dog. It's about the collar! | Hãy tin con chó. Không phải nói về con chó. Mà là cái vòng cổ!
+/ Every collar has a small memory chip. | Vòng cổ nào cũng có một con chip nhớ nhỏ.
+SA: Exactly. The key to the last copy is on Biscuit's chip. | Chính xác. Chìa khóa của bản sao cuối nằm trong con chip của Biscuit.
+? Where is the key? | On the chip in Biscuit's collar | In Sam's car | Under the old desk
+PR: I'm connecting it now. Keep your fingers crossed. | Tôi đang kết nối đây. Cầu may nhé.
+N: Ten percent. Forty percent. Then the screen stops. | Mười phần trăm. Bốn mươi phần trăm. Rồi màn hình đứng lại.
+LE: No, no, no! Why did it stop? | Không, không, không! Sao nó lại dừng?
+^ Wait. I've got an idea. Let me check line 212. | Khoan. Tôi có một ý này. Để tôi kiểm tra dòng 212.
+N: Minh changes one word in the code. The numbers start to move again. | Minh đổi một chữ trong code. Các con số bắt đầu chạy lại.
+? What does Minh do? | He fixes one line of code | He buys a new computer | He goes home to sleep
+PR: It's working! But it needs five hours. | Chạy rồi! Nhưng cần năm tiếng.
+N: Five hours. That is ten o'clock exactly. | Năm tiếng. Tức là đúng mười giờ.
+# Phòng họp tầng mười hai | 🏙️ | Thứ Hai, 10 giờ sáng
+! With all due respect, that's not true. | Xin phép được nói thẳng, điều đó không đúng.
+! Let me show you the numbers. | Để tôi cho mọi người xem số liệu.
+! I'd like to add something. | Tôi muốn bổ sung một điều.
+N: Two guests from Nordfang are sitting next to Victor. | Hai vị khách của Nordfang ngồi cạnh Victor.
+VI: As you can see, Brightpaw has lost all its data. Selling is our only choice. | Như quý vị thấy, Brightpaw đã mất hết dữ liệu. Bán là lựa chọn duy nhất.
+VI: And the person who did it is standing right there. | Và người gây ra chuyện đang đứng ngay kia.
+? What does Victor want to do? | Sell the company | Hire more people | Buy Nordfang
+N: Everyone turns to look at Minh. His phone says ninety-one percent. | Mọi người quay sang nhìn Minh. Điện thoại của anh hiện chín mươi mốt phần trăm.
+MI: With all due respect, that's not true. | Xin phép được nói thẳng, điều đó không đúng.
+> prf | Bạn mở đầu thế nào để kéo dài thời gian?
+- num | Let me show you the numbers first. | Trước hết để tôi cho mọi người xem số liệu.
+- ask | Mr. Hale, may I ask you one question? | Ông Hale, tôi hỏi ông một câu được không?
+@prf=num MI: This is the door log. My card was used at 1:40. But I live thirty minutes away, and I answered my phone at home at 2:14. | Đây là nhật ký cửa. Thẻ của tôi được dùng lúc 1 giờ 40. Nhưng tôi ở cách đây ba mươi phút, và 2 giờ 14 tôi nghe điện thoại ở nhà.
+@prf=num MI: There were two cards with my name. Mr. Hale's team made both of them. | Có hai chiếc thẻ mang tên tôi. Nhóm của ông Hale làm cả hai.
+@prf=ask MI: Where were you at 1:40 on Saturday morning? | Lúc 1 giờ 40 sáng thứ Bảy ông ở đâu?
+@prf=ask VI: I was at home, of course. Everyone was sleeping. | Tất nhiên tôi ở nhà. Mọi người đều đang ngủ.
+@prf=ask MI: Then why did Ray see you in the lobby? | Vậy sao Ray lại thấy ông ở sảnh?
+? What time was the card used? | At 1:40 | At 2:14 | At ten o'clock
+/ I'd like to add something. | Tôi muốn bổ sung một điều.
+MI: There is one person who knows the whole story. Please come in, Sam. | Có một người biết toàn bộ câu chuyện. Mời anh vào, Sam.
+N: The door opens. Victor's face turns white. | Cánh cửa mở ra. Mặt Victor tái đi.
+# Chín mươi chín phần trăm | 🐾 | Vẫn phòng họp đó
+! It's over. | Kết thúc rồi.
+! I couldn't have done it without you. | Không có bạn thì tôi không làm được.
+! Better late than never. | Muộn còn hơn không.
+SA: Victor paid someone to add line 212. I have the emails. | Victor trả tiền cho người ta thêm dòng 212. Tôi có email đây.
+VI: Nobody will believe you. You don't even work here! | Sẽ chẳng ai tin cậu. Cậu thậm chí còn không làm ở đây!
+? What does Sam have? | Emails that prove it | A new contract | Victor's laptop
+@spk=yes GR: I believe him. Minh warned us on Thursday, and we didn't listen. | Tôi tin cậu ấy. Hôm thứ Năm Minh đã cảnh báo mà ta không nghe.
+@spk=no GR: I believe him. We were all too quiet on Thursday. That was our mistake. | Tôi tin cậu ấy. Hôm thứ Năm tất cả chúng ta đều im lặng quá. Đó là lỗi của ta.
+N: Minh looks at his phone. Ninety-nine percent. | Minh nhìn điện thoại. Chín mươi chín phần trăm.
+BI: Woof! Woof! Woof! | Gâu! Gâu! Gâu!
+N: On the big screen, a small green light appears. Then ten. Then forty thousand. | Trên màn hình lớn, một chấm xanh nhỏ hiện ra. Rồi mười chấm. Rồi bốn mươi nghìn.
+/ All the dogs are back on the map. | Tất cả chó đã trở lại trên bản đồ.
+? What do the green lights show? | Where the dogs are | How much money they have | Who is in the building
+GR: It's over, Victor. The police are downstairs. | Kết thúc rồi, Victor. Cảnh sát đang ở dưới nhà.
+@ally=priya MI: Priya, I couldn't have done it without you. | Priya, không có chị thì tôi không làm được.
+@ally=leo MI: Leo, I couldn't have done it without you. | Leo, không có bạn thì tôi không làm được.
+N: Leo's phone rings. It is the little girl from Friday night. | Điện thoại của Leo reo. Là bé gái hôm tối thứ Sáu.
+LE: She found her dog. He was under her neighbor's porch the whole time. | Cô bé tìm thấy chó rồi. Suốt thời gian qua nó ở dưới hiên nhà hàng xóm.
+^ Better late than never. | Muộn còn hơn không.
+N: Mr. Grant is crying. He is looking at one very old light on the map. It says "Daisy." | Ông Grant đang khóc. Ông nhìn một chấm sáng rất cũ trên bản đồ. Nó ghi "Daisy".
+# Lời đề nghị | 🌅 | Sân thượng, một tuần sau
+! I'll think about it. | Tôi sẽ suy nghĩ về điều đó.
+! It means a lot to me. | Điều đó rất có ý nghĩa với tôi.
+! This is just the beginning. | Đây mới chỉ là khởi đầu.
+N: Daisy is fourteen now. She was living on a farm, two hours away. | Daisy giờ mười bốn tuổi. Nó sống ở một nông trại cách đây hai tiếng.
+GR: You gave me back my dog, Minh. It means a lot to me. | Cậu đã trả lại con chó cho tôi, Minh. Điều đó rất có ý nghĩa với tôi.
+? What happened to Daisy? | She was found on a farm | She was sold to Nordfang | She stayed in the office
+GR: So I'd like to offer you something. Actually, three things. You choose. | Nên tôi muốn đề nghị với cậu một điều. Thật ra là ba điều. Cậu chọn đi.
+GR: Lead our security team here. Or open our first office in Hanoi. | Dẫn dắt nhóm bảo mật ở đây. Hoặc mở văn phòng đầu tiên của chúng ta ở Hà Nội.
+SA: Or start something new with me. I have an idea, but no money. | Hoặc bắt đầu một thứ mới với tôi. Tôi có ý tưởng, nhưng không có tiền.
+? How many choices does Minh have? | Three | Two | Five
+/ Can I think about it for a minute? | Tôi suy nghĩ một phút được không?
+> end | Minh sẽ chọn con đường nào?
+- stay | I want to stay and lead the security team. | Tôi muốn ở lại dẫn dắt nhóm bảo mật.
+- home | I want to open the office in Hanoi. | Tôi muốn mở văn phòng ở Hà Nội.
+- new | Sam, tell me about your idea. | Sam, kể tôi nghe ý tưởng của anh đi.
+@end=stay N: Six months later, Minh has his own team, and nobody releases anything on a Friday night. | Sáu tháng sau, Minh có nhóm riêng, và không ai phát hành gì vào tối thứ Sáu nữa.
+@end=stay LE: Good morning, boss. Your coffee is still too big. | Chào buổi sáng, sếp. Ly cà phê của sếp vẫn to quá đấy.
+@end=home N: Six months later, there is a green light over Hanoi. Then a thousand more. | Sáu tháng sau, có một chấm xanh trên Hà Nội. Rồi thêm một nghìn chấm nữa.
+@end=home MI: Welcome to the Hanoi office. The coffee is small here, but it's very strong. | Chào mừng tới văn phòng Hà Nội. Cà phê ở đây ly nhỏ nhưng rất đậm.
+@end=new N: Six months later, two men and a dog are working in a garage. | Sáu tháng sau, hai người đàn ông và một con chó làm việc trong một ga-ra.
+@end=new SA: No money, no windows, and no clean-up jobs. I love it. | Không tiền, không cửa sổ, và không chương trình dọn dẹp. Tôi thích lắm.
+^ This is just the beginning. | Đây mới chỉ là khởi đầu.
+N: That night, Minh gets an email. There is no name on it. | Đêm đó, Minh nhận được một email. Không có tên người gửi.
+N: "Nordfang has a dog, too. Its name is Shadow." | "Nordfang cũng có một con chó. Tên nó là Shadow."
+%% Mr. Grant | 👴 | Nhiệm vụ: thương lượng lời đề nghị. Hãy cảm ơn, hỏi rõ và đề xuất khéo léo. | grandpa
+Here is our offer, Minh. Take a look. What do you think? | Đây là lời đề nghị của chúng tôi, Minh. Xem đi. Cậu thấy sao?
++ Thank you. I'm excited about it. Could we talk about the salary?
+- The money is bad. Give me more. | Hãy cảm ơn trước rồi mở lời: Could we talk about...?
+- Thank you. Can we discuss about the salary? | Discuss không đi với about: discuss the salary.
+Of course. What number did you have in mind? | Tất nhiên. Cậu nghĩ tới con số nào?
++ Based on the role, I was hoping for around ten percent more.
+- As much as possible. | Hãy nêu con số kèm lý do ngắn gọn.
+- I was hoping about ten percent more. | Hope đi với for: hoping for around ten percent more.
+That's a bit high. We could do five percent, plus two extra weeks of vacation. | Hơi cao. Chúng tôi có thể tăng năm phần trăm, cộng thêm hai tuần nghỉ phép.
++ That sounds fair. Could you put that in writing, please?
+- That sounds fairly. | Sau sound dùng tính từ: That sounds fair.
+- No way. Goodbye. | Họ đã nhượng bộ một phần. Hãy thương lượng tiếp hoặc đồng ý lịch sự.
+Certainly. When can you start? | Chắc chắn rồi. Khi nào cậu bắt đầu được?
++ I can start on the first of next month.
+- I can start in the first of next month. | Ngày cụ thể đi với on: on the first.
+- I will starting soon. | Sau will dùng nguyên mẫu: I will start. Và nên nêu ngày cụ thể.

@@ -1,0 +1,103 @@
+## 🏢 | Sống sót qua tuần đầu ở công ty | Chào hỏi đồng nghiệp, báo cáo trong họp, nói về rủi ro và sự cố
+# Ngày đầu tiên | ☕ | Văn phòng Brightpaw, tầng 9
+! Let me show you around. | Để tôi dẫn bạn đi xem quanh đây.
+! If you need anything, just ask. | Nếu cần gì thì cứ hỏi nhé.
+! I'm still getting used to it. | Tôi vẫn đang làm quen dần.
+LE: Welcome to the ninth floor! Let me show you around. | Chào mừng tới tầng chín! Để mình dẫn bạn đi một vòng.
+LE: This is Priya. She takes care of security, and she never sleeps. | Đây là Priya. Chị ấy lo phần bảo mật và không bao giờ ngủ.
+PR: I sleep on Sundays. Hi, Minh. If you need anything, just ask. | Chủ nhật tôi có ngủ mà. Chào Minh. Cần gì thì cứ hỏi nhé.
+MI: Thanks, Priya. The coffee here is so big! I'm still getting used to it. | Cảm ơn chị Priya. Cà phê ở đây ly to quá! Tôi vẫn đang làm quen.
+? What is Priya's job? | Keeping the systems safe | Making coffee | Selling collars
+N: An old man in a green sweater walks over. | Một ông cụ mặc áo len xanh bước tới.
+GR: You must be Minh. I'm Walter Grant. I started this company after I lost my dog, Daisy. | Cậu hẳn là Minh. Tôi là Walter Grant. Tôi lập công ty này sau khi lạc mất con chó Daisy của mình.
+MI: I'm sorry to hear that. Did you ever find her? | Cháu rất tiếc. Rồi bác có tìm thấy nó không?
+GR: No. But last year we helped forty thousand families. That's enough for me. | Không. Nhưng năm ngoái chúng tôi đã giúp bốn mươi nghìn gia đình. Với tôi thế là đủ.
+? Why did Mr. Grant start the company? | He lost his own dog | He needed a job | His son asked him to
+/ I'm really happy to be here. | Tôi thật sự rất vui khi được ở đây.
+N: Then the man in the dark suit arrives. He doesn't smile. | Rồi người đàn ông mặc com lê sẫm màu đi tới. Ông ta không cười.
+VI: Victor Hale. I look after the money. I heard you found something in our code. | Victor Hale. Tôi quản lý tiền bạc. Nghe nói cậu tìm ra gì đó trong code của chúng tôi.
+MI: Just one line. It was part of my interview. | Chỉ một dòng thôi. Đó là một phần của bài phỏng vấn.
+VI: Good eyes can be useful. They can also cause trouble. | Mắt tinh thì có ích. Nhưng cũng có thể gây rắc rối.
+? What does Victor take care of? | The company's money | The office dog | The new hires
+# Cuộc họp chín giờ | 📋 | Phòng họp, sáng thứ Năm
+! I'm almost done with it. | Tôi gần xong rồi.
+! We need more time to test it. | Chúng ta cần thêm thời gian để kiểm thử.
+! What if something goes wrong? | Nhỡ có gì trục trặc thì sao?
+AV: Good morning, everyone. Quick updates, please. Leo? | Chào buổi sáng mọi người. Báo cáo nhanh nhé. Leo?
+LE: Yesterday I worked on the new map. I'm almost done with it. | Hôm qua em làm bản đồ mới. Em gần xong rồi.
+AV: Great. Minh, how about you? | Tốt. Minh thì sao?
+/ I fixed two bugs yesterday. | Hôm qua tôi đã sửa hai lỗi.
+MI: Today I'm going to look at the clean-up job. | Hôm nay tôi sẽ xem chương trình dọn dẹp.
+? What is Minh going to do today? | Check the clean-up job | Finish the new map | Take a day off
+VI: That can wait. The new version goes out tomorrow night. | Việc đó để sau. Phiên bản mới sẽ ra tối mai.
+PR: Tomorrow? We need more time to test it. | Ngày mai á? Chúng ta cần thêm thời gian để kiểm thử.
+VI: A very important guest is watching us this week. We can't be late. | Tuần này có một vị khách rất quan trọng đang theo dõi chúng ta. Không thể trễ được.
+? Why doesn't Victor want to wait? | An important guest is watching | The office is closing | Leo is going on vacation
+N: The room is quiet. Everyone looks at the table. | Căn phòng im lặng. Ai cũng nhìn xuống bàn.
+> spk | Bạn có lên tiếng không?
+- yes | I don't think we should release it on a Friday night. What if something goes wrong? | Tôi nghĩ không nên phát hành vào tối thứ Sáu. Nhỡ có gì trục trặc thì sao?
+- no | Okay. I'll do my best. | Vâng. Tôi sẽ cố hết sức.
+@spk=yes N: Mr. Grant looks up from his coffee. | Ông Grant ngẩng lên khỏi ly cà phê.
+@spk=yes GR: That is a fair question, young man. Priya, please make an extra copy of the data. | Câu hỏi hợp lý đấy, chàng trai. Priya, hãy tạo thêm một bản sao dữ liệu nhé.
+@spk=no N: Minh says nothing else. But he has a bad feeling. | Minh không nói gì thêm. Nhưng anh có linh cảm xấu.
+@spk=no PR: I'll make an extra copy of the data tonight, just in case. | Tối nay tôi sẽ tạo thêm một bản sao dữ liệu, phòng khi cần.
+VI: Fine. Tomorrow night, then. No more questions. | Được rồi. Vậy là tối mai. Không hỏi han gì nữa.
+# 2 giờ 14 phút sáng | 🚨 | Căn hộ của Minh, đêm thứ Sáu
+! I'm on my way. | Tôi đang trên đường tới.
+! What happened? | Chuyện gì đã xảy ra vậy?
+! We have to act fast. | Chúng ta phải hành động nhanh.
+N: The phone rings at 2:14 in the morning. | Điện thoại reo lúc 2 giờ 14 phút sáng.
+MI: Hello? Leo? What happened? | A lô? Leo à? Chuyện gì vậy?
+LE: Everything is gone. All the locations. Forty thousand dogs, Minh. | Mất hết rồi. Tất cả vị trí. Bốn mươi nghìn con chó, Minh ạ.
+/ Don't touch anything until I get there. | Đừng động vào gì cho tới khi tôi tới.
+LE: People are calling us. A little girl can't find her dog, and we can't help her. | Mọi người đang gọi tới. Một bé gái không tìm thấy chó, mà chúng ta không giúp được.
+^ I'm on my way. We have to act fast. | Tôi đang trên đường tới. Chúng ta phải hành động nhanh.
+? What is the problem? | The dogs' locations have disappeared | Someone stole Leo's phone | The office is on fire
+N: Minh runs through the rain. When he arrives, every screen in the office is red. | Minh chạy dưới mưa. Khi anh đến, mọi màn hình trong văn phòng đều đỏ.
+AV: The clean-up job ran at two o'clock. It deleted everything. | Chương trình dọn dẹp chạy lúc hai giờ. Nó xóa hết mọi thứ.
+PR: And the extra copy I made is gone, too. Someone knew where it was. | Và cả bản sao tôi tạo thêm cũng mất. Có người biết nó ở đâu.
+? What happened to the extra copy? | It was deleted as well | It is safe with Priya | It was never made
+MI: So this was not an accident. | Vậy đây không phải tai nạn.
+N: Biscuit is sitting by the server room. He is looking at the door, and he won't move. | Biscuit ngồi cạnh phòng máy chủ. Nó nhìn cánh cửa và không chịu đi.
+# Tên tôi trong nhật ký | 🖥️ | Phòng của ông Grant, 9 giờ sáng
+! It wasn't me. | Không phải tôi.
+! I can prove it. | Tôi có thể chứng minh.
+! Give me two days. | Cho tôi hai ngày.
+VI: The log is very clear. Look at the name. | Nhật ký rất rõ ràng. Nhìn cái tên đi.
+N: Minh looks at the screen. The change to line 212 was made with his account. | Minh nhìn màn hình. Thay đổi ở dòng 212 được thực hiện bằng tài khoản của anh.
+MI: That's impossible. I was asleep. It wasn't me! | Không thể nào. Lúc đó tôi đang ngủ. Không phải tôi!
+? Why does everyone look at Minh? | His account made the change | He was in the office at two | He said he did it
+VI: He's been here for five days, and we've lost everything. Call the police. | Cậu ta mới ở đây năm ngày mà ta mất hết. Gọi cảnh sát đi.
+AV: Wait. We don't know who was using that account. | Khoan đã. Ta chưa biết ai đã dùng tài khoản đó.
+@mail=tell AV: Minh told me about a strange email before he even started. A guilty person doesn't do that. | Minh đã kể tôi nghe về một email lạ từ trước khi vào làm. Người có tội không làm thế.
+@mail=hide AV: Minh, is there anything you didn't tell me? | Minh, có điều gì em chưa nói với chị không?
+@mail=hide MI: Yes. Someone sent me an email before the interview. I should have told you. I'm sorry. | Có. Có người gửi email cho em trước buổi phỏng vấn. Đáng lẽ em phải nói với chị. Em xin lỗi.
+GR: Everybody, calm down. Minh, what do you want to say? | Mọi người bình tĩnh. Minh, cậu muốn nói gì?
+/ Give me two days and I can prove it. | Cho tôi hai ngày, tôi có thể chứng minh.
+GR: You have until Monday at ten. Until then, you can't use our computers. | Cậu có tới mười giờ thứ Hai. Từ giờ tới lúc đó, cậu không được dùng máy tính của công ty.
+? What does Mr. Grant decide? | Minh has until Monday | Minh must leave today | Victor will fix the code
+N: Outside the office, two people are waiting for Minh. | Bên ngoài văn phòng, hai người đang chờ Minh.
+PR: I know how to read a door log. | Tôi biết cách đọc nhật ký ra vào cửa.
+LE: And I have a car, and snacks. | Còn mình có xe, và đồ ăn vặt.
+> ally | Bạn chọn ai đi cùng?
+- priya | Priya, I need your help. | Priya, tôi cần chị giúp.
+- leo | Leo, let's go. | Leo, mình đi thôi.
+@ally=priya PR: Good choice. Leo will watch Victor. Meet me at the café in one hour. | Chọn đúng rồi. Leo sẽ để mắt tới Victor. Một tiếng nữa gặp tôi ở quán cà phê.
+@ally=leo LE: Yes! Priya will watch Victor. Meet me at the café in one hour. | Tuyệt! Priya sẽ để mắt tới Victor. Một tiếng nữa gặp mình ở quán cà phê.
+%% Mr. Grant | 👴 | Nhiệm vụ: báo cáo sự cố. Ông Grant muốn nghe bạn giải thích thật rõ, không đổ lỗi. | grandpa
+Tell me what happened, in simple words. | Hãy kể cho tôi chuyện gì đã xảy ra, nói đơn giản thôi.
++ A program ran at two o'clock and deleted all the location data.
+- I don't know. Ask Leo. | Đừng đùn đẩy. Hãy nói điều bạn biết chắc.
+- A program run at two o'clock and delete all. | Chuyện đã qua dùng quá khứ: ran, deleted.
+How many customers does it affect? | Nó ảnh hưởng bao nhiêu khách hàng?
++ About forty thousand. We're answering their calls right now.
+- Many many. | Hãy đưa con số cụ thể và nói mình đang làm gì.
+- About forty thousands. | Sau con số cụ thể, thousand không thêm s.
+What are you going to do next? | Tiếp theo cậu sẽ làm gì?
++ First, we'll look for another copy of the data. Then we'll find out who did this.
+- We will wait and see. | Khi có sự cố, hãy nêu bước tiếp theo rõ ràng.
+- First, we looking for a copy. | Thiếu động từ to be: we're looking for a copy.
+When will I hear from you again? | Bao giờ tôi được nghe tin từ cậu?
++ I'll send you an update every three hours.
+- I'll tell you when I'll have time. | Sau when không dùng will: when I have time. Và nên hẹn mốc cụ thể.
+- Maybe someday. | Hãy hẹn mốc thời gian rõ ràng.

@@ -4,7 +4,7 @@ const RAR = [['Thường', '#6b7f9e', '○'], ['Hiếm', '#2f7de0', '◆'], ['S�
 /* Loại chúc phúc: biểu tượng, câu mô tả, trần tối đa khi cộng dồn */
 const BLESS = {
   xp: ['⭐', v => `+${v}% XP mỗi chặng học`, 60], rev: ['🔁', v => `+${v}% XP khi ôn tập`, 150], game: ['🎮', v => `+${v}% XP trò chơi`, 100], bone: ['🦴', v => `+${v} xương mỗi chặng`, 12], life: ['❤️', v => `+${v} mạng trong trò chơi`, 3], time: ['⏳', v => `+${v} giây trò tính giờ`, 40],
-  hint: ['✂️', v => `${v} lần bỏ đáp án sai mỗi bài`, 5], shield: ['🛡️', v => `Giữ chuỗi khi nghỉ 1 ngày (sức mạnh ${v})`, 5], shop: ['🏷️', v => `Giảm ${v}% giá cửa hàng`, 35], check: ['🎁', v => `+${v}% XP điểm danh`, 150], luck: ['🍀', v => `${v}% cơ hội rơi quà sau mỗi chặng`, 60], combo: ['🔥', v => `+${v} XP mỗi khi đúng liền 5 câu`, 15],
+  hint: ['✂️', v => `${v} lần bỏ đáp án sai mỗi bài`, 5], shield: ['🛡️', v => `Giữ chuỗi khi nghỉ quá 2 ngày (sức mạnh ${v})`, 5], shop: ['🏷️', v => `Giảm ${v}% giá cửa hàng`, 35], check: ['🎁', v => `+${v}% XP điểm danh`, 150], luck: ['🍀', v => `${v}% cơ hội rơi quà sau mỗi chặng`, 60], combo: ['🔥', v => `+${v} XP mỗi khi đúng liền 5 câu`, 15],
   heart: ['💬', v => `+${v} tim khi trò chuyện`, 3], rank: ['🏆', v => `Dễ lên hạng trò chơi hơn ${v}%`, 30], bond: ['💞', v => `Cún lên cấp nhanh hơn ${v}%`, 150], feed: ['🍲', v => `Cún lâu đói hơn ${v}%`, 150], quest: ['📜', v => `+${v} xương mỗi nhiệm vụ`, 15]
 };
 const MAXLV = 20, bondLv = b => Math.min(MAXLV, Math.floor(Math.sqrt(b / 6)) + 1), lvNeed = l => 6 * l * l, lvOf = id => bondLv(P.pet.dogs[id].b);

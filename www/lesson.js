@@ -44,10 +44,22 @@ function tapText(box, text) {
 }
 /* ---------- Màn làm bài ---------- */
 let playing = null;
-function play(list, { title, onEnd, retry = true }) {
-  const total = list.length; let i = 0, right = 0, scored = 0, dead = false, combo = 0, hints = blessN('hint'), c5 = 0, who = ''; if (typeof Snd !== 'undefined') Snd.quiet = false; const q = [...list];
+let KNOWN = new Set();
+function play(list, { title, onEnd, retry = true, adapt = false, boss = null, lives = 0 }) {
+  if (adapt) KNOWN = new Set(); const total = list.length, log = [], ad = adapt && P.set.ad !== 0; let hot = 0, cut = 0, t0 = 0, badP = {}, hp = lives; let i = 0, right = 0, scored = 0, dead = false, combo = 0, hints = blessN('hint'), c5 = 0, who = ''; if (typeof Snd !== 'undefined') Snd.quiet = false; const q = [...list];
   const root = el(`<div class="play"><header><button class="ib" aria-label="Thoát">${ico('x')}</button><div class="meter grow" role="progressbar" aria-label="${esc(title)}"><i style="width:0"></i></div><button class="ib hnt" data-h hidden aria-label="Bỏ bớt một đáp án sai"></button></header><div class="stage"></div><div class="foot"><div></div></div></div>`);
   $('#app').append(root); const stage = $('.stage', root), foot = $('.foot', root);
+  /* đấu trùm: thanh máu của trùm và tim của mình */
+  const bar = boss ? el(`<div class="bossb"><span class="bi_">${boss.ic}</span><div class="grow"><b>${boss.n}</b><div class="meter hpb"><i style="width:100%"></i></div></div><span class="hrt"></span></div>`) : null, hud = () => { $('.hpb i', bar).style.width = Math.max(0, 100 - right / total * 100) + '%'; $('.hrt', bar).textContent = '❤️'.repeat(Math.max(0, hp)) + '🤍'.repeat(lives - Math.max(0, hp)); }; if (bar) { root.classList.add('fight'); $('header', root).after(bar); hud(); }
+  const hit = ok => { log.push([cur, ok]); if (!bar) return; if (!ok && --hp < 0) q.length = i; hud(); const b = $('.bi_', bar); b.classList.remove('ouch', 'atk_'); void b.offsetWidth; b.classList.add(ok ? 'ouch' : 'atk_'); };
+  /* tự chỉnh tốc độ: đúng nhanh 3 câu liền thì bỏ bớt câu dễ, thay bằng câu khó hơn; vấp hai lần cùng một mẫu thì chèn bài nhắc */
+  const lim_ = e => 4500 + 330 * toks(`${e.q || ''} ${e.vi || ''} ${(e.opts || []).join(' ')}`).length + (e.say || (e.mode === 'dic' ? e.en : '') || '').length * 90 + (e.t === 'order' || e.t === 'write1' ? 6000 : e.t === 'type' ? 3500 : e.t === 'match' ? 6000 : 0);
+  const easy = e => !e.again && !e.rv && !e.hard && /^(mcq|match|order|type)$/.test(e.t) && !e.pass;
+  function tune(ex, ok) {
+    if (!ad || ex.again) return; if (!ok) { hot = 0; if (ex.wd) KNOWN.delete(ex.wd); const n = ex.pk && (badP[ex.pk] = (badP[ex.pk] || 0) + 1); if (n === 2 && PATID[ex.pk]) { const g = sent(ex.pk, trOf()); q.splice(i, 0, { ...patInfo(PATID[ex.pk], trOf()), kick: 'Cùng xem lại mẫu này' }, { ...sx.gap(g), hard: 1 }); } return; }
+    if (Date.now() - t0 > lim_(ex)) { hot = 0; return; } if (++hot < 3) return; hot = 0; const L_ = q.map((e, j) => [e, j]).filter(([e, j]) => j >= i && easy(e)).slice(0, 2); if (L_.length < 2 || cut + 2 > total * .4) return;
+    const src = L_.map(x => x[0]).find(e => e.sn && toks(e.sn.en).length <= 11 || e.wd && e.t !== 'type' && e.wd[5]), up = src && (src.sn ? { ...sx.tr(src.sn), pk: src.pk } : wordEx.gap(src.wd, src.k)); L_.reverse().forEach(([, j]) => q.splice(j, 1)); if (up) q.splice(L_[1][1], 0, { ...up, hard: 1 }); cut += 2; toast(up ? '⚡ Nhanh quá! Bỏ 2 câu dễ, thử một câu khó hơn.' : '⚡ Nhanh quá! Bỏ qua 2 câu dễ.'); sfx('item', 3);
+  }
   const quit = () => { dead = true; if (Voice.cur) Voice.cur.drop(); Voice.stop(); root.remove(); playing = null; };
   const leave = async () => { if (await ask('Thoát bài này? Phần đang làm sẽ không được lưu.', 'Thoát')) { quit(); render(); } };
   $('.ib', root).onclick = leave; playing = { leave }; if (typeof mood === 'function') mood(); let cur = null;
@@ -59,16 +71,18 @@ function play(list, { title, onEnd, retry = true }) {
   }
   function show_() {
     if (dead) return; if (Voice.cur) Voice.cur.drop(); Voice.stop(); $('.meter i', root).style.width = Math.min(100, i / q.length * 100) + '%';
-    if (i >= q.length) { quit(); P5 = c5; return onEnd(scored ? right / scored : 1); }
-    const ex = cur = q[i++]; hb.hidden = !(hints > 0 && ex.t === 'mcq'); hb.textContent = '✂️' + hints; foot.className = 'foot'; const fb = foot.firstElementChild; fb.innerHTML = ''; stage.innerHTML = '<div></div>'; stage.scrollTop = 0; let closed = false;
+    if (i >= q.length) { quit(); P5 = c5; return onEnd(scored ? right / scored : 1, log); }
+    const ex = cur = q[i++]; t0 = Date.now(); hb.hidden = !(hints > 0 && ex.t === 'mcq'); hb.textContent = '✂️' + hints; foot.className = 'foot'; const fb = foot.firstElementChild; fb.innerHTML = ''; stage.innerHTML = '<div></div>'; stage.scrollTop = 0; let closed = false;
     const ctl = {
       btn(label, fn, cls = '') { const b = el(`<button class="btn ${cls}">${label}</button>`); b.onclick = fn; fb.append(b); return b; },
-      clear() { fb.innerHTML = ''; }, next() { closed = true; next(); }, live: () => !dead && !closed,
+      clear() { fb.innerHTML = ''; }, next() { closed = true; next(); },
+      /** Đã biết từ này: bỏ các câu dễ về nó, cứ ba từ thì giữ một câu kiểm tra */
+      known(w) { KNOWN.add(w); let kept = KNOWN.size % 3 !== 1; for (let j = q.length - 1; j >= i; j--) if (q[j].t === 'match' && q[j].pairs.every(x => KNOWN.has(x))) q.splice(j, 1); else if (q[j].wd === w) { if (!kept) { kept = true; q[j] = { ...wordEx.gap(w, q[j].k), hard: 1 }; } else q.splice(j, 1); } closed = true; next(); }, ad, live: () => !dead && !closed,
       /** Báo kết quả. ok: đúng/sai; ans: đáp án; note: giải thích; free: không tính điểm */
       done(ok, { ans, note, free, k, hd } = {}) {
         if (closed || dead) return; closed = true;
         if (!free && ex.pk && !ex.again) gradePat(ex.pk, ok); if (!free && !ex.again) { const s = ex.sn || (ex.en && ex.vi && !ex.w ? ex : null); if (s) noteMiss(s, ok); }
-        if (!free) { if (!ex.again) { scored++; if (ok) right++; } if (k) grade(k, ok); if (!ok && retry && !ex.again) q.push({ ...ex, again: true }); }
+        if (!free) { if (!ex.again) { scored++; if (ok) right++; } if (k) grade(k, ok); hit(ok); if (!ok && retry && !ex.again) q.push({ ...ex, again: true }); tune(ex, ok); }
         if (!free) combo = ok ? combo + 1 : 0; const sy = ex.sayAns || ex.en || ex.full || (ex.t === 'mcq' && ex.say) || '';
         if (ok) { burst($('.opt.y,.mic,.slot', stage) || fb); $('.meter i', root).style.width = Math.min(100, i / q.length * 100) + '%'; }
         hb.hidden = true; sfx(ok ? 'ok' : 'no', combo); buzz(ok ? 'ok' : 'no'); who = favs()[(i + right) % favs().length]; if (ok && combo && combo % 5 === 0) c5++; react(ok, combo, who);
@@ -87,7 +101,7 @@ let P5 = 0;
 const EX = {
   card(b, { w }, c) {
     b.innerHTML = `<p class="kick">Từ mới</p><div class="card wc"><div class="w">${w[0]}</div><div class="ipa">${w[4]}</div><h2>${w[1]}</h2>${sndBtns}</div><button class="card" style="text-align:left;font-weight:400;font-family:inherit"><p style="font-size:18px">${w[2].replace(w[5] || '\0', m => `<b>${m}</b>`)} <span class="rb">${ico('snd')}</span></p>${w[3] ? `<p class="mut">${w[3]}</p>` : ''}</button>`;
-    bindSnd(b, w[0]); b.lastElementChild.onclick = () => Voice.say(w[2]); Voice.say(w[0]); c.btn('Đã nhớ', c.next);
+    bindSnd(b, w[0]); b.lastElementChild.onclick = () => Voice.say(w[2]); Voice.say(w[0]); c.btn('Đã nhớ', c.next); if (c.ad && c.known) c.btn('Tôi biết từ này rồi', () => c.known(w), 'txt');
   },
   info(b, { h, li, kick }, c) { b.innerHTML = `<p class="kick">${kick || 'Ngữ pháp'}</p><div class="card stack"><h2>${h}</h2><ul class="note">${li.map(x => `<li>${x}</li>`).join('')}</ul></div>`; c.btn('Vào luyện tập', c.next); },
   /* Trắc nghiệm: opts[0] là đáp án đúng */
@@ -217,10 +231,10 @@ BANK.forEach(b => b.w.forEach(w => { if (!VOCAB.some(x => x.w[0] === w[0])) VOCA
 const part = s => s.toLowerCase().split(/, /), clash = (a, b) => part(a[1]).some(x => part(b[1]).some(y => x === y || x.length > 2 && y.length > 2 && (x.includes(y) || y.includes(x))));
 const others = (w, f, n = 2) => { const out = [], me = VOCAB.find(x => x.w === w || x.w[0] === w[0]), near = me ? VOCAB.filter(x => x.tr === me.tr) : VOCAB; for (const x of shuf(near)) { const v = f(x.w); if (x.w[0] !== w[0] && !clash(x.w, w) && v !== f(w) && !out.includes(v) && !/^\W*$/.test(v)) out.push(v); if (out.length === n) break; } return out; };
 const wordEx = {
-  vi: (w, k) => ({ t: 'mcq', kick: 'Từ này nghĩa là gì?', q: w[0], opts: [w[1], ...others(w, x => x[1])], say: w[0], k }),
-  en: (w, k) => ({ t: 'mcq', kick: 'Tiếng Anh nói thế nào?', q: w[1], opts: [w[0], ...others(w, x => x[0])], sayAns: w[0], k }),
-  hear: (w, k) => ({ t: 'mcq', kick: 'Bạn nghe thấy từ nào?', big: 1, say: w[0], opts: [w[0], ...others(w, x => x[0])], note: `${w[4]} ${w[1]}`, k }),
-  gap: (w, k) => w[5] ? { t: 'type', kick: 'Điền từ còn thiếu', q: w[2].replace(new RegExp('\\b' + w[5].replace(/[-]/g, '\\-') + '\\b'), '___'), vi: w[3] || w[1], ans: w[5], full: w[2], k } : wordEx.en(w, k)
+  vi: (w, k) => ({ t: 'mcq', wd: w, kick: 'Từ này nghĩa là gì?', q: w[0], opts: [w[1], ...others(w, x => x[1])], say: w[0], k }),
+  en: (w, k) => ({ t: 'mcq', wd: w, kick: 'Tiếng Anh nói thế nào?', q: w[1], opts: [w[0], ...others(w, x => x[0])], sayAns: w[0], k }),
+  hear: (w, k) => ({ t: 'mcq', wd: w, kick: 'Bạn nghe thấy từ nào?', big: 1, say: w[0], opts: [w[0], ...others(w, x => x[0])], note: `${w[4]} ${w[1]}`, k }),
+  gap: (w, k) => w[5] ? { t: 'type', wd: w, kick: 'Điền từ còn thiếu', q: w[2].replace(new RegExp('\\b' + w[5].replace(/[-]/g, '\\-') + '\\b'), '___'), vi: w[3] || w[1], ans: w[5], full: w[2], k } : wordEx.en(w, k)
 };
 const STEPS = [
   ['Từ vựng', 'word', u => { const k = i => u.id + ':' + i, out = []; [[0, 1, 2, 3], [4, 5, 6, 7]].forEach(g => { g.forEach(i => out.push({ t: 'card', w: u.v[i] })); g.forEach((i, j) => out.push(wordEx[['vi', 'hear', 'en', 'vi'][j]](u.v[i]))); out.push({ t: 'match', pairs: g.map(i => u.v[i]) }); }); pick([0, 1, 2, 3, 4, 5, 6, 7], 3).forEach(i => out.push(wordEx.gap(u.v[i]))); return out; }],
@@ -230,21 +244,21 @@ const STEPS = [
   ['Nói, viết', 'pen', u => [...u.s.slice(0, 4).map(s => ({ t: 'speak', en: s[0], vi: s[1] })), ...pick(u.v.map(w => [w[2], w[3]]), 2).map(s => ({ t: 'write1', mode: 'tr', en: s[0], vi: s[1] })), { t: 'essay', w: u.w }]]
 ];
 function startStep(u, i) {
-  if (u.gen) { const l = GSTEP[i](u); if (l) return play([...l, ...extra_(i, u.lv, 2, i ? null : u.w)], { title: STEPS[i][0], onEnd: acc => finish(u, i, acc) }); u.d = chat(u.tr); }
+  if (u.gen) { const l = GSTEP[i](u); if (l) return play([...l, ...extra_(i, u.lv, 2, i ? null : u.w)], { title: STEPS[i][0], adapt: true, onEnd: acc => finish(u, i, acc) }); u.d = chat(u.tr); }
   if (i === 3) return talk(u);
-  play([...STEPS[i][2](u), ...extra_(i, u.lv, 3, i ? null : u.v), ...mix(2, trOf())], { title: STEPS[i][0], onEnd: acc => finish(u, i, acc) });
+  play([...STEPS[i][2](u), ...extra_(i, u.lv, 3, i ? null : u.v), ...mix(2, trOf())], { title: STEPS[i][0], adapt: true, onEnd: acc => finish(u, i, acc) });
 }
 function finish(u, i, acc) {
   const st = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, d = P.done[u.id] = P.done[u.id] || [0, 0, 0, 0, 0], first = !d[i]; d[i] = Math.max(d[i], st);
-  if (i === 0) (u.ks || u.v.map((_, j) => u.id + ':' + j)).forEach(learn);
+  if (i === 0) (u.ks || u.v.map((_, j) => u.id + ':' + j)).forEach(k => { learn(k); if (KNOWN.has(word(k)) && P.srs[k][0] < 3) P.srs[k] = [3, day() + BOX[3]]; });
   if (i === 3) { quest(); P.q.npc++; if (first) P.n.npc++; }
-  const cb = i === 3 ? 0 : Math.round(P5 * bless('combo')), xp0 = (first ? 20 : 10) + st * 3, bo = P.pet.bst > 0 ? 2 : 1, xp = (xpUp(xp0) + cb) * bo, xb = blessN('bone'), bone = (first ? 4 : 1) * st + xb, rw = [...gain(xp, bone), ...blessAfter()], nx = d.findIndex(x => !x); if (first && nx < 0) { rw.unshift(['🎁', `Rương quà xong bài: ${gift(2).join(', ')}`]); save(); }
+  const cb = i === 3 ? 0 : Math.round(P5 * bless('combo')), xp0 = (first ? 20 : 10) + st * 3, bo = P.pet.bst > 0 ? 2 : 1, xp = (xpUp(xp0) + cb) * bo, xb = blessN('bone'), bone = (first ? 4 : 1) * st + xb, rw = [...gain(xp, bone), ...blessAfter(), ...Plan.tick('step')], nx = d.findIndex(x => !x); if (first && nx < 0) { rw.unshift(['🎁', `Rương quà xong bài: ${gift(2).join(', ')}`]); save(); }
   if (bo > 1) { P.pet.bst--; rw.push(['⚡', `Nhân đôi XP, còn ${P.pet.bst} chặng`]); }
   if (xp > xp0 || xb) rw.push(['🌟', `Cún chúc phúc: ${[xp / bo > xp0 ? `+${Math.round(xp / bo - xp0)} XP` : '', xb ? `+${xb} xương` : ''].filter(Boolean).join(', ')}`]); save();
   endScreen({ h: st === 3 ? 'Xuất sắc!' : st === 2 ? 'Làm tốt lắm!' : 'Xong rồi!', sub: `${u.vi}: ${STEPS[i][0].toLowerCase()}`, st, xp, bone, rw, next: nx >= 0 ? [`Tiếp: ${STEPS[nx][0]}`, () => startStep(u, nx)] : (() => { const n = nextStep(); return n ? [`Bài mới: ${n[0].vi}`, () => startStep(...n)] : null; })() });
 }
 /** Màn tổng kết: hiện dần từng phần, nút bấm chỉ xuất hiện sau cùng để không bấm nhầm */
-function endScreen({ h, sub, st, head = '', xp, bone, rw = [], next, again, big, rank, good = true }) {
+function endScreen({ h, sub, st, head = '', xp, bone, rw = [], next, again, againT = 'Chơi lại', big, rank, good = true }) {
   const root = el(`<div class="play endv"><div class="rays${good ? '' : ' dim_'}"></div><div class="stage"><div class="c" style="align-content:center">${trio(st === 1 || !good ? 'hi' : 'yay', 'ep')}${st ? `<div class="sts" aria-label="${st} trên 3 sao">${[0, 1, 2].map(i => `<span class="${i < st ? 'on' : ''}">⭐</span>`).join('')}</div>` : ''}${rank ? `<div class="row rkr"><span class="rk rk${rank}" aria-label="Hạng ${rank}">${rank}</span><div><span class="num_">0</span><div class="mut">${big[1]}</div></div></div>` : ''}${head}<h1>${h}</h1><p class="mut">${sub}</p><div class="row ern"><span class="stat">${coinI()} +<span data-x>0</span> XP</span><span class="stat">🦴 +${bone}</span></div><div class="stack rws">${rw.map(r => `<div class="card row"><span style="font-size:26px">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div></div><div class="foot"><div></div></div></div>`);
   const f = $('.foot div', root), live = () => root.isConnected, at = (ms, fn) => setTimeout(() => { if (live()) fn(); }, T_(ms)), roll = (e, to, ms) => { if (!T_(1) || to < 1) { e.textContent = to; return; } const t0 = performance.now(); let was = -1; const go = t => { if (!live()) return; const v = Math.round(to * Math.min(1, (t - t0) / ms)); if (v !== was) { e.textContent = v; was = v; if (v % Math.ceil(to / 14) === 0) sfx('count'); } if (v < to) requestAnimationFrame(go); }; requestAnimationFrame(go); };
   const quit = fn => { root.remove(); playing = null; fn(); }, add = (t, fn, c = '') => { const b = el(`<button class="btn ${c}">${t}</button>`); b.onclick = () => { sfx('tap'); quit(fn); }; f.append(b); };
@@ -252,7 +266,7 @@ function endScreen({ h, sub, st, head = '', xp, bone, rw = [], next, again, big,
   let t = 150; at(t, () => { if (!rank) { sfx(good ? 'win' : 'over'); } buzz('big'); favs().forEach((id, k) => setTimeout(() => dogSnd(good && st !== 1 ? ['howl', 'love', 'arf'][k] : 'aww', id), T_(k * 420))); $$('.trio .pup', root).forEach(p => burst(p, 14)); });
   if (st) $$('.sts .on', root).forEach((e, i) => at(t += 330, () => { e.classList.add('go'); sfx('item', i); burst(e, 9); })); if (rank) { at(t += 250, () => roll($('.num_', root), big[0], 750)); at(t += 1000, () => { $('.rk', root).classList.add('go'); sfx('stamp'); buzz('big'); burst($('.rk', root), 18); }); }
   at(t += 450, () => { $('.ern', root).classList.add('go'); sfx('coin'); roll($('[data-x]', root), xp, 600); }); $$('.rws>*', root).forEach((e, i) => at(t += 380, () => { e.classList.add('go'); sfx(/🎁|🏆/.test(e.textContent) ? 'chest' : 'item', i + 2); burst(e, 8); e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }));
-  at(t += 700, () => { mood(); if (next) add(...next); if (again) add('Chơi lại', again, next ? 'alt' : ''); add('Về trang chính', render, next || again ? 'alt' : ''); f.classList.add('late'); setTimeout(() => { ready = true; f.classList.remove('late'); }, T_(450)); });
+  at(t += 700, () => { mood(); if (next) add(...next); if (again) add(againT, again, next ? 'alt' : ''); add('Về trang chính', render, next || again ? 'alt' : ''); f.classList.add('late'); setTimeout(() => { ready = true; f.classList.remove('late'); }, T_(450)); });
 }
 /* ---------- Đối đáp với NPC ---------- */
 function talk(u, free) {
@@ -269,7 +283,7 @@ function talk(u, free) {
     $('.bub', x).onclick = () => { $('.mut', x).hidden = false; Voice.say(t[0], false, pit, sx); down(); }; { const at = i; Voice.say(t[0].replace(/^\.\.\. /, ''), false, pit, sx).then(() => { if (!dead && at === i && hide && P.mic && listen && !Voice.cur) listen(); }); } reply();
     if (!i) put('<p class="sm mut c">Chạm vào lời thoại để nghe lại và xem nghĩa.</p>');
   }
-  function good(text) { burst(put(`<div class="bub me">${esc(text)}</div>`), 9); sfx('ok', mood_n = Math.min(6, mood_n + 1)); buzz('ok'); f.innerHTML = ''; const go = () => { if (dead) return; i++; if (i < d.t.length) npc(); else { quit(); const acc = Math.max(0, 1 - miss / d.t.length * .6); if (u.once) { quest(); P.q.npc++; P.n.npc++; const rw = gain(12, 3); endScreen({ h: 'Nói chuyện vui đấy!', sub: `${d.n} đã chào tạm biệt bạn`, st: acc >= .9 ? 3 : acc >= .7 ? 2 : 1, xp: 12, bone: 3, rw, next: ['Gặp người khác', meet] }); } else finish(u, 3, acc); } }; if (hide) setTimeout(go, 500); else Voice.say(text).then(() => setTimeout(go, 250)); }
+  function good(text) { burst(put(`<div class="bub me">${esc(text)}</div>`), 9); sfx('ok', mood_n = Math.min(6, mood_n + 1)); buzz('ok'); f.innerHTML = ''; const go = () => { if (dead) return; i++; if (i < d.t.length) npc(); else { quit(); const acc = Math.max(0, 1 - miss / d.t.length * .6); if (u.end) return u.end(acc); if (u.once) { quest(); P.q.npc++; P.n.npc++; const rw = gain(12, 3); endScreen({ h: 'Nói chuyện vui đấy!', sub: `${d.n} đã chào tạm biệt bạn`, st: acc >= .9 ? 3 : acc >= .7 ? 2 : 1, xp: 12, bone: 3, rw, next: ['Gặp người khác', meet] }); } else finish(u, 3, acc); } }; if (hide) setTimeout(go, 500); else Voice.say(text).then(() => setTimeout(go, 250)); }
   function bad(text, why) { miss++; mood_n = 0; sfx('no'); buzz('no'); hearts = Math.max(1, hearts - 1); face(); put(`<div class="bub me x">${esc(text)}</div>`); put(`<div class="card sm"><b>Gợi ý:</b> ${why}</div>`); reply(); }
   function judge(alts) {
     const t = d.t[i]; let best = [0]; for (const a of alts) { t[2].forEach(g => { const s = align(g, a).score; if (s > best[0]) best = [s, 1, g, '', a]; }); t[3].forEach(g => { const s = align(g[0], a).score; if (s > best[0] + .02) best = [s, 0, g[0], g[1], a]; }); }

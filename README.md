@@ -59,3 +59,10 @@ Nhạc nền nằm ở `www/music/`, tạo bằng `python3 scripts/make_music.py
 - 16 dạng luyện riêng, cũng được trộn vào các chặng của bài học.
 - Nội dung nằm trong `content/kho/*.txt`. Sửa xong chạy `python3 scripts/build_content.py` rồi `python3 scripts/release.py`.
 - Kiểm tra: `python3 scripts/exam_test.py`.
+
+## Học nhanh và có truyện (từ 2.5.0)
+
+- `www/plan.js`: đấu trùm để vượt cụm 5 bài, kế hoạch 5, 15 hoặc 40 phút mỗi ngày, nước rút 14 và 30 ngày.
+- `www/saga.js`: truyện dài kỳ. Nội dung ở `content/truyen/*.txt`, mỗi tệp là một chương. Ký hiệu đầu dòng: `!` câu đáng nhớ, `?` câu hỏi, `/` xếp câu, `^` nói, `>` và `-` lựa chọn, `@khóa=giá trị` là câu chỉ hiện theo lựa chọn, `%%` nhiệm vụ đóng vai.
+- Tự chỉnh tốc độ nằm trong hàm `play` của `www/lesson.js`.
+- Kiểm tra: `python3 scripts/quest_test.py`.

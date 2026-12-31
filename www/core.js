@@ -73,25 +73,27 @@ const Auth = {
 /* ---------- Tiến độ ---------- */
 const day = (t = new Date()) => Math.floor((t.getTime() - t.getTimezoneOffset() * 60000) / 864e5);
 const BOX = [1, 2, 4, 8, 16, 35, 70]; // số ngày chờ ở mỗi hộp ôn tập
-const fresh = () => ({ v: 1, lv: '', tr: 'gt', goal: 40, xp: 0, bone: 0, st: 0, best: 0, last: 0, hist: {}, q: {}, done: {}, srs: {}, ps: {}, miss: [], seen: [], own: [], wear: '', n: { npc: 0, spoke: 0, games: 0 }, bd: [], rate: 1, mic: 1, bk: 0, theme: 'auto', hi: {}, spent: 0, set: { mus: .35, sfx: .7, voi: 1, vib: 1, lm: 0, track: 'rand', trackH: 'rand', va: '', vf: '', vm: '' }, pet: null, frz: 0, ck: null, mo: 0, unl: {}, ex: [] });
+const fresh = () => ({ v: 1, lv: '', tr: 'gt', goal: 60, xp: 0, bone: 0, st: 0, best: 0, last: 0, hist: {}, q: {}, done: {}, srs: {}, ps: {}, miss: [], seen: [], own: [], wear: '', n: { npc: 0, spoke: 0, games: 0, boss: 0 }, bd: [], rate: 1, mic: 1, bk: 0, theme: 'auto', hi: {}, spent: 0, set: { mus: .35, sfx: .7, voi: 1, vib: 1, lm: 0, ad: 1, sau: 1, svi: 1, track: 'rand', trackH: 'rand', va: '', vf: '', vm: '' }, pet: null, frz: 0, ck: null, mo: 0, unl: {}, ex: [], dk: {}, sg: null, sp: null, pl: null });
 let U = null, P = null;
 const save = () => { if (U) KV.set('d.' + U, P); };
+/** Nghỉ 1–2 ngày thì chuỗi vẫn giữ. Nghỉ lâu hơn: khiên giữ hộ, hết khiên thì chuỗi giảm một nửa chứ không về 0 */
+function rest() { const d = day(), gap = P.last ? d - P.last : 0; if (gap <= 1 || !P.st) return; if (gap > 3) { if (blessN('shield') && P.frz <= d - Math.max(2, 8 - blessN('shield'))) P.frz = d; else if (P.pet.frz > 0) P.pet.frz--; else P.st = Math.floor(P.st / 2); } P.last = d - 1; }
 function open_(u) { U = u; P = Object.assign(fresh(), KV.get('d.' + u, {})); P.set = { ...fresh().set, ...P.set }; P.pet = cleanPet(P.pet, P); const d = day();
-  if (P.last === d - 2 && blessN('shield') && P.frz <= d - Math.max(2, 8 - blessN('shield'))) { P.frz = d; P.last = d - 1; } if (P.last === d - 2 && P.pet.frz > 0) { P.pet.frz--; P.last = d - 1; } if (P.last && P.last < d - 1) P.st = 0; for (const k in P.hist) if (k < d - 60) delete P.hist[k]; save(); }
+  if (P.goal === 40 || P.goal === 80) P.goal = 60; rest(); for (const k in P.hist) if (k < d - 60) delete P.hist[k]; save(); }
 const today = () => P.hist[day()] || 0;
 const quest = k => { const d = day(); if (P.q.d !== d) P.q = { d, rev: 0, npc: 0, fed: 0, paid: {} }; return k ? P.q[k] : P.q; };
 /** Cộng XP, cập nhật chuỗi ngày. Trả về các phần thưởng mới. */
 function gain(xp, bone) {
   const d = day(), out = [], before = today();
   P.xp += xp; P.bone += bone; P.hist[d] = before + xp;
-  if (xp && P.last !== d) { P.st = P.last === d - 1 ? P.st + 1 : 1; P.last = d; P.best = Math.max(P.best, P.st); out.push(['🔥', `Chuỗi ${P.st} ngày`]); if (typeof gift === 'function') out.push(['🎁', `Quà mỗi ngày cho cún: ${gift(1)[0]}`]); if (P.st % 7 === 0) { const x = P.st % 30 === 0 ? 300 : 100; P.xp += x; out.push(['🏆', `Học ${P.st} ngày liền: thưởng ${x} XP`]); } else if (P.st % 30 === 0) { P.xp += 300; out.push(['🏆', `Học ${P.st} ngày liền: thưởng 300 XP`]); } }
+  if (xp && P.last !== d) { rest(); P.st = P.last === d - 1 ? P.st + 1 : 1; P.last = d; P.best = Math.max(P.best, P.st); out.push(['🔥', `Chuỗi ${P.st} ngày`]); if (typeof gift === 'function') out.push(['🎁', `Quà mỗi ngày cho cún: ${gift(1)[0]}`]); if (P.st % 7 === 0) { const x = P.st % 30 === 0 ? 300 : 100; P.xp += x; out.push(['🏆', `Học ${P.st} ngày liền: thưởng ${x} XP`]); } else if (P.st % 30 === 0) { P.xp += 300; out.push(['🏆', `Học ${P.st} ngày liền: thưởng 300 XP`]); } }
   const q = quest();
   for (const [k, ok, t] of QUESTS()) if (ok && !q.paid[k]) { q.paid[k] = 1; const n = 10 + blessN('quest'); P.bone += n; out.push(['🦴', `${t}: +${n} xương`]); }
   const s = stats(); for (const b of BADGES) if (!P.bd.includes(b[0]) && b[4](s)) { P.bd.push(b[0]); out.push([b[1], `Huy hiệu mới: ${b[2]}`]); }
   save(); if (typeof Cloud !== 'undefined') Cloud.soon(); return out;
 }
 const QUESTS = () => [['xp', today() >= P.goal, `Đạt ${P.goal} XP`, Math.min(today(), P.goal), P.goal], ['rev', quest('rev') >= 10, 'Ôn 10 từ', Math.min(quest('rev'), 10), 10], ['npc', quest('npc') >= 1, 'Trò chuyện 1 lần', Math.min(quest('npc'), 1), 1], ['fed', !!quest('fed'), 'Cho cún ăn', quest('fed') ? 1 : 0, 1]];
-const stats = () => { const d = Object.values(P.done); return { steps: d.reduce((a, x) => a + x.filter(Boolean).length, 0), units: d.filter(x => x.filter(Boolean).length === 5).length, best: P.best, words: Object.keys(P.srs).length, npc: P.n.npc, spoke: P.n.spoke, games: P.n.games }; };
+const stats = () => { const d = Object.values(P.done); return { steps: d.reduce((a, x) => a + x.filter(Boolean).length, 0), units: d.filter(x => x.filter(Boolean).length === 5).length, best: P.best, words: Object.keys(P.srs).length, npc: P.n.npc, spoke: P.n.spoke, games: P.n.games, boss: P.n.boss || 0, saga: P.sg ? P.sg.e : 0 }; };
 /* Lặp lại ngắt quãng: đúng thì lên hộp, sai thì về hộp 0 */
 const unit = id => UNITS.find(u => u.id === id);
 const word = k => { if (k.startsWith('b:')) return Object.prototype.hasOwnProperty.call(BW, k.slice(2)) ? BW[k.slice(2)] : undefined; const [id, i] = k.split(':'), u = unit(id); return u && u.v[i]; };

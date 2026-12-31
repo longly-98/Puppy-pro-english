@@ -1,0 +1,100 @@
+## 📧 | Vượt qua vòng phỏng vấn IT | Giới thiệu bản thân, nói về kinh nghiệm, hỏi lại khi chưa rõ
+# Email lúc nửa đêm | 🌃 | Hà Nội, 23 giờ 47
+! I'm looking forward to our call. | Tôi rất mong tới cuộc gọi của chúng ta.
+! Something is wrong here. | Có gì đó không ổn ở đây.
+! I almost missed this email. | Tôi suýt bỏ lỡ email này.
+N: It is almost midnight in Hanoi. Minh is still at his desk. | Hà Nội gần nửa đêm. Minh vẫn ngồi ở bàn làm việc.
+N: He is a software developer, and he is looking for a new job. | Anh là lập trình viên và đang tìm việc mới.
+MI: One more email, and then I'll go to bed. | Đọc một email nữa thôi rồi mình đi ngủ.
+N: The email is from Brightpaw, a company in Seattle. | Email đến từ Brightpaw, một công ty ở Seattle.
+AV: Dear Minh, we make smart collars that help people find their lost dogs. | Chào Minh, chúng tôi làm vòng cổ thông minh giúp mọi người tìm chó lạc.
+AV: We liked your work. Can we talk tomorrow at eight? I'm looking forward to our call. | Chúng tôi thích những gì bạn làm. Tám giờ mai mình nói chuyện được không? Tôi rất mong tới cuộc gọi.
+? What does Brightpaw make? | Collars that help find dogs | Food for sick dogs | Phones for children
+MI: Tomorrow at eight? I almost missed this email! | Tám giờ mai á? Suýt nữa mình bỏ lỡ email này!
+/ I have an interview tomorrow morning. | Sáng mai tôi có một buổi phỏng vấn.
+N: Then his phone makes a sound. There is a second email. | Rồi điện thoại kêu một tiếng. Có email thứ hai.
+N: It has no name on it. | Trên đó không có tên người gửi.
+SA: Take the job, Minh. They need someone who reads code carefully. | Nhận việc đi, Minh. Họ cần một người đọc code thật kỹ.
+SA: Something is wrong here. Please don't answer this email. | Có gì đó không ổn ở đây. Xin đừng trả lời email này.
+? What is strange about the second email? | It doesn't say who sent it | It is written in Vietnamese | It offers him more money
+MI: Who are you? And how do you know my name? | Bạn là ai? Sao bạn biết tên tôi?
+# Câu hỏi của Ava | 💻 | Cuộc gọi video, 8 giờ sáng
+! Could you say that again, please? | Bạn nói lại được không?
+! I've been a developer for four years. | Tôi làm lập trình viên được bốn năm rồi.
+! I like solving difficult problems. | Tôi thích giải quyết những vấn đề khó.
+N: At eight o'clock, a woman with short hair appears on the screen. | Tám giờ, một người phụ nữ tóc ngắn hiện trên màn hình.
+AV: Good morning, Minh. I'm Ava Collins. I run the tech team at Brightpaw. | Chào Minh. Tôi là Ava Collins. Tôi phụ trách nhóm kỹ thuật ở Brightpaw.
+MI: Nice to meet you, Ava. Thanks for calling so late on your side. | Rất vui được gặp chị, Ava. Cảm ơn chị đã gọi dù bên đó đã muộn.
+AV: No problem. So, what do you enjoy most about your work? | Không sao. Vậy bạn thích điều gì nhất trong công việc?
+/ I like solving difficult problems. | Tôi thích giải quyết những vấn đề khó.
+AV: Good, because we have plenty of those. How do you handle a bug in production? | Tốt, vì chúng tôi có nhiều lắm. Bạn xử lý lỗi trên hệ thống thật thế nào?
+MI: Sorry, the sound was bad. Could you say that again, please? | Xin lỗi, tiếng hơi kém. Chị nói lại được không ạ?
+AV: Sure. What do you do when something breaks and real users have a problem? | Được chứ. Bạn làm gì khi có thứ bị hỏng và người dùng thật gặp sự cố?
+MI: First, I stop the damage. Then I look for the cause. After that, I write down what we learned. | Đầu tiên tôi chặn thiệt hại. Rồi tôi tìm nguyên nhân. Sau đó tôi ghi lại bài học.
+? What does Minh do first when something breaks? | He stops the damage | He writes a report | He calls the users
+N: Ava smiles. Then she looks away for a second. | Ava mỉm cười. Rồi chị nhìn đi chỗ khác một giây.
+AV: One last thing. Has anyone else from Brightpaw contacted you? | Một điều cuối. Có ai khác ở Brightpaw liên lạc với bạn không?
+> mail | Bạn có kể về email lạ không?
+- tell | Yes. I got a strange email last night. | Có. Tối qua tôi nhận được một email lạ.
+- hide | No, only you. | Không, chỉ có chị thôi.
+@mail=tell AV: Thank you for telling me. Please keep it between us. | Cảm ơn bạn đã nói. Xin hãy giữ kín giữa hai chúng ta.
+@mail=tell N: Her face is serious now. She writes something down. | Mặt chị trở nên nghiêm túc. Chị ghi lại điều gì đó.
+@mail=hide AV: I see. Well, if anyone does, please let me know. | Tôi hiểu. Nếu có ai liên lạc, hãy báo cho tôi nhé.
+@mail=hide N: Minh feels bad. Did she already know the answer? | Minh thấy áy náy. Có phải chị ấy đã biết câu trả lời rồi không?
+? What does Ava want to know? | If another person contacted Minh | If Minh can move to Seattle | If Minh has a dog
+AV: Your next interview is in ten minutes. It's a live coding test. Good luck! | Buổi tiếp theo của bạn là sau mười phút nữa. Thi viết code trực tiếp. Chúc may mắn!
+# Dòng code số 212 | ⌨️ | Bài thi trực tiếp với Leo
+! Take your time. | Cứ từ từ nhé.
+! Let me walk you through my idea. | Để tôi giải thích ý tưởng của mình từng bước.
+! That line doesn't look right. | Dòng đó trông không đúng.
+LE: Hey, Minh! I'm Leo. Don't worry, I don't bite. The dog does, though. | Chào Minh! Mình là Leo. Đừng lo, mình không cắn đâu. Con chó thì có đấy.
+BI: Woof! | Gâu!
+LE: That's Biscuit, the real boss of this office. | Đó là Biscuit, sếp thật sự của văn phòng này.
+LE: Here is some old code. It cleans up our database every night. Tell me what you see. Take your time. | Đây là một đoạn code cũ. Nó dọn cơ sở dữ liệu mỗi đêm. Nói xem bạn thấy gì. Cứ từ từ nhé.
+MI: Okay. Let me walk you through my idea. This part finds old records. | Được. Để tôi giải thích từng bước. Phần này tìm các bản ghi cũ.
+MI: This part deletes them after thirty days. That makes sense. | Phần này xóa chúng sau ba mươi ngày. Hợp lý.
+? What does the code do every night? | It removes old records | It sends emails to users | It counts the dogs
+N: Then Minh stops at line 212. | Rồi Minh dừng lại ở dòng 212.
+/ That line doesn't look right. | Dòng đó trông không đúng.
+MI: It can delete everything, not only old records. All it needs is one small change. | Nó có thể xóa hết, không chỉ bản ghi cũ. Chỉ cần đổi một chỗ nhỏ thôi.
+LE: Wow. Three people looked at this code last month. You're the first one who saw that. | Chà. Tháng trước ba người đã xem đoạn code này. Bạn là người đầu tiên thấy điều đó.
+MI: Who wrote it? | Ai viết nó vậy?
+LE: A guy named Sam Ortiz. He left in June. Nobody talks about it. | Một anh tên Sam Ortiz. Anh ấy nghỉ hồi tháng Sáu. Không ai nhắc tới chuyện đó.
+? What do we learn about Sam Ortiz? | He doesn't work there anymore | He is Leo's brother | He started the company
+N: Behind Leo, a man in a dark suit is standing at the door. He is listening. | Phía sau Leo, một người đàn ông mặc com lê sẫm màu đứng ở cửa. Ông ta đang nghe.
+# Mảnh giấy trong vòng cổ | ✈️ | Sân bay Seattle
+! I'm here to pick you up. | Tôi đến đây để đón bạn.
+! How was your flight? | Chuyến bay của bạn thế nào?
+! It feels like a dream. | Cảm giác như một giấc mơ.
+N: Minh gets the job. Three weeks later, he lands in Seattle. | Minh được nhận. Ba tuần sau, anh đáp xuống Seattle.
+N: It is raining, and he is very tired. | Trời đang mưa và anh rất mệt.
+LE: Minh! Over here! I'm here to pick you up. How was your flight? | Minh! Bên này! Mình đến đón bạn. Chuyến bay thế nào?
+MI: It was long, but I'm okay. I still can't believe it. It feels like a dream. | Dài, nhưng tôi ổn. Tôi vẫn chưa tin được. Cứ như mơ vậy.
+? Why is Leo at the airport? | To meet Minh | To fly to Hanoi | To find a lost dog
+BI: Woof! Woof! | Gâu! Gâu!
+LE: Biscuit already likes you. That never happens! | Biscuit thích bạn rồi kìa. Chưa bao giờ có chuyện đó!
+^ Hi, Biscuit. It's nice to finally meet you. | Chào Biscuit. Rất vui vì cuối cùng cũng gặp mày.
+N: Minh kneels down. Something is hidden under the dog's collar. | Minh quỳ xuống. Có gì đó giấu dưới vòng cổ của con chó.
+N: It is a small piece of paper, folded many times. | Đó là một mẩu giấy nhỏ, gấp nhiều lần.
+LE: I'll go and get the car. Wait here with Biscuit, all right? | Mình đi lấy xe. Bạn đợi ở đây với Biscuit nhé?
+/ Don't worry, I'm not going anywhere. | Đừng lo, tôi không đi đâu cả.
+N: Minh opens the paper. There are only seven words on it. | Minh mở tờ giấy. Trên đó chỉ có bảy chữ.
+SA: Watch the clean-up job. Trust the dog. | Hãy để mắt tới chương trình dọn dẹp. Hãy tin con chó.
+? Where was the paper? | Under Biscuit's collar | In Leo's car | In Minh's bag
+%% Ava Collins | 👩‍💼 | Nhiệm vụ: phỏng vấn thật. Ava gọi lại để chốt. Hãy trả lời như một ứng viên chuyên nghiệp. | office
+Hi, Minh. Could you start by telling me about yourself? | Chào Minh. Bạn giới thiệu về mình trước nhé?
++ Sure. I'm a developer from Hanoi, and I've worked on web apps for four years.
+- Sure. I'm developer since four years. | Dùng: I've been a developer for four years.
+- Sure. I don't have anything special to say. | Hãy nói nghề, số năm kinh nghiệm và thế mạnh của bạn.
+Tell me about a problem you solved recently. | Kể tôi nghe một vấn đề bạn mới giải quyết gần đây.
++ Our site was slow, so I found the problem and made it three times faster.
+- Our site was slow, but I didn't care. | Hãy nêu việc bạn làm và kết quả đạt được.
+- I solve a problem yesterday and it is good. | Việc đã xong thì dùng quá khứ: I solved a problem yesterday.
+Why do you want to work at Brightpaw? | Vì sao bạn muốn làm ở Brightpaw?
++ I love dogs, and I want to build something that really helps people.
+- Because I need money very much. | Lý do nên gắn với sản phẩm hoặc công việc của họ.
+- I want work here because is big company. | Thiếu to và chủ ngữ: I want to work here because it's a big company.
+Do you have any questions for me? | Bạn có câu hỏi nào cho tôi không?
++ Yes. What would my first month look like?
+- No, I'm good. When do I get paid? | Nên hỏi ít nhất một câu về công việc hoặc nhóm trước.
+- Yes. How old are you? | Hỏi tuổi trong công việc là bất lịch sự ở Mỹ.

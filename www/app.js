@@ -56,12 +56,12 @@ function goals(lv) {
   }; draw();
 }
 /* ---------- Khung chính ---------- */
-const TABS = [['home', 'Học', 'home'], ['rev', 'Ôn, thi', 'rep'], ['pet', 'Nhà cún', 'paw'], ['game', 'Chơi', 'game'], ['npc', 'Trò chuyện', 'chat']];
+const TABS = [['home', 'Học', 'home'], ['rev', 'Ôn, thi', 'rep'], ['pet', 'Nhà cún', 'paw'], ['game', 'Chơi', 'game']];
 function start() { tab = 'home'; if (!P.lv) return onboard(); render(); setTimeout(() => { if (P && !playing && tab === 'home' && !$('#layer').firstChild && ckNow().can && stats().steps) checkin(); }, T_(900)); setTimeout(() => { if (P && !playing && !Voice.ok() && !start.told) { start.told = 1; voiceHelp(); } }, 4000); }
 function render() {
   if (!P) return auth(); setTheme(); const n = due().length;
   app.innerHTML = `<main class="wrap stack l v-${tab}"></main><nav class="tabs"><div>${TABS.map(t => `<button data-tab="${t[0]}"${t[0] === tab ? ' aria-current="page"' : ''}>${ico(t[2])}${t[1]}${t[0] === 'rev' && n ? `<span class="dot">${n > 99 ? '99+' : n}</span>` : t[0] === 'pet' && feel(P.pet.act) === 'hungry' ? '<span class="dot">!</span>' : ''}</button>`).join('')}</div></nav>`;
-  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; sfx('tap'); buzz(); render(); scrollTo(0, 0); }); VIEW[tab]($('main')); mood();
+  $$('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; sfx('tap'); buzz(); render(); scrollTo(0, 0); }); VIEW[tab]($('main')); mood(); if (upd && tab === 'home') setTimeout(updPop, T_(500));
 }
 const nextStep = () => { const u = road(trOf(), 1).next[0], d = P.done[u.id] || []; return [u, [0, 1, 2, 3, 4].findIndex(x => !d[x])]; };
 const VIEW = {
@@ -97,12 +97,6 @@ const VIEW = {
   game(m) {
     m.innerHTML = `<h1>Chơi</h1><p class="mut">Từ trong trò chơi lấy từ mức bạn đang học và những từ đã gặp.</p><div class="card">${GAMES.map((g, i) => `<button class="li gm" data-i="${i}"><span class="em" style="font-size:30px">${g.ic}</span><span class="grow"><b class="hd" style="font-size:18px">${g.n}</b><br><span class="mut sm">${g.d}</span></span>${P.hi[g.id] ? `<span class="stat">${P.hi[g.id]}</span>` : ico('go')}</button>`).join('')}</div>`;
     $$('[data-i]', m).forEach(b => b.onclick = () => GAMES[b.dataset.i].run());
-  },
-  npc(m) {
-    const grp = [...LV.map(l => [`${LEVELS[l].n} (${l})`, UNITS.filter(u => u.lv === l && /^[ab]\d/.test(u.id))]), ...TRACKS.slice(1).map(t => [t.n, UNITS.filter(u => t.p.test(u.id))])];
-    const first = P.tr === 'gt' ? LV.indexOf(P.lv) : LV.length + TRACKS.findIndex(t => t.id === P.tr) - 1; grp.unshift(...grp.splice(first, 1));
-    m.innerHTML = `<h1>Trò chuyện</h1><p class="mut">Mỗi nhân vật có một tình huống riêng. Trả lời khéo thì họ quý bạn hơn. Muốn thử sức thì bật “Tự nói”.</p><button class="btn" data-rnd>${ico('chat')}Gặp một người mới</button>${grp.map(g => `<section class="stack"><h2>${g[0]}</h2><div class="card">${g[1].map(u => `<button class="li" data-u="${u.id}"><span style="font-size:34px;line-height:1">${u.d.e}</span><span class="grow"><b>${u.d.n}</b>${(P.done[u.id] || [])[3] ? ' ❤️' : ''}<br><span class="mut sm">${u.d.c}</span></span></button>`).join('')}</div></section>`).join('')}`;
-    $('[data-rnd]', m).onclick = meet; $$('[data-u]', m).forEach(b => b.onclick = () => talk(unit(b.dataset.u), (P.done[b.dataset.u] || [])[3] > 0));
   },
   me(m) {
     const s = stats(), d0 = day(), mx = Math.max(P.goal, ...[0, 1, 2, 3, 4, 5, 6].map(i => P.hist[d0 - i] || 0)), nm = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], wd = new Date().getDay();
@@ -168,7 +162,8 @@ async function applyUpdate(m, step) {
   save(); Nat.post({ c: 'upBegin' }); for (const [name, text] of got) Nat.post({ c: 'upFile', name, text }); Nat.post({ c: 'upCommit', v: m.v });
 }
 function updateSheet(look) {
-  sheet(`<h2>Cập nhật app</h2><p data-m>Đang dùng bản ${VER.name}.</p><div data-n></div><button class="btn" data-go hidden></button><button class="btn txt" data-c>Đóng</button>`, async (v, c) => {
+  $$('#layer .veil').filter(x => $('[data-upd]', x)).forEach(x => x.remove());
+  sheet(`<h2 data-upd>Cập nhật app</h2><p data-m>Đang dùng bản ${VER.name}.</p><div data-n></div><button class="btn" data-go hidden></button><button class="btn txt" data-c>Đóng</button>`, async (v, c) => {
     const m = $('[data-m]', v), n = $('[data-n]', v), go = $('[data-go]', v); $('[data-c]', v).onclick = c;
     if (look) { m.textContent = 'Đang tìm bản mới…'; try { upd = await findUpdate(); } catch (e) { m.textContent = 'Chưa kiểm tra được. Hãy bật mạng rồi thử lại.'; return; } }
     if (!upd) { m.textContent = `Bạn đang dùng bản mới nhất (${VER.name}).`; return; }
@@ -182,7 +177,9 @@ function updateSheet(look) {
 /** Thẻ báo bản mới ở màn đăng nhập và chọn trình độ. Chèn thêm chứ không vẽ lại, để không mất chữ đang gõ */
 function upBar() { if (!upd || P && P.lv) return; const box = $('.auth', app) || $('.wrap', app); if (!box || $('.upb', box)) return; const b = el(`<button type="button" class="card row upb"><span class="gi_">🚀</span><span class="grow"><b>Có bản mới ${esc(upd.name)}</b><br><span class="sm">${upd.notes[0] ? esc(upd.notes[0]) : 'Chạm để cập nhật'}</span></span>${ico('go')}</button>`); b.onclick = () => updateSheet(); box.prepend(b); }
 /** Tự tìm bản mới khi mở app và khi quay lại app, cách nhau ít nhất 30 phút. Có bản mới thì báo ngay ở trang chính */
-let upAt = 0; const autoUpdate = async () => { if (upd || Date.now() - upAt < 18e5 || noNet()) return; upAt = Date.now(); try { upd = await findUpdate(); upBar(); if (upd && P && P.lv && !playing && !$('#layer').firstChild) { if (tab === 'home') render(); sfx('item', 3); toast(`Có bản mới ${upd.name}. Mở trang chính để cập nhật.`); } } catch (e) { upAt = 0; } };
+/** Cửa sổ báo bản mới, mỗi phiên bản chỉ tự bật một lần. Đang học thì đợi học xong */
+let upSeen = ''; const updPop = () => { if (!upd || upSeen === upd.name || playing || $('#layer').firstChild || !P || !P.lv) return; upSeen = upd.name; updateSheet(); };
+let upAt = 0; const autoUpdate = async () => { if (upd || Date.now() - upAt < 18e5 || noNet()) return; upAt = Date.now(); try { upd = await findUpdate(); upBar(); if (upd && P && P.lv && !playing && !$('#layer').firstChild) { if (tab === 'home') render(); sfx('item', 3); updPop(); } } catch (e) { upAt = 0; } };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) autoUpdate(); });
 /* ---------- Trò chơi ---------- */
 const gamePool = () => { const known = VOCAB.filter(x => P.srs[x.k]), a = VOCAB.filter(x => x.tr === trOf()); return [...new Map([...known, ...a].map(x => [x.w[0], x])).values()]; };
@@ -198,7 +195,7 @@ const GAMES = [
       balls = ws.map((w, i) => { const e = el(`<button class="drop">${w[0]}</button>`); sky.append(e); const slot = W / 3, x = Math.max(4, Math.min(W - e.offsetWidth - 4, slot * i + (slot - e.offsetWidth) / 2)); const b = { e, w, x, y: -70 - (i % 2 ? 78 : Math.random() * 20) }; e.onpointerdown = ev => { ev.preventDefault(); hit(b); }; e.onclick = ev => { if (!ev.detail) hit(b); }; return b; }); };
     const hit = b => { if (g.dead || !balls.includes(b)) return; if (b.w === cur.w) { burst(b.e, 9); sc++; cmb++; comboUp(g, cmb); sfx('ok', cmb); buzz(); sp += 3.5; Voice.say(b.w[0]); hud(); wave(); } else { b.e.style.background = 'var(--redbg)'; b.e.style.color = 'var(--red)'; balls = balls.filter(x => x !== b); setTimeout(() => b.e.remove(), 250); lose(); } };
     const lose = () => { cmb = 0; life--; hud(); sfx('no'); buzz('no'); $('.sky', g.root).classList.add('shk'); setTimeout(() => { const k = $('.sky', g.root); if (k) k.classList.remove('shk'); }, 400); if (life <= 0) { g.end(); gameEnd('ball', sc, 'quả bóng', GAMES[0].run); return true; } };
-    const tick = t => { if (g.dead) return; const dt = Math.min(.05, (t - (last || t)) / 1000); last = t; const H = sky.clientHeight - 80; let miss = false; for (const b of balls) { b.y += sp * dt; b.e.style.transform = `translate(${b.x}px,${b.y}px)`; if (b.y > H && b.w === cur.w) miss = true; } if (miss) { toast(`${cur.w[1]} = ${cur.w[0]}`); if (lose()) return; wave(); } requestAnimationFrame(tick); };
+    const tick = t => { if (g.dead) return; const dt = Math.min(.05, (t - (last || t)) / 1000); last = t; const H = sky.clientHeight - 80; let miss = false; for (const b of balls) { b.y += sp * dt; b.e.style.transform = `translate(${b.x}px,${b.y}px)`; if (b.y > H && b.w === cur.w) miss = true; } if (miss) { toast(`${cur.w[0]}: ${cur.w[1]}`); if (lose()) return; wave(); } requestAnimationFrame(tick); };
     hud(); wave(); requestAnimationFrame(tick);
   } },
   { id: 'ear', ic: '👂', n: 'Tai thính', d: 'Phân biệt cặp âm người Việt hay lẫn, 10 lượt', run() {
@@ -211,7 +208,7 @@ const GAMES = [
   { id: 'fast', ic: '⚡', n: '60 giây', d: 'Nghĩa đúng hay sai? Trả lời càng nhiều càng tốt', run() {
     const g = arena('<div class="stage"><div style="align-content:center"></div></div><div class="foot"><div class="grid2" style="grid-template-columns:1fr 1fr"><button class="btn bad" data-n>Sai</button><button class="btn" data-y>Đúng</button></div></div>'), b = $('.stage>div', g.root), pool = gamePool(); let sc = 0, left = 60 + extra(), cur, ok, combo = 0;
     const nx = () => { cur = pick(pool, 1)[0]; ok = Math.random() < .5; const m = ok ? cur.w[1] : pick(pool.filter(x => x.w[1] !== cur.w[1]), 1)[0].w[1]; b.innerHTML = `<div class="card wc"><div class="w">${cur.w[0]}</div><div class="ipa">${cur.w[4]}</div><h2>${m}</h2></div><p class="c mut" style="min-height:24px">${combo >= 3 ? `Liền ${combo} câu đúng!` : ''}</p>`; };
-    const ans = a => { if (g.dead) return; sfx(a === ok ? 'ok' : 'no', combo + 1); buzz(a === ok ? 'tap' : 'no'); if (a === ok) { burst($('.wc', b), 6); combo++; comboUp(g, combo); sc += combo >= 5 ? 2 : 1; } else { combo = 0; toast(`${cur.w[0]} = ${cur.w[1]}`); } g.s.textContent = sc; nx(); };
+    const ans = a => { if (g.dead) return; sfx(a === ok ? 'ok' : 'no', combo + 1); buzz(a === ok ? 'tap' : 'no'); if (a === ok) { burst($('.wc', b), 6); combo++; comboUp(g, combo); sc += combo >= 5 ? 2 : 1; } else { combo = 0; toast(`${cur.w[0]}: ${cur.w[1]}`); } g.s.textContent = sc; nx(); };
     $('[data-y]', g.root).onclick = () => ans(true); $('[data-n]', g.root).onclick = () => ans(false); g.s.textContent = 0; g.q.textContent = '60 giây'; nx();
     const t = setInterval(() => { if (g.dead) return clearInterval(t); g.q.textContent = `${--left} giây`; if (left <= 5 && left > 0) sfx('tick'); if (left <= 0) { clearInterval(t); g.end(); gameEnd('fast', sc, 'điểm', GAMES[2].run); } }, 1000);
   } },

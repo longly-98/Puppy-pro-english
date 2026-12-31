@@ -66,3 +66,9 @@ Nhạc nền nằm ở `www/music/`, tạo bằng `python3 scripts/make_music.py
 - `www/saga.js`: truyện dài kỳ. Nội dung ở `content/truyen/*.txt`, mỗi tệp là một chương. Ký hiệu đầu dòng: `!` câu đáng nhớ, `?` câu hỏi, `/` xếp câu, `^` nói, `>` và `-` lựa chọn, `@khóa=giá trị` là câu chỉ hiện theo lựa chọn, `%%` nhiệm vụ đóng vai.
 - Tự chỉnh tốc độ nằm trong hàm `play` của `www/lesson.js`.
 - Kiểm tra: `python3 scripts/quest_test.py`.
+
+## Dịch tại chỗ (từ 2.6.0)
+
+- `www/nghia.js`: khung "Dịch từ / Dịch câu" cạnh từ được chạm, nút "Dịch" ở đoạn văn, nút "Dịch tất cả" ở mỗi câu hỏi.
+- Bản dịch nằm trong `content/dich/`: đoạn văn, hội thoại, `cauhoi.txt` (câu hỏi và đáp án, dạng `câu => nghĩa`), `tudien.txt` (từ thông dụng). `build_content.py` báo lỗi nếu có câu nào thiếu bản dịch.
+- Kiểm tra: `python3 scripts/dich_test.py`.

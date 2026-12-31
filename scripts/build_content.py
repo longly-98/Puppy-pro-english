@@ -152,6 +152,75 @@ for l in body('15-noi-viet'):
     k, lv, q, kw, sm = opts(l); kw = kw.split(','); KHO['SW'].append([k, lv, q, kw, sm])
     for z in kw:
         if z.lower() not in sm.lower(): errs.append(f'nói viết: mẫu thiếu "{z}": {q}')
+# ---------- Bản dịch ----------
+def dich(f):
+    o, k = {}, None
+    for l in open(f'{ROOT}/content/dich/{f}.txt', encoding='utf8'):
+        l = l.strip()
+        if l.startswith('# '): k = l[2:]; o[k] = []
+        elif l: o.setdefault(k, []).append(l)
+    return o
+def gan(key, f):
+    T = dich(f)
+    for d in KHO[key]:
+        v = T.pop(d['t'], []); n = 1 if key == 'CLO' else len(d['x'])
+        if len(v) != n: errs.append(f'dịch {f}: "{d["t"]}" có {len(v)} dòng, cần {n}')
+        d['v'] = v
+    for k in T: errs.append(f'dịch {f}: thừa "{k}"')
+for a_, b_ in (('DOC', 'doc'), ('CLO', 'dien'), ('DLG', 'thoai'), ('TLK', 'noi')): gan(a_, b_)
+T = dich('baihoc')
+for u in units:
+    if len(T.get(u['id'], [])) != 1: errs.append('dịch baihoc: thiếu '+u['id'])
+    else: u['r']['v'] = T[u['id']][0]
+for key, f in (('ASK', 'hoidap'), ('PIC', 'tranh')):
+    v = dich(f)[None]
+    if len(v) != len(KHO[key]): errs.append(f'dịch {f}: {len(v)} dòng, cần {len(KHO[key])}')
+    for x, l in zip(KHO[key], v): x.append(l.split(' > ') if key == 'ASK' else l)
+GL = {}
+for l in open(ROOT+'/content/dich/tudien.txt', encoding='utf8'):
+    cur = None
+    for z in l.strip().split('; '):
+        m = re.match(r"([A-Za-z.' -]+)=(.+)", z)
+        if m:
+            cur = m[1].lower()
+            try: ip = ipa(m[1].replace("'", "'")) if re.fullmatch(r"[A-Za-z']+", m[1]) and D.get(cur) else ''
+            except Exception: ip = ''
+            GL[cur] = [m[2], ip]
+        elif cur: GL[cur][0] += '; '+z
+# câu hỏi và đáp án: khóa là mã băm của câu tiếng Anh đã bỏ dấu, để không lặp lại chữ
+def khoa(t): return re.sub(r'[^a-z0-9]+', ' ', t.lower()).strip()
+def bam(t):
+    h = 5381
+    for c in khoa(t): h = ((h*33) & 0xffffffff) ^ ord(c)
+    r = ''
+    while h: h, d = divmod(h, 36); r = '0123456789abcdefghijklmnopqrstuvwxyz'[d]+r
+    return r or '0'
+TV, goc = {}, {}
+def them(en, vi):
+    k = bam(en)
+    if k in goc and goc[k] != khoa(en): errs.append('dịch câu hỏi: trùng mã '+en)
+    if k not in TV: TV[k] = vi; goc[k] = khoa(en)
+for l in open(ROOT+'/content/dich/cauhoi.txt', encoding='utf8'):
+    if ' => ' in l: them(*l.strip().split(' => ', 1))
+can = lambda t, w: TV.get(bam(t)) or errs.append(f'dịch câu hỏi, thiếu ({w}): {t}')
+for x in KHO['MCQ']: v = can(x[1].replace('___', x[2][0]), 'trắc nghiệm'); v and them(x[1], v)
+for x in KHO['ERR']: v = can(' '.join(p[1] or p[0] for p in x[1])+x[2], 'tìm lỗi'); v and them(' '.join(p[0] for p in x[1])+x[2], v)
+for x in KHO['XF']: can(x[1], 'viết lại'); [can(z, 'viết lại') for z in x[3]]
+for u in units:
+    for q in u['q']:
+        t = q[0]
+        for z in (q[1][0].split(' / ') if t.count('___') > 1 else [q[1][0]]): t = t.replace('___', '' if z[0] == '(' else z, 1).replace('  ', ' ')
+        v = can(t, u['id']); v and them(q[0], v)
+    for q in u['r']['q']: can(q[0], u['id']); [can(z, u['id']) for z in q[1]]
+    for t in u['d']['t']: can(t[2][0], u['id']); [can(z[0], u['id']) for z in t[3]]
+    can(u['w'][2], u['id'])
+for d in KHO['DOC']+KHO['DLG']+KHO['TLK']:
+    for q in d['q']: can(q[0], d['t']); [can(z, d['t']) for z in q[1]]
+    for f in d.get('f', []): can(f[0], d['t'])
+for x in KHO['PIC']: [can(z, 'tranh') for z in x[1][1:]]; them(x[1][0], x[2])
+for x in KHO['ASK']: [can(z, 'hỏi đáp') for z in x[2][1:]]; them(x[1], x[3][0]); them(x[2][0], x[3][1])
+for x in KHO['SW']: can(x[2], 'nói viết'); can(x[4], 'nói viết')
+for x in essay: can(x[3], 'bài mẫu')
 # ---------- Truyện dài kỳ ----------
 SG, WHO = [], {'N','MI','AV','LE','GR','PR','VI','SA','BI','DR'}
 for f in sorted(glob.glob(ROOT+'/content/truyen/*.txt')):
@@ -182,6 +251,11 @@ for C in SG:
     for e in C['e']:
         if len(e['w']) != 3: errs.append('truyện, thiếu câu hay: '+e['t'])
     if not C['m'] or any(len(t[2]) != 1 or len(t[3]) != 2 for t in C['m']['t']): errs.append('truyện, nhiệm vụ: '+C['n'])
+for C in SG:
+    for e in C['e']:
+        for x in e['x']:
+            if x[0] == 'q': can(x[1], e['t']); [can(z, e['t']) for z in x[2]]
+    for t in C['m']['t']: can(t[2][0], C['n']); [can(z[0], C['n']) for z in t[3]]
 keys = {x[1]: {o[0] for o in x[3]} for C in SG for e in C['e'] for x in e['x'] if x[0] == 'c'}
 for C in SG:
     for e in C['e']:
@@ -193,6 +267,7 @@ open(ROOT+'/www/content.js', 'w', encoding='utf8').write('/* Tự sinh bởi scr
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 open(ROOT+'/www/bank.js', 'w', encoding='utf8').write('/* Tự sinh từ content/kho */\nvar BANK='+J(bank)+',REPLY='+J(reply)+',ESSAY='+J(essay)+';\n')
 open(ROOT+'/www/truyen.js', 'w', encoding='utf8').write('/* Tự sinh từ content/truyen: truyện dài kỳ */\nvar SAGA='+J(SG)+';\n')
+open(ROOT+'/www/dich.js', 'w', encoding='utf8').write('/* Tự sinh từ content/dich: nghĩa từ (GL) và bản dịch câu hỏi, đáp án (TV) */\nvar GL='+J(GL)+',\nTV='+J(TV)+';\n')
 open(ROOT+'/www/kho.js', 'w', encoding='utf8').write('/* Tự sinh từ content/kho: bài luyện và đề thi */\nvar '+',\n'.join(k+'='+J(v) for k, v in KHO.items())+';\n')
 print(', '.join(f'{k} {len(v)}' for k, v in KHO.items()))
 print(len(bank), 'chủ đề,', sum(len(b['w']) for b in bank), 'từ kho,', len(reply), 'cặp phản xạ,', len(essay), 'đề viết')

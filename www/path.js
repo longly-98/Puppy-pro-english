@@ -68,7 +68,7 @@ const GSTEP = [
   },
   u => { const out = []; u.pats.forEach((p, i) => { if (u.round < 2 || !P.ps[p.id]) out.push(patInfo(p, u.tr)); const g = uniq(i ? 4 : 5, () => sent(p.id, u.tr)); out.push(sx.gap(g[0]), sx.gap(g[1] || g[0])); g.slice(2).forEach((x, j) => out.push(j === 1 && len(x.en) <= 10 ? sx.tr(x) : auto(x))); }); return [...out, ...mix(3, u.tr)]; },
   u => { const s = story(u.tr), L = patsOf(u.tr); return [
-    ...s.q.slice(0, 2).map(x => ({ t: 'mcq', kick: `Nghe bài “${s.t}”, chưa xem chữ`, big: 1, say: s.x, q: x[0], opts: x[1] })), { t: 'mcq', kick: `Đọc bài “${s.t}”. Chạm vào từ để nghe và xem nghĩa`, pass: s.x, q: s.q[2][0], opts: s.q[2][1] },
+    ...s.q.slice(0, 2).map(x => ({ t: 'mcq', kick: `Nghe bài “${s.t}”, chưa xem chữ`, big: 1, say: s.x, sv: s.v, st: s.t, q: x[0], opts: x[1] })), { t: 'mcq', kick: `Đọc bài “${s.t}”. Chạm vào từ để nghe và xem nghĩa`, pass: s.x, sv: s.v, q: s.q[2][0], opts: s.q[2][1] },
     ...uniq(2, () => replyEx(u.tr, true)), ...uniq(2, () => sent(r1(L).id, u.tr)).map(g => sx.mean(g, u.tr)), ...uniq(2, () => { let g; for (let i = 0; i < 20; i++) { g = sent(r1(L).id, u.tr); if (len(g.en) <= 9) break; } return g; }).map(sx.dic), ...mix(3, u.tr)]; },
   u => u.n % 2 ? [...uniq(6, () => replyEx(u.tr, GR() < .5)), ...uniq(2, () => sent(r1(patsOf(u.tr)).id, u.tr)).map(sx.say), ...mix(2, u.tr)] : null,
   u => { const L = patsOf(u.tr), es = ESSAY.filter(e => e[0] === u.lv), e = es[u.n % es.length]; return [...uniq(4, () => sent((GR() < .6 ? r1(u.pats) : r1(L)).id, u.tr)).map(sx.say), ...uniq(3, () => sent(r1(u.pats).id, u.tr)).map(sx.tr), ...mix(3, u.tr), { t: 'essay', w: e.slice(1) }]; }

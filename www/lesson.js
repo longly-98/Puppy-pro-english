@@ -14,7 +14,8 @@ const ICON = {
   word: '<path d="M4 5h16v14H4zM8 9h8M8 13h5"/>', gram: '<path d="M4 6h10M4 12h16M4 18h7M17 4v4M15 6h4"/>', read: '<path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H4zM17 13h3v6h-3z"/>', pen: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>', set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', go: '<path d="M9 5l7 7-7 7"/>'
 };
 const ico = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
-let toastT; const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); };
+let toastT; /** Thông báo ngắn: hiện ngay trên thanh dưới cùng hoặc trên mép hộp thoại, không đè lên bài */
+const toast = m => { const t = $('#toast'), sh = $$('#layer .sheet').pop(), H = innerHeight, k = $$('.play .foot,.tabs').map(x => x.getBoundingClientRect()).filter(r => r.height && r.width > innerWidth * .6 && r.top > H * .4).pop(), r = sh && sh.getBoundingClientRect(); t.textContent = m; t.style.bottom = (r && r.top > 80 ? H - r.top + 10 : k ? H - k.top + 10 : 18) + 'px'; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); };
 /* ---------- Lớp phủ ---------- */
 function sheet(html, bind) {
   const v = el(`<div class="veil"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`), close = () => v.remove();
@@ -33,15 +34,6 @@ function burst(at, n = 12) {
   for (let i = 0; i < n; i++) { const a = Math.PI * 2 * i / n + Math.random() * .5, d = 60 + Math.random() * 70, x = el(`<i class="${i % 3 ? '' : 'b'}"></i>`); x.style.setProperty('--x', Math.cos(a) * d * 1.3 + 'px'); x.style.setProperty('--y', Math.sin(a) * d - 30 + 'px'); x.style.setProperty('--r', Math.random() * 540 - 270 + 'deg'); x.style.animationDelay = Math.random() * 60 + 'ms'; box.append(x); }
   document.body.append(box); setTimeout(() => box.remove(), 900);
 }
-/* ---------- Từ điển chạm trong bài đọc ---------- */
-let DICT; const lookup = w => {
-  if (!DICT) { DICT = {}; for (const x of VOCAB) { const v = x.w; DICT[v[0].toLowerCase()] = v; if (v[5]) DICT[v[5].toLowerCase()] = DICT[v[5].toLowerCase()] || v; } }
-  w = w.toLowerCase().replace(/[^a-z'-]/g, ''); return DICT[w] || DICT[w.replace(/s$/, '')] || DICT[w.replace(/(ed|ing|es)$/, '')] || DICT[w.replace(/(d|ing)$/, '') + (/ing$/.test(w) ? 'e' : '')];
-};
-function tapText(box, text) {
-  box.innerHTML = text.split(/(\s+)/).map(w => /\S/.test(w) ? `<span>${esc(w)}</span>` : w).join('');
-  box.onclick = e => { const s = e.target; if (s.tagName !== 'SPAN') return; $$('.on', box).forEach(x => x.classList.remove('on')); s.classList.add('on'); const v = lookup(s.textContent); Voice.say(s.textContent.replace(/[^\w'-]/g, '')); if (v) toast(`${v[0]} ${v[4]}: ${v[1]}`); };
-}
 /* ---------- Màn làm bài ---------- */
 let playing = null;
 let KNOWN = new Set();
@@ -55,10 +47,12 @@ function play(list, { title, onEnd, retry = true, adapt = false, boss = null, li
   /* tự chỉnh tốc độ: đúng nhanh 3 câu liền thì bỏ bớt câu dễ, thay bằng câu khó hơn; vấp hai lần cùng một mẫu thì chèn bài nhắc */
   const lim_ = e => 4500 + 330 * toks(`${e.q || ''} ${e.vi || ''} ${(e.opts || []).join(' ')}`).length + (e.say || (e.mode === 'dic' ? e.en : '') || '').length * 90 + (e.t === 'order' || e.t === 'write1' ? 6000 : e.t === 'type' ? 3500 : e.t === 'match' ? 6000 : 0);
   const easy = e => !e.again && !e.rv && !e.hard && /^(mcq|match|order|type)$/.test(e.t) && !e.pass;
+  let tip_ = '';
   function tune(ex, ok) {
+    tip_ = '';
     if (!ad || ex.again) return; if (!ok) { hot = 0; if (ex.wd) KNOWN.delete(ex.wd); const n = ex.pk && (badP[ex.pk] = (badP[ex.pk] || 0) + 1); if (n === 2 && PATID[ex.pk]) { const g = sent(ex.pk, trOf()); q.splice(i, 0, { ...patInfo(PATID[ex.pk], trOf()), kick: 'Cùng xem lại mẫu này' }, { ...sx.gap(g), hard: 1 }); } return; }
     if (Date.now() - t0 > lim_(ex)) { hot = 0; return; } if (++hot < 3) return; hot = 0; const L_ = q.map((e, j) => [e, j]).filter(([e, j]) => j >= i && easy(e)).slice(0, 2); if (L_.length < 2 || cut + 2 > total * .4) return;
-    const src = L_.map(x => x[0]).find(e => e.sn && toks(e.sn.en).length <= 11 || e.wd && e.t !== 'type' && e.wd[5]), up = src && (src.sn ? { ...sx.tr(src.sn), pk: src.pk } : wordEx.gap(src.wd, src.k)); L_.reverse().forEach(([, j]) => q.splice(j, 1)); if (up) q.splice(L_[1][1], 0, { ...up, hard: 1 }); cut += 2; toast(up ? '⚡ Nhanh quá! Bỏ 2 câu dễ, thử một câu khó hơn.' : '⚡ Nhanh quá! Bỏ qua 2 câu dễ.'); sfx('item', 3);
+    const src = L_.map(x => x[0]).find(e => e.sn && toks(e.sn.en).length <= 11 || e.wd && e.t !== 'type' && e.wd[5]), up = src && (src.sn ? { ...sx.tr(src.sn), pk: src.pk } : wordEx.gap(src.wd, src.k)); L_.reverse().forEach(([, j]) => q.splice(j, 1)); if (up) q.splice(L_[1][1], 0, { ...up, hard: 1 }); cut += 2; tip_ = up ? '⚡ Nhanh quá! Bỏ 2 câu dễ, thử một câu khó hơn.' : '⚡ Nhanh quá! Bỏ qua 2 câu dễ.'; sfx('item', 3);
   }
   const quit = () => { dead = true; if (Voice.cur) Voice.cur.drop(); Voice.stop(); root.remove(); playing = null; };
   const leave = async () => { if (await ask('Thoát bài này? Phần đang làm sẽ không được lưu.', 'Thoát')) { quit(); render(); } };
@@ -80,19 +74,20 @@ function play(list, { title, onEnd, retry = true, adapt = false, boss = null, li
       known(w) { KNOWN.add(w); let kept = KNOWN.size % 3 !== 1; for (let j = q.length - 1; j >= i; j--) if (q[j].t === 'match' && q[j].pairs.every(x => KNOWN.has(x))) q.splice(j, 1); else if (q[j].wd === w) { if (!kept) { kept = true; q[j] = { ...wordEx.gap(w, q[j].k), hard: 1 }; } else q.splice(j, 1); } closed = true; next(); }, ad, live: () => !dead && !closed,
       /** Báo kết quả. ok: đúng/sai; ans: đáp án; note: giải thích; free: không tính điểm */
       done(ok, { ans, note, free, k, hd } = {}) {
-        if (closed || dead) return; closed = true;
+        if (closed || dead) return; closed = true; delete root.dataset.lk; { const v = afterVi(ex); if (v && !String(note || '').includes(v)) note = (note ? note + '<br>' : '') + esc(v); }
         if (!free && ex.pk && !ex.again) gradePat(ex.pk, ok); if (!free && !ex.again) { const s = ex.sn || (ex.en && ex.vi && !ex.w ? ex : null); if (s) noteMiss(s, ok); }
         if (!free) { if (!ex.again) { scored++; if (ok) right++; } if (k) grade(k, ok); hit(ok); if (!ok && retry && !ex.again) q.push({ ...ex, again: true }); tune(ex, ok); }
         if (!free) combo = ok ? combo + 1 : 0; const sy = ex.sayAns || ex.en || ex.full || (ex.t === 'mcq' && ex.say) || '';
         if (ok) { burst($('.opt.y,.mic,.slot', stage) || fb); $('.meter i', root).style.width = Math.min(100, i / q.length * 100) + '%'; }
         hb.hidden = true; sfx(ok ? 'ok' : 'no', combo); buzz(ok ? 'ok' : 'no'); who = favs()[(i + right) % favs().length]; if (ok && combo && combo % 5 === 0) c5++; react(ok, combo, who);
         foot.className = 'foot ' + (ok ? 'ok' : 'no');
-        fb.innerHTML = `<div class="row fbk"><div class="mini">${puppy(ok ? 'yay' : 'sad', undefined, 0, who)}</div><div class="grow"><div class="hd">${hd || (ok ? (free ? 'Tốt lắm!' : shuf(['Chính xác!', 'Đúng rồi!', 'Giỏi quá!', 'Chuẩn luôn!'])[0]) : 'Chưa đúng')}${ok && combo >= 3 ? ` <span class="cmb">${combo} câu liền</span>` : ''}</div>${ans ? `<div>${ok ? '' : 'Đáp án: '}<b>${ans}</b></div>` : ''}${note ? `<div class="sm">${note}</div>` : ''}</div></div>${sy ? `<div class="row">${say$(sy, 'Nghe lại')}${say$(sy, 'Nghe chậm', 1)}</div>` : ''}`;
+        fb.innerHTML = `<div class="row fbk"><div class="mini">${puppy(ok ? 'yay' : 'sad', undefined, 0, who)}</div><div class="grow"><div class="hd">${hd || (ok ? (free ? 'Tốt lắm!' : shuf(['Chính xác!', 'Đúng rồi!', 'Giỏi quá!', 'Chuẩn luôn!'])[0]) : 'Chưa đúng')}${ok && combo >= 3 ? ` <span class="cmb">${combo} câu liền</span>` : ''}</div>${ans ? `<div>${ok ? '' : 'Đáp án: '}<b>${ans}</b></div>` : ''}${note ? `<div class="sm">${note}</div>` : ''}${tip_ && !free && !ex.again ? `<div class="sm"><b>${tip_}</b></div>` : ''}</div></div>${sy ? `<div class="row">${say$(sy, 'Nghe lại')}${say$(sy, 'Nghe chậm', 1)}</div>` : ''}`;
         ctl.btn('Tiếp tục', next).focus({ preventScroll: true });
         requestAnimationFrame(() => { const y = $('.opt.y', stage); if (y) y.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
       }
     };
-    EX[ex.t](stage.firstElementChild, ex, ctl); if (ex.rv) stage.firstElementChild.prepend(el('<p class="rv">Ôn lại</p>'));
+    if (ex.en && ex.vi) reg(ex.en, ex.vi); if (ex.sn) { reg(ex.sn.en, ex.sn.vi); if (ex.sn.q) reg(ex.sn.q, ex.sn.vi); } if (ex.pass && ex.sv) reg(ex.pass, ex.sv); if (ex.wd && ex.t === 'mcq') root.dataset.lk = 1; else delete root.dataset.lk; EX[ex.t](stage.firstElementChild, ex, ctl);
+    if (!/^(match|speak|card|order|info|essay)$/.test(ex.t) && !(ex.t === 'write1')) { const k = $('.kick', stage), r = el(`<div class="row sp trk"></div>`); if (k) { k.before(r); r.append(k); r.insertAdjacentHTML('beforeend', trAllBtn); } } if (ex.rv) stage.firstElementChild.prepend(el('<p class="rv">Ôn lại</p>'));
   }
   next();
 }
@@ -105,13 +100,13 @@ const EX = {
   },
   info(b, { h, li, kick }, c) { b.innerHTML = `<p class="kick">${kick || 'Ngữ pháp'}</p><div class="card stack"><h2>${h}</h2><ul class="note">${li.map(x => `<li>${x}</li>`).join('')}</ul></div>`; c.btn('Vào luyện tập', c.next); },
   /* Trắc nghiệm: opts[0] là đáp án đúng */
-  mcq(b, { kick, q, opts, say, big, note, k, sayAns, pass }, c) {
+  mcq(b, { kick, q, opts, say, big, note, k, sayAns, pass, sv, st }, c) {
     const o = shuf(opts);
-    b.innerHTML = `<p class="kick">${kick}</p>${pass ? `<div class="card stack"><div class="row">${say$(pass, 'Nghe cả bài')}${say$(pass, 'Nghe chậm', 1)}</div><div class="txt-en" data-p></div></div>` : ''}${big ? `<div class="c"><button class="snd xl" data-s aria-label="Nghe">${ico('snd')}</button><div class="row" style="justify-content:center;margin-top:12px"><button class="snd" data-s2>${ico('snd')}Nghe lại</button><button class="snd" data-sl>Nghe chậm</button></div></div>` : ''}${q ? `<p class="big">${q.replace(/___/g, '<span style="color:var(--pri)">____</span>')}${say && !big && !/Nghe/.test(kick) ? ' ' + say$(say) : ''}</p>` : ''}<div class="opts">${o.map(x => `<button class="opt">${x}</button>`).join('')}</div>`;
-    if (pass) tapText($('[data-p]', b), pass); if (say) { bindSnd(b, say); Voice.say(say); }
+    b.innerHTML = `<p class="kick">${kick}</p>${pass ? `<div class="card stack"><div class="row">${say$(pass, 'Nghe cả bài')}${say$(pass, 'Nghe chậm', 1)}${sv ? trBtn : ''}</div><div class="txt-en">${esc(pass)}</div>${sv ? `<p class="vi_t">${esc(sv)}</p>` : ''}</div>` : ''}${big ? `<div class="c"><button class="snd xl" data-s aria-label="Nghe">${ico('snd')}</button><div class="row" style="justify-content:center;margin-top:12px"><button class="snd" data-s2>${ico('snd')}Nghe lại</button><button class="snd" data-sl>Nghe chậm</button></div></div>` : ''}${q ? `<p class="big">${q.replace(/___/g, '<span style="color:var(--pri)">____</span>')}${say && !big && !/Nghe/.test(kick) ? ' ' + say$(say) : ''}</p>` : ''}<div class="opts">${o.map(x => `<button class="opt">${x}</button>`).join('')}</div>`;
+     if (say) { bindSnd(b, say); Voice.say(say); }
     $$('.opt', b).forEach((x, i) => x.onclick = () => {
       const ok = o[i] === opts[0]; $$('.opt', b).forEach((y, j) => { y.disabled = true; y.style.opacity = 1; y.classList.add(o[j] === opts[0] ? 'y' : 'dim'); }); if (!ok) { x.classList.remove('dim'); x.classList.add('n'); }
-      c.done(ok, { ans: ok ? '' : opts[0], note, k }); if (sayAns) Voice.say(sayAns);
+      if (say && sv) { b.append(trCard(st || 'Lời bài nghe', [say], [sv])); } c.done(ok, { ans: ok ? '' : opts[0], note, k }); if (sayAns) Voice.say(sayAns);
     });
   },
   /* Điền từ bằng bàn phím */
@@ -239,7 +234,7 @@ const wordEx = {
 const STEPS = [
   ['Từ vựng', 'word', u => { const k = i => u.id + ':' + i, out = []; [[0, 1, 2, 3], [4, 5, 6, 7]].forEach(g => { g.forEach(i => out.push({ t: 'card', w: u.v[i] })); g.forEach((i, j) => out.push(wordEx[['vi', 'hear', 'en', 'vi'][j]](u.v[i]))); out.push({ t: 'match', pairs: g.map(i => u.v[i]) }); }); pick([0, 1, 2, 3, 4, 5, 6, 7], 3).forEach(i => out.push(wordEx.gap(u.v[i]))); return out; }],
   ['Ngữ pháp', 'gram', u => [{ t: 'info', h: u.g[0], li: u.g[1] }, ...u.q.map(q => ({ t: 'mcq', kick: 'Chọn từ đúng', q: q[0], opts: q[1], note: q[2] })), ...pick([...u.s, ...u.v.map(w => [w[2], w[3]])].filter(s => { const n = s[0].split(' ').length; return n >= 4 && n <= 10; }), 4).map(s => ({ t: 'order', en: s[0], vi: s[1] }))]],
-  ['Nghe đọc', 'read', u => { const q = u.r.q; return [...q.slice(0, 2).map(x => ({ t: 'mcq', kick: `Nghe bài “${u.r.t}”, chưa xem chữ`, big: 1, say: u.r.x, q: x[0], opts: x[1] })), { t: 'mcq', kick: `Đọc bài “${u.r.t}”. Chạm vào từ để nghe và xem nghĩa`, pass: u.r.x, q: q[2][0], opts: q[2][1] }, ...pick([...u.s, ...u.v.map(w => [w[2], w[3]])].filter(s => s[0].split(' ').length <= 8), 3).map(s => ({ t: 'write1', mode: 'dic', en: s[0], vi: s[1] }))]; }],
+  ['Nghe đọc', 'read', u => { const q = u.r.q; return [...q.slice(0, 2).map(x => ({ t: 'mcq', kick: `Nghe bài “${u.r.t}”, chưa xem chữ`, big: 1, say: u.r.x, sv: u.r.v, st: u.r.t, q: x[0], opts: x[1] })), { t: 'mcq', kick: `Đọc bài “${u.r.t}”. Chạm vào từ để nghe và xem nghĩa`, pass: u.r.x, sv: u.r.v, q: q[2][0], opts: q[2][1] }, ...pick([...u.s, ...u.v.map(w => [w[2], w[3]])].filter(s => s[0].split(' ').length <= 8), 3).map(s => ({ t: 'write1', mode: 'dic', en: s[0], vi: s[1] }))]; }],
   ['Đối đáp', 'chat', null],
   ['Nói, viết', 'pen', u => [...u.s.slice(0, 4).map(s => ({ t: 'speak', en: s[0], vi: s[1] })), ...pick(u.v.map(w => [w[2], w[3]]), 2).map(s => ({ t: 'write1', mode: 'tr', en: s[0], vi: s[1] })), { t: 'essay', w: u.w }]]
 ];
@@ -280,10 +275,10 @@ function talk(u, free) {
   put(`<div class="card sm">${d.c} <span class="mut">Bật “Tự nói” để ẩn gợi ý và tự trả lời.</span></div>`); face();
   function npc() {
     const t = d.t[i], x = put(`<div class="npc"><span class="fa">${d.e}</span><button class="bub"><div>${t[0]} <span class="rb">${ico('snd')}</span></div><div class="sm mut" hidden>${t[1]}</div></button></div>`);
-    $('.bub', x).onclick = () => { $('.mut', x).hidden = false; Voice.say(t[0], false, pit, sx); down(); }; { const at = i; Voice.say(t[0].replace(/^\.\.\. /, ''), false, pit, sx).then(() => { if (!dead && at === i && hide && P.mic && listen && !Voice.cur) listen(); }); } reply();
+    $('.bub', x).onclick = () => { $('.mut', x).hidden = false; if (WPop.on) return; Voice.say(t[0], false, pit, sx); down(); }; { const at = i; Voice.say(t[0].replace(/^\.\.\. /, ''), false, pit, sx).then(() => { if (!dead && at === i && hide && P.mic && listen && !Voice.cur) listen(); }); } reply();
     if (!i) put('<p class="sm mut c">Chạm vào lời thoại để nghe lại và xem nghĩa.</p>');
   }
-  function good(text) { burst(put(`<div class="bub me">${esc(text)}</div>`), 9); sfx('ok', mood_n = Math.min(6, mood_n + 1)); buzz('ok'); f.innerHTML = ''; const go = () => { if (dead) return; i++; if (i < d.t.length) npc(); else { quit(); const acc = Math.max(0, 1 - miss / d.t.length * .6); if (u.end) return u.end(acc); if (u.once) { quest(); P.q.npc++; P.n.npc++; const rw = gain(12, 3); endScreen({ h: 'Nói chuyện vui đấy!', sub: `${d.n} đã chào tạm biệt bạn`, st: acc >= .9 ? 3 : acc >= .7 ? 2 : 1, xp: 12, bone: 3, rw, next: ['Gặp người khác', meet] }); } else finish(u, 3, acc); } }; if (hide) setTimeout(go, 500); else Voice.say(text).then(() => setTimeout(go, 250)); }
+  function good(text) { burst(put(`<div class="bub me">${esc(text)}</div>`), 9); sfx('ok', mood_n = Math.min(6, mood_n + 1)); buzz('ok'); f.innerHTML = ''; const go = () => { if (dead) return; i++; if (i < d.t.length) npc(); else { quit(); const acc = Math.max(0, 1 - miss / d.t.length * .6); if (u.end) return u.end(acc); if (u.once) { quest(); P.q.npc++; P.n.npc++; const rw = [...gain(12, 3), ...Plan.tick('npc')]; save(); endScreen({ h: 'Đối đáp tốt lắm!', sub: `${d.n} đã chào tạm biệt bạn`, st: acc >= .9 ? 3 : acc >= .7 ? 2 : 1, xp: 12, bone: 3, rw, next: ['Thêm một đoạn nữa', meet] }); } else finish(u, 3, acc); } }; if (hide) setTimeout(go, 500); else Voice.say(text).then(() => setTimeout(go, 250)); }
   function bad(text, why) { miss++; mood_n = 0; sfx('no'); buzz('no'); hearts = Math.max(1, hearts - 1); face(); put(`<div class="bub me x">${esc(text)}</div>`); put(`<div class="card sm"><b>Gợi ý:</b> ${why}</div>`); reply(); }
   function judge(alts) {
     const t = d.t[i]; let best = [0]; for (const a of alts) { t[2].forEach(g => { const s = align(g, a).score; if (s > best[0]) best = [s, 1, g, '', a]; }); t[3].forEach(g => { const s = align(g[0], a).score; if (s > best[0] + .02) best = [s, 0, g[0], g[1], a]; }); }
@@ -293,7 +288,7 @@ function talk(u, free) {
   }
   const add = (t, fn, c = '') => { const b = el(`<button class="btn ${c}">${t}</button>`); b.onclick = fn; f.append(b); return b; };
   function reply() {
-    const t = d.t[i]; f.innerHTML = ''; listen = null;
+    const t = d.t[i]; f.innerHTML = ''; listen = null; if (!hide) f.append(el(`<div class="row sp trk"><span class="sm mut">Bạn đáp thế nào?</span>${trAllBtn}</div>`));
     if (!hide) shuf([[t[2][0], ''], ...t[3]]).forEach(o => { const b = el(`<button class="opt">${o[0]}</button>`); b.onclick = () => { if (f.dataset.k) return; f.dataset.k = 1; $$('.opt', f).forEach(x => x.classList.add(x === b ? (o[1] ? 'n' : 'y') : 'dim')); setTimeout(() => { delete f.dataset.k; if (dead) return; if (o[1]) bad(o[0], o[1]); else good(o[0]); }, 320); }; f.append(b); });
     else {
       const can = Voice.canHear(), r = el(`<div class="row"><input class="grow" lang="en" autocomplete="off" aria-label="Câu trả lời" placeholder="${can ? 'Hoặc gõ câu trả lời' : 'Trả lời bằng tiếng Anh'}"><button class="ib" style="background:var(--soft)" aria-label="Gửi">${ico('go')}</button></div>`), inp = $('input', r), send = () => { const s = inp.value.trim(); if (s) { if (Voice.cur) Voice.cur.drop(); judge([s]); } };

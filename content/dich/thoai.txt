@@ -1,0 +1,82 @@
+# Mua vé xem phim
+Chào anh, cho tôi hai vé phim "Blue River" nhé?
+Vâng. Suất năm giờ hay suất tám giờ ạ?
+Tám giờ nhé. Hết bao nhiêu vậy?
+Mười sáu đô. Chị có muốn thêm bỏng ngô không?
+Không, cảm ơn. Chỉ vé thôi.
+# Bạn cùng lớp mới
+Chào bạn, mình là Paulo. Bạn mới đến à?
+Ừ, hôm nay là ngày đầu của mình. Mình là Aiko, đến từ Osaka.
+Rất vui được gặp bạn, Aiko. Cô giáo bọn mình là cô Bell. Cô rất tốt.
+Ồ, hay quá. Lớp học ở đâu vậy?
+Ở trên lầu, cạnh thư viện. Đi với mình nhé!
+# Đổi hàng
+Xin lỗi anh. Hôm qua tôi mua chiếc áo len này, nhưng nó nhỏ quá.
+Không sao. Chị có hóa đơn không?
+Có, đây ạ. Anh có cỡ lớn không?
+Để tôi xem... Rất tiếc, cỡ lớn chỉ còn màu xanh lá, không có màu xanh dương.
+Ừm, xanh lá không hợp với tôi lắm. Tôi lấy lại tiền được không?
+Tất nhiên. Chị đợi một phút nhé.
+# Hỏi đường ra bảo tàng
+Xin lỗi, chị có biết đường tới bảo tàng khoa học không?
+Đi bộ thì khá xa, khoảng bốn mươi phút. Anh nên đi xe buýt số 12.
+Tôi bắt xe ở đâu?
+Ngay bên kia đường, trước ngân hàng. Mười phút có một chuyến.
+Tuyệt. Vé bao nhiêu tiền vậy?
+Hai đô, nhưng anh phải có tiền lẻ đúng số.
+# Hủy hẹn ăn tối
+Chào Marco, Tina đây. Tối nay mình vẫn ăn tối chứ?
+Mình thật sự xin lỗi, Tina. Con gái mình bị sốt nên mình phải ở nhà.
+Ôi không! Cháu có sao không?
+Bác sĩ nói vài ngày nữa là khỏi. Thứ Năm tuần sau mình gặp được không?
+Thứ Năm nào mình cũng có lớp. Thứ Sáu thì sao?
+Thứ Sáu quá hợp. Mình sẽ đặt bàn lúc bảy giờ.
+# Máy in hỏng trước buổi họp
+Dan ơi, máy in ở tầng này không chạy, mà tôi cần hai mươi bản báo cáo doanh số trước cuộc họp mười giờ.
+Nó hỏng từ hôm qua rồi. Chiều nay kỹ thuật viên mới tới được.
+Thế thì muộn quá. Có máy in nào khác tôi dùng được không?
+Nhóm marketing có một cái ở tầng ba. Hoặc chị chiếu báo cáo lên màn hình cũng được.
+Khách yêu cầu bản giấy. Tôi chạy lên lầu đây. Trong lúc tôi đi, anh lắp máy chiếu giúp được không?
+Được chứ, không vấn đề gì.
+# Thuê căn hộ
+Chào chị. Tôi gọi về căn hộ trên phố Oak. Nó còn trống không ạ?
+Còn anh ạ. Một phòng ngủ, chín trăm đô một tháng. Đã gồm nước nhưng chưa gồm điện.
+Tôi hiểu rồi. Có chỗ nào đỗ xe không?
+Trong tòa nhà có ga-ra, nhưng phải trả thêm năm mươi đô. Đa số người thuê đỗ miễn phí ngoài đường.
+Vậy cũng ổn. Tuần này tôi xem nhà được không?
+Năm giờ chiều mai tôi có thể dẫn anh đi xem. Anh nhớ mang giấy tờ tùy thân.
+# Kế hoạch tiệc chia tay
+Anh có biết cuối tháng này ông Kim nghỉ hưu không? Mình nên làm gì đó cho ông ấy.
+Ý hay đấy. Một bữa trưa bất ngờ thì sao? Ông ấy mê nhà hàng Ý gần nhà ga.
+Đúng vậy, nhưng chỗ đó nhỏ quá, không đủ cho cả nhóm. Phòng mình có ba mươi người.
+Vậy đặt đồ ăn ở đó rồi ăn trong căng tin.
+Tuyệt. Tôi sẽ thu tiền mua quà. Anh hỏi giá nhà hàng giúp được không?
+Ăn trưa xong tôi gọi họ ngay.
+# Lỡ chuyến bay
+Xin chào. Tôi vừa từ Seoul đáp xuống và lỡ chuyến nối tới Denver.
+Tôi rất tiếc. Để tôi xem... Chuyến tiếp theo bay lúc sáu giờ sáng mai.
+Ngày mai ư? Tối nay không có chuyến nào sao?
+Có một chuyến lúc chín giờ, nhưng đã kín chỗ. Tôi có thể đưa anh vào danh sách chờ. Nếu không có chỗ, chúng tôi sẽ trả tiền khách sạn.
+Được rồi. Còn va li của tôi thì sao?
+Nó sẽ đi cùng chuyến với anh, nên anh không cần làm gì cả.
+# Thương lượng với nhà cung cấp
+Cảm ơn ông đã gặp tôi, ông Novak. Chúng tôi hài lòng với bao bì của ông, nhưng giá mới là điều đáng lo.
+Tôi hiểu. Giá giấy đã tăng gần mười lăm phần trăm so với năm ngoái. Chúng tôi chỉ tăng tám phần trăm.
+Tôi ghi nhận điều đó. Dù vậy, chúng tôi đã nhận được giá thấp hơn từ một công ty khác. Chúng tôi vẫn muốn ở lại với ông nếu tìm được điểm chung.
+Nếu bà sẵn lòng ký hợp đồng hai năm, tôi có thể hạ mức tăng xuống năm phần trăm.
+Nghe hợp lý đấy. Tôi phải xin giám đốc tài chính duyệt trước đã.
+Tất nhiên. Lời đề nghị có hiệu lực tới cuối tháng.
+# Phản hồi về bài thuyết trình
+Vậy chị thấy bài thuyết trình thế nào? Cứ nói thật nhé.
+Nội dung tốt, và rõ ràng họ thích các ví dụ thực tế. Tôi chỉ thấy anh nói phần tài chính hơi vội.
+Tôi biết. Tôi thấy sắp hết giờ nên hơi hoảng.
+Lần sau anh có thể đưa số liệu vào tài liệu phát tay và chỉ nói về hai, ba con số quan trọng.
+Ý đó hay đấy. Họ có nói khi nào sẽ quyết định không?
+Tuần này họ gặp thêm hai công ty nữa, nên chắc trước thứ Ba ta chưa có tin.
+# Chuyển nhà kho
+Anh đã xem kế hoạch chuyển kho vào tháng Ba chưa?
+Tôi xem rồi, và tôi lo về thời điểm. Tháng Ba là lúc đơn hàng mùa xuân đổ về. Nếu có gì trục trặc, khách hàng sẽ nhận ra đầu tiên.
+Nhưng hợp đồng thuê hết hạn vào ngày cuối tháng Ba, nên ta không thể hoãn lâu.
+Hay là ta chuyển làm hai đợt? Tháng Hai chuyển hàng bán chậm, còn hàng bán chạy giữ ở đây tới tuần cuối.
+Cách đó có thể ổn. Như vậy phải trả tiền hai chỗ trong một tháng, nhưng vẫn rẻ hơn mất đơn hàng.
+Chính xác. Tôi sẽ tổng hợp số liệu và gửi chị trước thứ Sáu.

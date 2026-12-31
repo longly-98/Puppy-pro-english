@@ -6,8 +6,8 @@ const Fresh = { m: null, load() { return Fresh.m || (Fresh.m = KV.get('fr.' + U,
 /** Đúng mức thì lấy, thiếu thì mở rộng sang mức kề bên */
 const near = (name, list, lv, n, get = x => x.lv || x[0]) => { const i = LV.indexOf(lv), o = []; for (let d = 0; d < 4 && o.length < n; d++) o.push(...Fresh.pick(name, list, n - o.length, x => !o.includes(x) && Math.abs(LV.indexOf(get(x)) - i) === d)); return o; };
 const paras = x => x.map(p => `<p>${esc(p)}</p>`).join('');
-const docHtml = d => `<div class="card doc"><p class="kick">${esc(d.k)}: ${esc(d.t)}</p>${paras(d.x)}</div>`;
-const dlgHtml = d => `<div class="card doc"><p class="kick">${esc(d.t)}</p>${d.x.map(l => Array.isArray(l) ? `<p><b>${l[0] === 'W' ? 'Woman' : 'Man'}:</b> ${esc(l[1])}</p>` : `<p>${esc(l)}</p>`).join('')}</div>`;
+const docHtml = (d, tr = 1) => `<div class="card doc"><div class="row sp"><p class="kick">${esc(d.k)}: ${esc(d.t)}</p>${tr && d.v ? trBtn : ''}</div>${pv(d.x.map(esc), tr && d.v)}</div>`;
+const dlgHtml = d => `<div class="card doc"><div class="row sp"><p class="kick">${esc(d.t)}</p>${d.v ? trBtn : ''}</div>${pv(d.x.map(l => Array.isArray(l) ? `<b>${l[0] === 'W' ? 'Woman' : 'Man'}:</b> ${esc(l[1])}` : esc(l)), d.v)}</div>`;
 /** Đọc lần lượt nhiều lời thoại, mỗi vai một giọng. on(i): báo câu đang đọc. Trả về true nếu đọc hết */
 let seqId = 0; const stopSeq = () => { seqId++; Voice.stop(); };
 async function saySeq(lines, live = () => true, on) { const id = ++seqId; for (let i = 0; i < lines.length; i++) { if (id !== seqId || !live()) return false; if (on) on(i); const [t, who] = lines[i]; await Voice.say(t, false, 1, who); if (i < lines.length - 1) await new Promise(r => setTimeout(r, T_(260))); } if (on && id === seqId) on(-1); return id === seqId && live(); }
@@ -25,13 +25,13 @@ Object.assign(EX, {
   /* Nghe hội thoại hoặc bài nói */
   duo(b, { d, q }, c) { b.innerHTML = `<p class="kick">Nghe ${Array.isArray(d.x[0]) ? 'hội thoại' : 'bài nói'} rồi trả lời</p>${playBtn}<p class="big">${esc(q[0])}</p><div class="opts" data-op></div><div data-tx></div>`; const L_ = dlgLines(d), ps = $('[data-ps]', b), go = () => { ps.textContent = 'Đang phát…'; saySeq(L_, c.live).then(ok => { if (ok) ps.textContent = 'Chạm để nghe lại'; }); }; $('[data-pl]', b).onclick = go; choose4(b, q[1], c, { after: () => { ps.textContent = 'Chạm để nghe lại'; $('[data-pl]', b).onclick = () => saySeq(L_); $('[data-tx]', b).innerHTML = dlgHtml(d); } }); go(); },
   /* Nhìn tranh hoặc nghe câu hỏi, các lựa chọn chỉ được đọc lên */
-  ears(b, { pic, say, opts }, c) {
-    b.innerHTML = `<p class="kick">${pic ? 'Câu nào tả đúng bức tranh?' : 'Nghe câu hỏi, chọn câu đáp đúng'}</p>${pic ? `<div class="pic_">${pic}</div>` : ''}${playBtn}<div class="opts" data-op></div>`; let o; o = choose4(b, opts, c, { full: 1, note: say ? esc(say) : '', after: () => { $('[data-pl]', b).onclick = () => Voice.say(`${say || ''} ${opts[0]}`); } });
+  ears(b, { pic, say, opts, vi }, c) {
+    b.innerHTML = `<p class="kick">${pic ? 'Câu nào tả đúng bức tranh?' : 'Nghe câu hỏi, chọn câu đáp đúng'}</p>${pic ? `<div class="pic_">${pic}</div>` : ''}${playBtn}<div class="opts" data-op></div>`; let o; o = choose4(b, opts, c, { full: 1, note: say ? `${esc(say)}${vi ? `<br>${esc(vi[0])}<br>${esc(opts[0])}<br>${esc(vi[1])}` : ''}` : vi ? `${esc(opts[0])}<br>${esc(vi)}` : '', after: () => { $('[data-pl]', b).onclick = () => Voice.say(`${say || ''} ${opts[0]}`); } });
     const v = r1(['warm', 'office', 'news']), v2 = r1(['young', 'deep', 'uncle']), ls = [...(say ? [[say, v]] : []), ...o.map((x, i) => [`${LET[i]}. ${x}`, say ? v2 : v])], B = $$('.opt', b), go = () => saySeq(ls, c.live, i => { const j = i - (say ? 1 : 0); B.forEach((e, z) => e.classList.toggle('sel', z === j)); }); $('[data-pl]', b).onclick = go; go();
   },
   /* Điền nhiều chỗ trong một đoạn */
   cloze(b, { d }, c) {
-    const G = d.g.map(shuf), pickd = d.g.map(() => null); let at = 0; b.innerHTML = `<p class="kick">Điền vào đoạn văn. Chạm chỗ trống rồi chọn từ</p><div class="card doc"><p class="kick">${esc(d.k)}: ${esc(d.t)}</p><p>${d.x.map((t, i) => esc(t) + (i < d.g.length ? `<button class="gapb" data-g="${i}"></button>` : '')).join('')}</p></div><div class="grid2" data-ch></div>`;
+    const G = d.g.map(shuf), pickd = d.g.map(() => null); let at = 0; b.innerHTML = `<p class="kick">Điền vào đoạn văn. Chạm chỗ trống rồi chọn từ</p><div class="card doc"><div class="row sp"><p class="kick">${esc(d.k)}: ${esc(d.t)}</p>${d.v ? trBtn : ''}</div><p>${d.x.map((t, i) => esc(t) + (i < d.g.length ? `<button class="gapb" data-g="${i}"></button>` : '')).join('')}</p>${d.v ? `<p class="vi_t">${esc(d.v[0])}</p>` : ''}</div><div class="grid2" data-ch></div>`;
     const dr = () => { $$('.gapb', b).forEach((e, i) => { e.textContent = pickd[i] || i + 1; e.classList.toggle('on', i === at); e.classList.toggle('f', !!pickd[i]); }); $('[data-ch]', b).innerHTML = G[at].map(x => `<button class="opt${pickd[at] === x ? ' sel' : ''}">${esc(x)}</button>`).join(''); $$('[data-ch] .opt', b).forEach((e, i) => e.onclick = () => { pickd[at] = G[at][i]; sfx('pick'); buzz(); const n = pickd.findIndex((x, j) => !x && j > at), m = n < 0 ? pickd.findIndex(x => !x) : n; if (m >= 0) at = m; dr(); }); go.disabled = pickd.some(x => !x); };
     const go = c.btn('Kiểm tra', () => { const r = pickd.map((x, i) => x === d.g[i][0]), n = r.filter(Boolean).length; $$('.gapb', b).forEach((e, i) => { e.classList.remove('on'); e.classList.add(r[i] ? 'y' : 'n'); if (!r[i]) e.innerHTML = `<s>${esc(pickd[i])}</s> ${esc(d.g[i][0])}`; e.disabled = true; }); $('[data-ch]', b).innerHTML = ''; c.clear(); c.done(n / r.length >= .7, { hd: `Đúng ${n}/${r.length} chỗ` }); }); $$('.gapb', b).forEach((e, i) => e.onclick = () => { at = i; sfx('tap'); dr(); }); dr();
   },
@@ -71,8 +71,8 @@ const canStress = w => !/[ -]/.test(w[0]) && /ˈ/.test(w[4]) && syl(w[4])[0] >= 
 const bankAt = lv => VOCAB.filter(v => (v.tr || '') === lv).map(v => v.w);
 const wordAt = (lv, ok) => { const a = bankAt(lv).filter(ok); return r1(a.length ? a : VOCAB.map(v => v.w).filter(ok)); };
 const DRILL = {
-  ears1: { ic: '🖼️', n: 'Nghe tả tranh', d: 'Kiểu TOEIC Part 1', f: () => { const x = Fresh.pick('pic', PIC, 1)[0]; return { t: 'ears', pic: x[0], opts: x[1] }; } },
-  ears2: { ic: '👂', n: 'Hỏi nhanh đáp nhanh', d: 'Kiểu TOEIC Part 2', f: lv => { const x = near('ask', ASK, lv, 1)[0]; return { t: 'ears', say: x[1], opts: x[2] }; } },
+  ears1: { ic: '🖼️', n: 'Nghe tả tranh', d: 'Kiểu TOEIC Part 1', f: () => { const x = Fresh.pick('pic', PIC, 1)[0]; return { t: 'ears', pic: x[0], opts: x[1], vi: x[2] }; } },
+  ears2: { ic: '👂', n: 'Hỏi nhanh đáp nhanh', d: 'Kiểu TOEIC Part 2', f: lv => { const x = near('ask', ASK, lv, 1)[0]; return { t: 'ears', say: x[1], opts: x[2], vi: x[3] }; } },
   duo: { ic: '🎧', n: 'Nghe hội thoại, bài nói', d: 'Nhiều giọng nam nữ khác nhau', f: lv => { const T = GR() < .6, d = near(T ? 'dlg' : 'tlk', T ? DLG : TLK, lv, 1)[0]; return { t: 'duo', d, q: r1(d.q) }; } },
   read4: { ic: '📖', n: 'Đọc hiểu', d: 'Email, thông báo, bài báo, quảng cáo', f: lv => { const d = near('doc', DOC, lv, 1)[0]; return { t: 'read4', d, q: r1(d.q) }; } },
   tfng: { ic: '⚖️', n: 'Đúng, sai, không nói tới', d: 'Kiểu IELTS Reading', f: lv => { const d = near('doc', DOC, lv, 1)[0]; return { t: 'tfng', d, f: r1(d.f) }; } },

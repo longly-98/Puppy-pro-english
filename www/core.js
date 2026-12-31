@@ -92,7 +92,7 @@ function gain(xp, bone) {
   const s = stats(); for (const b of BADGES) if (!P.bd.includes(b[0]) && b[4](s)) { P.bd.push(b[0]); out.push([b[1], `Huy hiệu mới: ${b[2]}`]); }
   save(); if (typeof Cloud !== 'undefined') Cloud.soon(); return out;
 }
-const QUESTS = () => [['xp', today() >= P.goal, `Đạt ${P.goal} XP`, Math.min(today(), P.goal), P.goal], ['rev', quest('rev') >= 10, 'Ôn 10 từ', Math.min(quest('rev'), 10), 10], ['npc', quest('npc') >= 1, 'Trò chuyện 1 lần', Math.min(quest('npc'), 1), 1], ['fed', !!quest('fed'), 'Cho cún ăn', quest('fed') ? 1 : 0, 1]];
+const QUESTS = () => [['xp', today() >= P.goal, `Đạt ${P.goal} XP`, Math.min(today(), P.goal), P.goal], ['rev', quest('rev') >= 10, 'Ôn 10 từ', Math.min(quest('rev'), 10), 10], (p => { const n = p ? p.it.filter(x => x[2]).length : 0, m = p ? Math.min(2, p.it.length) : 2; return ['pl', n >= m, `Xong ${m} việc hôm nay`, Math.min(n, m), m]; })(P.pl && P.pl.d === day() ? P.pl : null), ['fed', !!quest('fed'), 'Cho cún ăn', quest('fed') ? 1 : 0, 1]];
 const stats = () => { const d = Object.values(P.done); return { steps: d.reduce((a, x) => a + x.filter(Boolean).length, 0), units: d.filter(x => x.filter(Boolean).length === 5).length, best: P.best, words: Object.keys(P.srs).length, npc: P.n.npc, spoke: P.n.spoke, games: P.n.games, boss: P.n.boss || 0, saga: P.sg ? P.sg.e : 0 }; };
 /* Lặp lại ngắt quãng: đúng thì lên hộp, sai thì về hộp 0 */
 const unit = id => UNITS.find(u => u.id === id);

@@ -1,24 +1,20 @@
 {
- "v": 20,
- "name": "2.8.0",
+ "v": 21,
+ "name": "2.8.1",
  "shell": 2,
  "notes": [
-  "Mỗi câu hỏi có lời giải: vì sao đúng, vì sao lựa chọn kia sai, dẫn chứng trong bài và bản dịch",
-  "Thêm nghĩa cho 1.836 cụm từ ví dụ",
-  "Giọng đọc chờ câu hỏi hiện ra rồi mới đọc",
-  "Màn hình chính mới: mục tiêu và việc hôm nay ở ngay trên cùng",
-  "Gợi ý nên học gì khi bạn chưa biết chọn hoặc lâu chưa vào",
-  "Thông báo và lời giải không còn trượt ra, hiện ngay tại chỗ"
+  "Sửa lỗi trò chuyện bị trống khi cún có chúc phúc tăng tim",
+  "Trò chuyện có phần mở đầu: tình huống, ai nói trước, bạn cần làm gì"
  ],
  "files": {
-  "app.css": "702d05a40fb152ed81d46abdfded59ebb35021bb8a2b0286ae901bd014a33f86",
+  "app.css": "85e27f0b634f973a62d64be97d21b4e80b30406cb57d55f0d71319386ccb78d8",
   "app.js": "cfee0bfaf9398847c698d9ab3c4babbd51c507a0f6b14d6c76e1fd091cb1d59a",
   "art.js": "14ffc1481673489083a44e3fb114c8eefd2e6442e6d1fe5584bdc5e3f3e1f7e7",
   "audio.js": "8637d846c9fc7d587631c2710f7f2d9a7d2e41749d6119d86d63cd44a7271187",
   "backup.js": "8c7edf5ede098eebf1b88f603527f882ae4d39f983af0c69f412a7e48cd1fc4f",
   "bank.js": "ac9ea663262dac772b2dfa224ff88f23053abf13faeb8c1a0caf35e53ff64212",
   "bless.js": "547bc163227079be975dc4f4ab5f6d98a3305648bfed506f526f6de22af30f50",
-  "boot.js": "135a801d79755ee24c209e3bb345780955744a7a2d0436c9abc3ab882792d133",
+  "boot.js": "90c519d89a61fc9d3d032ec6d2476ea74a0ad7a848793445312be8bc149b0efe",
   "content.js": "d9fb6dbde605e17b08d7b233ecc2756053a20b79cdc6791d9c9ffd7254da23f7",
   "core.js": "bba650c599873b04f5e8b0b7344eed9d3b49024ebbf5bc39ddd9d01ce46864f1",
   "data.js": "535b7c98dc403f9d1b2c93770b588164f0908bc33a77654b068b13e113ec5dc5",
@@ -31,7 +27,7 @@
   "house.js": "efa21a7af21229dc49103348cf0ee7e2e2592d9ef56baf94ef4398ac12af649c",
   "index.html": "3f6ba32ad9ce0ad50b637fc84ee2984387d26e35dbb6ab2dde57784fdee8a401",
   "kho.js": "a6851da29dc8937b0b1663fb72fef24c617b2c2383e9de2b07e275d123b08f72",
-  "lesson.js": "24945dda0d3296d7fe21f6079e1eb7b0ee81b8c0f7b428d7f00b38b6e87efe8c",
+  "lesson.js": "04fee41dfe1b9fe8160721a13376d14fb1aac3a78bab3c55a0478c1cf218122a",
   "more.js": "206e8f4140c7ea4d085803ab9fbc496d8b6bd34211dcb827dc3f35b6af12e453",
   "nghia.js": "e5176d7d98a0f90787838d6fb7f7917355e7dbfbe1f665018f1fdf5b697599ff",
   "path.js": "a2b3bff3ff857bcf51c558a083ee6bb2658d0e1020c556b5e46b491e70d884c5",
@@ -43,7 +39,7 @@
   "settings.js": "3d09c25db88028a405df059fef4815795e3c380c4e95b3e77107753fc5ece13a",
   "sync.js": "401a8ec36ea592ce8bbae9b23d53625e19ab0bc38df066441956705a32f295fb",
   "truyen.js": "f2406b34bd383dc9ffe0dee1ae31c5c8f3d0019e078442eed1d3d3659938ab5b",
-  "ver.js": "2b0b14221c9a292faa91c7984bb4ff75618217feada38b1366bab93b16d8e668",
+  "ver.js": "638b07569f258bdfff958030749c258426c0f2d1224c445fe399aabeb2b38ea5",
   "voice.js": "5ee4ea33e11074d43075a9db076ba3960f959c7a2559f34fb26fd5971de29aca"
  }
 }

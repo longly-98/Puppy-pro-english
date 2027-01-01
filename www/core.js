@@ -167,12 +167,17 @@ const noNet = () => !Nat.post && navigator.onLine === false;
 /* Web app trên iPhone/iPad (không có vỏ native) */
 const IOSW = !Nat.post && (/iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+/** LAG: thời gian từ lúc hiện câu đến lúc đọc. late(fn): mọi lời đọc gọi trong fn đều chờ chừng ấy */
+const LAG = 750, late = (fn, ms = LAG) => { Voice.lag = ms; try { return fn(); } finally { Voice.lag = 0; } };
 const Voice = {
   pick() { const v = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(x => /^en[-_]US/i.test(x.lang)); return v.find(x => /samantha|ava|google us|aria|jenny/i.test(x.name)) || v[0]; },
   ok() { return Nat.post ? Nat.caps.tts : !!window.speechSynthesis; },
-  stop() { if (Nat.post) Nat.post({ c: 'stop' }); else if (window.speechSynthesis) speechSynthesis.cancel(); for (const k in Nat.wait) { Nat.wait[k](); delete Nat.wait[k]; } },
+  stop() { Voice.tok++; if (Nat.post) Nat.post({ c: 'stop' }); else if (window.speechSynthesis) speechSynthesis.cancel(); for (const k in Nat.wait) { Nat.wait[k](); delete Nat.wait[k]; } },
   /** Đọc câu tiếng Anh. slow=true đọc chậm. Trả về Promise khi đọc xong. */
-  say(text, slow, pitch, who) { try { return Voice.say_(text, slow, pitch, who); } catch (e) { console.error(e); delete document.documentElement.dataset.v; return Promise.resolve(); } },
+  /** Mỗi khi hiện câu mới, lag > 0: chờ người học nhìn thấy câu rồi mới đọc */
+  lag: 0, tok: 0,
+  say(text, slow, pitch, who) { const k = ++Voice.tok, ms = T_(Voice.lag); if (ms) { Voice.stop(); Voice.tok = k; return new Promise(r => setTimeout(r, ms)).then(() => k === Voice.tok ? Voice.say1(text, slow, pitch, who) : undefined); } return Voice.say1(text, slow, pitch, who); },
+  say1(text, slow, pitch, who) { try { return Voice.say_(text, slow, pitch, who); } catch (e) { console.error(e); delete document.documentElement.dataset.v; return Promise.resolve(); } },
   say_(text, slow, pitch = 1, who) {
     let cv = { id: '', pitch: 1 }; try { if (Voice.cast) cv = Voice.cast(who); } catch (e) { console.error(e); } const vol = P && P.set ? P.set.voi : 1; pitch = Math.max(.5, Math.min(1.9, pitch * cv.pitch));
     Voice.stop(); const rate = (P ? P.rate : 1) * (slow ? 0.6 : 0.95) * (cv.rate || 1);

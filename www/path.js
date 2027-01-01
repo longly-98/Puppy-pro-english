@@ -32,21 +32,21 @@ function noteMiss(s, ok) {
   else if (i >= 0) { P.miss[i].b = 0; P.miss[i].d = day() + 1; } else { P.miss.push({ en: s.en, vi: s.vi, q: s.q, opts: s.opts, p: s.p, b: 0, d: day() + 1 }); if (P.miss.length > 150) P.miss.shift(); }
 }
 /* ---------- Dạng bài từ câu sinh ra ---------- */
-const len = s => s.split(' ').length, tip = g => g.p ? PATID[g.p].tip : '';
+const len = s => s.split(' ').length;
 const sx = {
-  gap: g => ({ t: 'mcq', kick: 'Chọn phần còn thiếu', q: g.q, opts: g.opts, note: `${g.vi}<br>${tip(g)}`, sayAns: g.en, pk: g.p, sn: g }),
+  gap: g => ({ t: 'mcq', kick: 'Chọn phần còn thiếu', q: g.q, opts: g.opts, sayAns: g.en, pk: g.p, sn: g }),
   order: g => ({ t: 'order', en: g.en, vi: g.vi, pk: g.p, sn: g }),
   tr: g => ({ t: 'write1', mode: 'tr', en: g.en, vi: g.vi, pk: g.p, sn: g }),
   dic: g => ({ t: 'write1', mode: 'dic', en: g.en, vi: g.vi, sn: g }),
   say: g => ({ t: 'speak', en: g.en, vi: g.vi }),
   /* nghe câu, chọn nghĩa */
-  mean: (g, tr) => { const o = []; for (let i = 0; i < 30 && o.length < 2; i++) { const x = make(r1(patsOf(tr)), tr).vi; if (x !== g.vi && !o.includes(x)) o.push(x); } return { t: 'mcq', kick: 'Nghe câu, chọn nghĩa', big: 1, say: g.en, opts: [g.vi, ...o], note: g.en, sn: g }; }
+  mean: (g, tr) => { const o = []; for (let i = 0; i < 30 && o.length < 2; i++) { const x = make(r1(patsOf(tr)), tr).vi; if (x !== g.vi && !o.includes(x)) o.push(x); } return { t: 'mcq', kick: 'Nghe câu, chọn nghĩa', big: 1, say: g.en, opts: [g.vi, ...o], sn: g }; }
 };
 /** Câu vừa phải thì xếp chữ, câu dài thì điền chỗ trống */
 const auto = g => g.q && (len(g.en) > 9 || GR() < .45) ? sx.gap(g) : len(g.en) > 11 ? sx.dic(g) : sx.order(g);
 function replyEx(tr, heard) {
   const lv = LV.includes(tr) ? tr : P.lv, i = LV.indexOf(lv), pool = REPLY.filter(r => Math.abs(LV.indexOf(r[0]) - i) <= (i === 3 ? 1 : 0) || r[0] === lv), r = r1(pool), o = pick(pool.filter(x => x !== r), 2);
-  return { t: 'mcq', kick: heard ? 'Nghe rồi chọn câu đáp hợp nhất' : 'Bạn đáp lại thế nào?', big: heard ? 1 : 0, say: r[1][0], q: heard ? '' : r[1][0], opts: [r[2][0], ...o.map(x => x[2][0])], note: `${r[1][0]} ${r[1][1]}<br>${r[2][0]} ${r[2][1]}`, sayAns: r[2][0] };
+  return { t: 'mcq', kick: heard ? 'Nghe rồi chọn câu đáp hợp nhất' : 'Bạn đáp lại thế nào?', big: heard ? 1 : 0, say: r[1][0], q: heard ? '' : r[1][0], opts: [r[2][0], ...o.map(x => x[2][0])], rp: [r[1], r[2]], sayAns: r[2][0] };
 }
 /** Ôn xen kẽ: câu từng sai, từ đến hạn, mẫu câu đến hạn */
 function mix(k, tr, skip = []) {

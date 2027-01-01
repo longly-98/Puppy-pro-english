@@ -3,6 +3,7 @@
 Cần: pip install cmudict"""
 import cmudict, glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CUM = dict(l.strip().split(' => ', 1) for l in open(ROOT+'/content/dich/cumtu.txt', encoding='utf8') if ' => ' in l)
 D = cmudict.dict()
 VOW = dict(AA='ɑ', AE='æ', AH='ʌ', AO='ɔ', AW='aʊ', AY='aɪ', EH='ɛ', ER='ɝ', EY='eɪ', IH='ɪ', IY='i', OW='oʊ', OY='ɔɪ', UH='ʊ', UW='u')
 CON = dict(B='b', CH='tʃ', D='d', DH='ð', F='f', G='ɡ', HH='h', JH='dʒ', K='k', L='l', M='m', N='n', NG='ŋ', P='p', R='r', S='s', SH='ʃ', T='t', TH='θ', V='v', W='w', Y='j', Z='z', ZH='ʒ')
@@ -97,7 +98,7 @@ for n, line in enumerate(open(ROOT+'/content/kho/1-tu-vung.txt', encoding='utf8'
             w, vi, c = x.split('=')
             if w in ws or w in nth: warn.append(f'kho: "{w}" đã có, bỏ qua'); continue
             nth[w] = 1
-            try: bank[-1]['w'].append([w, vi, c, '', ipa(w), form(w, c)])
+            try: bank[-1]['w'].append([w, vi, c, CUM.get(c) or errs.append('thiếu nghĩa cụm từ: '+c) or '', ipa(w), form(w, c)])
             except KeyError as e: errs.append(f'kho: thiếu phiên âm {e}')
 for b in bank:
     if len(b['w']) < 12: errs.append(f"kho {b['vi']}: chỉ còn {len(b['w'])} từ")
@@ -270,7 +271,15 @@ open(ROOT+'/www/content.js', 'w', encoding='utf8').write('/* Tự sinh bởi scr
 J = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
 open(ROOT+'/www/bank.js', 'w', encoding='utf8').write('/* Tự sinh từ content/kho */\nvar BANK='+J(bank)+',REPLY='+J(reply)+',ESSAY='+J(essay)+';\n')
 open(ROOT+'/www/truyen.js', 'w', encoding='utf8').write('/* Tự sinh từ content/truyen: truyện dài kỳ */\nvar SAGA='+J(SG)+';\n')
-open(ROOT+'/www/dich.js', 'w', encoding='utf8').write('/* Tự sinh từ content/dich: nghĩa từ (GL) và bản dịch câu hỏi, đáp án (TV) */\nvar GL='+J(GL)+',\nTV='+J(TV)+',\nTEN='+J(TEN)+';\n')
+# ---------- Giải thích đáp án ----------
+GIAI = {'hoi': {}, 'nhom': {}, 'dien': {}, 'bai': {}}
+for l in open(ROOT+'/content/dich/giaithich.txt', encoding='utf8'):
+    if l[0] == '#' or not l.strip(): continue
+    z = [y.strip() for y in l.strip().split(' ; ')]
+    if z[0] in ('hoi', 'nhom'): GIAI[z[0]][z[1]] = z[2]
+    elif z[0] == 'dien': GIAI['dien'][z[1]] = z[2:]
+    else: GIAI['bai'].setdefault(z[0], {})[z[1]] = [[int(i) for i in z[2].split(',')]] + z[3:]
+open(ROOT+'/www/dich.js', 'w', encoding='utf8').write('/* Tự sinh từ content/dich: nghĩa từ (GL) và bản dịch câu hỏi, đáp án (TV) */\nvar GL='+J(GL)+',\nTV='+J(TV)+',\nTEN='+J(TEN)+',\nGIAI='+J(GIAI)+';\n')
 open(ROOT+'/www/kho.js', 'w', encoding='utf8').write('/* Tự sinh từ content/kho: bài luyện và đề thi */\nvar '+',\n'.join(k+'='+J(v) for k, v in KHO.items())+';\n')
 print(', '.join(f'{k} {len(v)}' for k, v in KHO.items()))
 print(len(bank), 'chủ đề,', sum(len(b['w']) for b in bank), 'từ kho,', len(reply), 'cặp phản xạ,', len(essay), 'đề viết')

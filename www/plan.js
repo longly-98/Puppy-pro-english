@@ -60,9 +60,15 @@ const Plan = {
   row([k, a], z = 0) { const n = k === 'step' ? Plan.ahead(z) : null, s = k === 'saga' ? Saga.next() : null, B = k === 'boss' ? Boss.set() : null; return k === 'rev' ? ['🔁', 'Quick Review', `Ôn từ sắp quên, ${Math.min(15, due().length)} từ, 3 phút`] : k === 'step' ? [n[0].ic, `${n[0].en}: ${STEPS[n[1]][0]}`, `${n[0].vi}, 4 phút`] : k === 'saga' ? ['📖', s ? Saga.label(s) : 'Story Replay', 'Truyện, 5 phút'] : k === 'npc' ? ['💬', 'Quick Talk', 'Đối đáp ngắn, 3 phút'] : k === 'boss' ? [B.ic, `Boss: ${B.n}`, 'Vượt cả cụm bài, 5 phút'] : k === 'exam' ? ['📝', `${EXAMS[a].n}`, 'Thi thử, ' + EXAMS[a].tm] : [DRILL[a].ic, DRILL[a].n, 'Luyện dạng bài, 4 phút']; },
   run([k, a]) { if (k === 'rev') return due().length ? review(due().slice(0, 15)) : (Plan.tick('rev'), save(), render(), toast('Không còn từ nào cần ôn.')); if (k === 'step') return startStep(...nextStep()); if (k === 'saga') return Saga.next() ? Saga.play(Saga.st().e) : Saga.hub(); if (k === 'boss') return Boss.intro(); if (k === 'npc') return meet(); if (k === 'exam') return Exam.intro(a, P.sp && P.sp.k === a ? Sprint.tier(P.sp) : 1); drill(a); },
   go() { const x = Plan.get().it.find(y => !y[2]); if (x) Plan.run(x); else render(); },
-  html() {
-    const p = Plan.get(), dn = p.it.filter(x => x[2]).length, all = dn === p.it.length, s = Sprint.on(), at = p.it.findIndex(x => !x[2]);
-    return `<section class="card stack pln"><div class="row sp"><h2>${all ? 'Xong việc hôm nay! 🎉' : 'Hôm nay'}</h2><div class="seg ds_" role="group" aria-label="Thời gian mỗi ngày">${DOSE.map(x => `<button data-ds="${x[0]}" aria-pressed="${x[1] === p.m}">${x[1]} phút</button>`).join('')}</div></div>${s ? `<p class="sm mut">Nước rút ${SPRINT[s.k].n}: ngày ${Sprint.no(s)}/${s.n}</p>` : ''}<div>${p.it.map((x, i) => { const r = Plan.row(x, p.it.slice(0, i).filter(y => !y[2] && y[0] === 'step').length); return `<button class="li pl_${x[2] ? ' dn' : i === at ? ' cu' : ''}" data-pl="${i}"${x[2] ? ' disabled' : ''}><span class="pi">${x[2] ? '✅' : r[0]}</span><span class="grow"><b>${esc(r[1])}</b>${x[2] ? '' : `<br><span class="mut sm">${esc(r[2])}</span>`}</span>${x[2] ? '' : ico('go')}</button>`; }).join('')}</div>${all ? '<p class="mut sm">Muốn học tiếp thì cứ học, không giới hạn. Muốn nghỉ thì mai gặp lại.</p>' : ''}</section>`;
+  /** Số phút ước tính của một việc */
+  mins: ([k, a]) => ({ rev: 3, step: 4, saga: 5, npc: 3, boss: 5, exam: (EXAMS[a] && parseInt(EXAMS[a].tm)) || 30 }[k] || 4),
+  html(pup = '') {
+    const p = Plan.get(), dn = p.it.filter(x => x[2]).length, n = p.it.length, all = dn === n, s = Sprint.on(), at = p.it.findIndex(x => !x[2]), t = today(), name = (x, i) => Plan.row(x, p.it.slice(0, i).filter(y => !y[2] && y[0] === 'step').length), nx = all ? nextStep() : null, cu = all ? null : name(p.it[at], at);
+    return `<section class="tdy pln"><div class="tdh"><button data-pet aria-label="Cún của bạn">${pup}</button><div class="grow"><h1>${all ? 'Goal reached! 🎉' : "Today's Goal"}</h1><p>${esc(Hint.line())}</p></div></div>
+    <div class="tdp"><div class="sgs" role="progressbar" aria-label="Việc hôm nay" aria-valuenow="${dn}" aria-valuemax="${n}">${p.it.map((x, i) => `<i class="${x[2] ? 'on' : i === at ? 'cu' : ''}"></i>`).join('')}</div><div class="row sp"><b>${dn}/${n} việc xong</b><span>${Math.min(t, 9999)}/${P.goal} XP</span></div></div>
+    <button class="go_" data-next>${ico('go')}<span>${all ? `Học thêm: ${esc(nx[0].en)}` : `${dn ? 'Làm tiếp' : 'Bắt đầu'}: ${esc(cu[1])}`}</span></button>
+    <div class="tdl">${p.it.map((x, i) => { const r = name(x, i); return `<button class="pl_${x[2] ? ' dn' : i === at ? ' cu' : ''}" data-pl="${i}"${x[2] ? ' disabled' : ''}><span class="pn_">${x[2] ? ico('ok') : i + 1}</span><span class="pi">${r[0]}</span><span class="grow"><b>${esc(r[1])}</b>${x[2] ? '' : `<small>${esc(r[2])}</small>`}</span>${x[2] ? '' : ico('go')}</button>`; }).join('')}</div>
+    <div class="row sp tdf"><div class="seg ds_" role="group" aria-label="Thời gian mỗi ngày">${DOSE.map(x => `<button data-ds="${x[0]}" aria-pressed="${x[1] === p.m}">${x[1]} phút</button>`).join('')}</div><button class="hnb" data-hint>💡 Gợi ý</button></div>${s ? `<p class="sm">🏃 ${SPRINT[s.k].n}: ngày ${Sprint.no(s)}/${s.n}, mục tiêu ${vnum(s.tg)}</p>` : ''}</section>`;
   },
   bind(m) { $$('[data-pl]', m).forEach(b => b.onclick = () => { sfx('pop'); buzz(); Plan.run(Plan.get().it[+b.dataset.pl]); }); $$('[data-ds]', m).forEach(b => b.onclick = () => { P.goal = +b.dataset.ds; sfx('pick'); save(); const y = scrollY; render(); scrollTo(0, y); }); }
 };
@@ -72,3 +78,36 @@ function extraView(m) {
   m.innerHTML = `<div><h1>Extra Practice</h1><p class="mut">Học thêm theo ý thích, ngoài bài học chính.</p></div><section class="stack"><h2>Story</h2><button class="sgb" data-x="saga" style="--a:${S[0]};--b:${S[1]}">${Saga.fx(S[2])}<span class="se_">${x ? x.m ? x.m.e : x.e.ic : '📚'}</span><span class="grow"><small>The Line 212 Case, ${dn}/${NODES.length}</small><b>${x ? esc(Saga.label(x)) : 'Season 1 complete'}</b></span>${ico('go')}</button></section><section class="stack"><h2>Challenges</h2><div class="two_">${tl('boss', 'bs_', B.ic, 'Boss Battle', `Thắng ${B.n} để vượt ${B.left.length} bài`)}${tl('sprint', 'sp_', '🏃', 'Exam Sprint', on ? `${SPRINT[on.k].n}, ngày ${Sprint.no(on)}/${on.n}` : s ? 'Xem kết quả đợt vừa rồi' : 'Kế hoạch 14 hoặc 30 ngày')}</div></section><section class="stack"><h2>Practice</h2><div class="two_">${tl('drill', 'dr_', '🎯', 'Skill Drills', `${Object.keys(DRILL).length} dạng bài, có giải thích`)}${tl('talk', 'tk_', '💬', 'Quick Talk', 'Đối đáp ngắn, 3 phút')}</div></section>`;
   const A = { saga: Saga.hub, boss: Boss.intro, sprint: Sprint.open, drill: drillHub, talk: meet }; $$('[data-x]', m).forEach(b => b.onclick = () => { sfx('tap'); buzz(); A[b.dataset.x](); });
 }
+/* ---------- Gợi ý: học gì tiếp theo ---------- */
+const Hint = {
+  IDLE: 25000, REST: 600000, at: Date.now(), last: 0,
+  /** Số ngày kể từ lần học gần nhất trước hôm nay, 0 nếu chưa học ngày nào */
+  gap() { const d = day(), k = Object.keys(P.hist).map(Number).filter(x => x < d && P.hist[x] > 0); return k.length ? d - Math.max(...k) : 0; },
+  /** Một câu cho biết hôm nay đang ở đâu và nên làm gì */
+  line() {
+    const p = Plan.get(), L = p.it.filter(x => !x[2]), m = L.reduce((a, x) => a + Plan.mins(x), 0), h = new Date().getHours(), g = Hint.gap();
+    if (!L.length) return 'Bạn đã xong việc hôm nay. Nghỉ ngơi, hoặc học thêm tùy thích.'; if (L.length < p.it.length) return `Còn ${L.length} việc, khoảng ${m} phút nữa là xong.`;
+    if (g >= 2) return `Bạn nghỉ ${g} ngày rồi. Làm một việc nhỏ trước nhé.`; if (P.st > 0 && !today() && h >= 19) return `Học một việc để giữ chuỗi ${P.st} ngày nhé.`;
+    return `${h < 4 || h >= 18 ? 'Chào buổi tối' : h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : 'Chào buổi chiều'}! Hôm nay có ${L.length} việc, khoảng ${m} phút.`;
+  },
+  /** Ba việc hợp nhất lúc này: [biểu tượng, tên, lý do, hàm chạy] */
+  list(why) {
+    const o = [], s = Sprint.on(), d = due().length, nx = nextStep(), dk = Object.entries(P.dk || {}).filter(([k, v]) => DRILL[k] && v < .65).sort((a, b) => a[1] - b[1])[0], sg = Saga.next(), G = GAMES.filter(g => !g.off), gm = G[(day() + o.length) % G.length], add = (...x) => o.push(x);
+    if (s && Sprint.exam(s)) add('📝', EXAMS[s.k].n, 'Tới ngày thi thử của đợt nước rút', () => Exam.intro(s.k, Sprint.tier(s))); if (d >= 3) add('🔁', 'Quick Review', `${d} từ sắp quên, ôn 3 phút là nhớ lại`, () => review(due().slice(0, 15)));
+    if (why === 'back' && sg) add('📖', Saga.label(sg), 'Nghe truyện để lấy lại nhịp, 5 phút', () => Plan.run(['saga', ''])); add(nx[0].ic, `${nx[0].en}: ${STEPS[nx[1]][0]}`, 'Chặng tiếp theo trong lộ trình, 4 phút', () => startStep(...nx));
+    if (dk) add(DRILL[dk[0]].ic, DRILL[dk[0]].n, `Dạng bạn hay sai, mới đúng ${Math.round(dk[1] * 100)}%`, () => drill(dk[0])); if (sg && why !== 'back') add('📖', Saga.label(sg), 'Xem tập truyện tiếp theo, 5 phút', () => Plan.run(['saga', ''])); add(gm.ic, gm.n, 'Chơi một ván cho đỡ mỏi, vẫn ôn được từ', () => gm.run());
+    return o.slice(0, 3);
+  },
+  open(why = 'ask') {
+    const L = Hint.list(why), g = Hint.gap(); Hint.last = Hint.at = Date.now();
+    sheet(`<div class="c"><div class="hpu">${puppy(why === 'back' ? 'yay' : 'hi', undefined, 0, fv())}</div><h2>${why === 'back' ? 'Welcome back!' : 'What next?'}</h2><p class="mut">${why === 'back' ? `Bạn nghỉ ${g} ngày rồi. Chọn một việc nhẹ để bắt đầu lại.` : why === 'idle' ? 'Chưa biết học gì? Thử một trong ba việc này.' : 'Ba việc hợp với bạn nhất lúc này.'}</p></div><div class="stack">${L.map((x, i) => `<button class="hop" data-h="${i}"><span class="pi">${x[0]}</span><span class="grow"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span>${ico('go')}</button>`).join('')}</div><button class="btn txt" data-c>Để sau</button>`, (v, c) => { v.classList.add('mid'); $('[data-c]', v).onclick = c; $$('[data-h]', v).forEach(b => b.onclick = () => { sfx('power'); c(); L[b.dataset.h][3](); }); });
+  },
+  /** Bảy ngày gần nhất và điểm danh */
+  week(ck) {
+    const d = day(), nm = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], wd = new Date().getDay();
+    return `<section class="card wks"><div class="wk7" aria-label="Bảy ngày qua">${[6, 5, 4, 3, 2, 1, 0].map(i => { const v = P.hist[d - i] || 0; return `<span class="${v >= P.goal ? 'ok' : v ? 'hf' : ''}${i ? '' : ' nw'}"><i>${v ? ico('ok') : ''}</i>${i ? nm[(wd - i + 7) % 7] : 'Nay'}</span>`; }).join('')}</div>${ck.can ? `<button class="ckb" data-ck>🎁 Điểm danh, nhận ${CK[ck.n]} XP</button>` : ''}</section>`;
+  },
+  /** Đứng yên ở trang chọn bài một lúc thì gợi ý, mỗi 10 phút nhiều nhất một lần */
+  tick() { const n = Date.now(); if (window.PP_FAST || !P || !P.lv || playing || document.hidden || !['home', 'rev', 'extra'].includes(tab) || $('#layer').firstChild || n - Hint.at < Hint.IDLE || n - Hint.last < Hint.REST) return; Hint.open('idle'); }
+};
+if (document.addEventListener) { for (const k of ['pointerdown', 'keydown', 'scroll', 'visibilitychange']) document.addEventListener(k, () => { Hint.at = Date.now(); }, { capture: true, passive: true }); setInterval(() => { if (playing) Hint.at = Date.now(); Hint.tick(); }, 2000); }

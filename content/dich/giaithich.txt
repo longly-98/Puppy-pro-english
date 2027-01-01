@@ -1,0 +1,481 @@
+# Giải thích đáp án. Câu hỏi đọc, nghe: tên bài ; câu ; số thứ tự câu dẫn chứng (từ 0) ; ghi chú
+# Hỏi đáp, nhóm từ, điền đoạn văn: loại ; số thứ tự ; ghi chú (điền đoạn văn: mỗi chỗ trống một ghi chú)
+A Trip to the Zoo ; q0 ; 2
+A Trip to the Zoo ; q1 ; 3
+A Trip to the Zoo ; q2 ; 5,6
+A Trip to the Zoo ; f0 ; 4
+A Trip to the Zoo ; f1 ; 6 ; Bài báo trời sẽ nóng, không phải mưa.
+A Trip to the Zoo ; f2 ; 2 ; Lucy chỉ nhắc gia đình mình, không nói Ben có anh em hay không.
+Library Hours ; q0 ; 2
+Library Hours ; q1 ; 3
+Library Hours ; q2 ; 4
+Library Hours ; f0 ; 3
+Library Hours ; f1 ; 5
+Library Hours ; f2 ; 3 ; Bài chỉ nói về giờ mở cửa và mượn sách, không nhắc tới máy tính.
+Marta's Day ; q0 ; 0
+Marta's Day ; q1 ; 2
+Marta's Day ; q2 ; 6
+Marta's Day ; f0 ; 1
+Marta's Day ; f1 ; 6 ; Two sons là hai con trai.
+Marta's Day ; f2 ; 6 ; Bài nói Marta nấu cho con, không nói các con có phụ hay không.
+Room for Rent ; q0 ; 2
+Room for Rent ; q1 ; 4
+Room for Rent ; q2 ; 6 ; After 5 p.m. là buổi chiều tối.
+Room for Rent ; f0 ; 5
+Room for Rent ; f1 ; 3
+Room for Rent ; f2 ; 6 ; Bài chỉ cho giờ gọi, không nói bà Lee sống ở đâu.
+A Beach Vacation ; q0 ; 1
+A Beach Vacation ; q1 ; 2
+A Beach Vacation ; q2 ; 5
+A Beach Vacation ; f0 ; 4
+A Beach Vacation ; f1 ; 6
+A Beach Vacation ; f2 ; 3 ; Bài không nói gì về khách sạn.
+Easy Egg Toast ; q0 ; 1
+Easy Egg Toast ; q1 ; 2
+Easy Egg Toast ; q2 ; 4
+Easy Egg Toast ; f0 ; 7 ; You can là có thể, không phải bắt buộc (must).
+Easy Egg Toast ; f1 ; 6
+Easy Egg Toast ; f2 ; 0 ; Bài chỉ dạy cách làm, không nhắc tới Nhật Bản.
+A New Dentist Appointment ; q0 ; 2
+A New Dentist Appointment ; q1 ; 3 ; The same morning là sáng cùng ngày, tức sáng thứ Năm.
+A New Dentist Appointment ; q2 ; 4
+A New Dentist Appointment ; q3 ; 5
+A New Dentist Appointment ; f0 ; 2
+A New Dentist Appointment ; f1 ; 6
+A New Dentist Appointment ; f2 ; 1 ; Email chỉ nhắc lịch hẹn, không nói anh ấy bị gì.
+Planning the Party ; q0 ; 2,3
+Planning the Party ; q1 ; 6
+Planning the Party ; q2 ; 8,9
+Planning the Party ; q3 ; 14
+Planning the Party ; f0 ; 4,5
+Planning the Party ; f1 ; 12,13,14 ; Anna là người ở nhà trang trí, Kim là khách đến phụ.
+Planning the Party ; f2 ; 1 ; Không ai nói tiệc này để mừng dịp gì.
+The Newspaper Dog ; q0 ; 2,3
+The Newspaper Dog ; q1 ; 5
+The Newspaper Dog ; q2 ; 6
+The Newspaper Dog ; q3 ; 8
+The Newspaper Dog ; f0 ; 1
+The Newspaper Dog ; f1 ; 6
+The Newspaper Dog ; f2 ; 0 ; Bài cho tuổi của ông Grady, không cho tuổi của Biscuit.
+The Riverside Hotel ; q0 ; 1
+The Riverside Hotel ; q1 ; 5 ; Loud và hard to sleep cho thấy vấn đề là tiếng ồn.
+The Riverside Hotel ; q2 ; 6
+The Riverside Hotel ; q3 ; 8
+The Riverside Hotel ; f0 ; 2
+The Riverside Hotel ; f1 ; 7
+The Riverside Hotel ; f2 ; 3 ; Bài có nhắc chuyến thuyền nhưng không nói giá.
+Pool Rules ; q0 ; 2
+Pool Rules ; q1 ; 3
+Pool Rules ; q2 ; 6
+Pool Rules ; q3 ; 8
+Pool Rules ; f0 ; 7
+Pool Rules ; f1 ; 4
+Pool Rules ; f2 ; 5 ; Bài chỉ có nội quy, không nhắc tới lớp dạy bơi.
+New Friends at School ; q0 ; 3
+New Friends at School ; q1 ; 5
+New Friends at School ; q2 ; 9
+New Friends at School ; q3 ; 11
+New Friends at School ; f0 ; 5
+New Friends at School ; f1 ; 10
+New Friends at School ; f2 ; 0 ; Thư không nhắc tuổi của ai.
+Cooking Class ; q0 ; 1
+Cooking Class ; q1 ; 4
+Cooking Class ; q2 ; 8
+Cooking Class ; q3 ; 9
+Cooking Class ; f0 ; 7
+Cooking Class ; f1 ; 9
+Cooking Class ; f2 ; 2 ; Bài chỉ nói ông dạy nấu ăn, không nói ông có nhà hàng.
+The Wallet on the Bench ; q0 ; 0
+The Wallet on the Bench ; q1 ; 10,11
+The Wallet on the Bench ; q2 ; 7
+The Wallet on the Bench ; q3 ; 2,6,7 ; Leo đang cần tiền mà vẫn tìm cách trả ví, nên truyện nói về lòng trung thực.
+The Wallet on the Bench ; f0 ; 2,3
+The Wallet on the Bench ; f1 ; 6,7,9 ; Leo gọi cho chủ ví và gặp ông để trả lại.
+The Wallet on the Bench ; f2 ; 11 ; Ông chỉ nhắc tấm ảnh hồi nhỏ, không nói con gái đang sống ở đâu.
+Elevator Repairs ; q0 ; 3
+Elevator Repairs ; q1 ; 4
+Elevator Repairs ; q2 ; 7
+Elevator Repairs ; q3 ; 10 ; Appreciate your patience là cảm ơn vì mọi người đã kiên nhẫn.
+Elevator Repairs ; f0 ; 5
+Elevator Repairs ; f1 ; 8 ; Chỉ người khó đi cầu thang mới được làm ở nhà.
+Elevator Repairs ; f2 ; 4 ; Bài nói vì sao bị chậm, không nói chi phí.
+A City Without Cars ; q0 ; 0,1
+A City Without Cars ; q1 ; 4
+A City Without Cars ; q2 ; 6
+A City Without Cars ; q3 ; 9
+A City Without Cars ; q4 ; 10
+A City Without Cars ; f0 ; 1 ; The first Sunday là chỉ Chủ nhật đầu tiên của tháng.
+A City Without Cars ; f1 ; 9
+A City Without Cars ; f2 ; 10 ; Bài chỉ nói về Lakeview, không nhắc thành phố khác.
+Why We Forget Names ; q0 ; 4
+Why We Forget Names ; q1 ; 5
+Why We Forget Names ; q2 ; 8
+Why We Forget Names ; q3 ; 12
+Why We Forget Names ; f0 ; 2,3
+Why We Forget Names ; f1 ; 10
+Why We Forget Names ; f2 ; 4 ; Bài không so sánh nam và nữ.
+Front Desk Job ; q0 ; 3
+Front Desk Job ; q1 ; 4
+Front Desk Job ; q2 ; 8
+Front Desk Job ; q3 ; 7 ; Danh sách này không có bảo hiểm y tế.
+Front Desk Job ; f0 ; 6
+Front Desk Job ; f1 ; 5
+Front Desk Job ; f2 ; 4 ; Bài không cho biết số phòng.
+Learning to Drive at 60 ; q0 ; 3,4
+Learning to Drive at 60 ; q1 ; 7,8
+Learning to Drive at 60 ; q2 ; 9,10 ; Trượt hai lần cộng một lần đỗ là ba lần.
+Learning to Drive at 60 ; q3 ; 11,12 ; Bà đến mà không báo trước, nên con gái hẳn rất bất ngờ.
+Learning to Drive at 60 ; f0 ; 2
+Learning to Drive at 60 ; f1 ; 5
+Learning to Drive at 60 ; f2 ; 11 ; Bà có lái xe tới nhà con, nhưng bài không nói bà mua xe mới.
+Return Policy ; q0 ; 3
+Return Policy ; q1 ; 5
+Return Policy ; q2 ; 6
+Return Policy ; q3 ; 9
+Return Policy ; f0 ; 2 ; Hai tuần vẫn nằm trong hạn 30 ngày.
+Return Policy ; f1 ; 4 ; Store credit là tiền để mua tiếp tại cửa hàng, không phải tiền mặt.
+Return Policy ; f2 ; 9 ; Bài không nhắc tới thẻ thành viên.
+Work Before College? ; q0 ; 0
+Work Before College? ; q1 ; 5
+Work Before College? ; q2 ; 8,9,10 ; Joel kể chuyện anh mình để cảnh báo rằng đi làm rồi dễ bỏ học luôn.
+Work Before College? ; q3 ; 13
+Work Before College? ; f0 ; 1
+Work Before College? ; f1 ; 8,9,10 ; Anh ấy chưa quay lại học vì khó bỏ tiền lương.
+Work Before College? ; f2 ; 12 ; Priya chỉ góp ý, không nói mình làm nghề gì.
+The Vegetable Building ; q0 ; 0 ; Shoe factory là nhà máy làm giày.
+The Vegetable Building ; q1 ; 4
+The Vegetable Building ; q2 ; 7,8
+The Vegetable Building ; q3 ; 9
+The Vegetable Building ; f0 ; 2
+The Vegetable Building ; f1 ; 6
+The Vegetable Building ; f2 ; 5 ; Bài nói rau được đưa tới cửa hàng, không nhắc nhà hàng.
+The Four-Day Week ; q0 ; 1,6 ; Công ty này hài lòng, nhưng người phản đối nói nơi khác khó làm theo.
+The Four-Day Week ; q1 ; 5
+The Four-Day Week ; q2 ; 7
+The Four-Day Week ; q3 ; 4 ; Squeeze five days into four là dồn việc của năm ngày vào bốn ngày.
+The Four-Day Week ; q4 ; 1
+The Four-Day Week ; f0 ; 3 ; Fell by a third là giảm một phần ba.
+The Four-Day Week ; f1 ; 0 ; For the same pay là giữ nguyên lương.
+The Four-Day Week ; f2 ; 7 ; Bệnh viện chỉ là ví dụ của người phản đối.
+Sleep and Memory ; q0 ; 0
+Sleep and Memory ; q1 ; 4
+Sleep and Memory ; q2 ; 5,6
+Sleep and Memory ; q3 ; 2 ; Discarding đi đối lại với strengthening (củng cố), nên nghĩa là bỏ đi.
+Sleep and Memory ; q4 ; 9,10
+Sleep and Memory ; f0 ; 1,2
+Sleep and Memory ; f1 ; 7
+Sleep and Memory ; f2 ; 9 ; Bài không so sánh theo độ tuổi.
+The Furniture Order ; q0 ; 4
+The Furniture Order ; q1 ; 4 ; Nhận bốn ghế, một ghế gãy chân, nên còn ba ghế tốt.
+The Furniture Order ; q2 ; 6
+The Furniture Order ; q3 ; 9
+The Furniture Order ; q4 ; 10
+The Furniture Order ; f0 ; 2
+The Furniture Order ; f1 ; 7 ; Email bị trả lại vì địa chỉ không tồn tại.
+The Furniture Order ; f2 ; 2 ; Bài chỉ nói về đơn hàng này.
+Mass Tourism: Gains and Losses ; q0 ; 6,7
+Mass Tourism: Gains and Losses ; q1 ; 4
+Mass Tourism: Gains and Losses ; q2 ; 7,8 ; Cả bài không nhắc tới việc đóng sân bay.
+Mass Tourism: Gains and Losses ; q3 ; 4 ; Rents climb beyond the reach of residents là tiền thuê cao tới mức dân không trả nổi.
+Mass Tourism: Gains and Losses ; q4 ; 10
+Mass Tourism: Gains and Losses ; f0 ; 1
+Mass Tourism: Gains and Losses ; f1 ; 9 ; Annoy là làm khó chịu.
+Mass Tourism: Gains and Losses ; f2 ; 8 ; Bài nói nên hạn chế, không nói đang bị cấm.
+Repair, Don't Replace ; q0 ; 1
+Repair, Don't Replace ; q1 ; 5
+Repair, Don't Replace ; q2 ; 7
+Repair, Don't Replace ; q3 ; 8
+Repair, Don't Replace ; q4 ; 8 ; Luật sẽ buộc công ty phải làm, nên oblige gần nghĩa với force.
+Repair, Don't Replace ; f0 ; 2
+Repair, Don't Replace ; f1 ; 1
+Repair, Don't Replace ; f2 ; 1 ; Bài không cho biết bao nhiêu món sửa được.
+The Business Forum ; q0 ; 7,11 ; Luis viết ngày 12 tháng 9, trước ngày 20, nên được giá sớm.
+The Business Forum ; q1 ; 8,12
+The Business Forum ; q2 ; 3,13 ; Bốn trong sáu người chọn workshop bán hàng online, ở Room 2.
+The Business Forum ; q3 ; 16
+The Business Forum ; q4 ; 14,15
+The Business Forum ; f0 ; 4,5
+The Business Forum ; f1 ; 13
+The Business Forum ; f2 ; 12 ; Luis không nói mình từng dự hay chưa.
+Disappearing Languages ; q0 ; 1,2
+Disappearing Languages ; q1 ; 2
+Disappearing Languages ; q2 ; 6,7
+Disappearing Languages ; q3 ; 9
+Disappearing Languages ; q4 ; 12
+Disappearing Languages ; f0 ; 0
+Disappearing Languages ; f1 ; 10
+Disappearing Languages ; f2 ; 9 ; Bài không nhắc tới chi phí.
+Buying Movie Tickets ; q0 ; 0
+Buying Movie Tickets ; q1 ; 3
+Buying Movie Tickets ; q2 ; 6,7
+A New Classmate ; q0 ; 4
+A New Classmate ; q1 ; 6,7
+A New Classmate ; q2 ; 10
+Returning a Sweater ; q0 ; 1
+Returning a Sweater ; q1 ; 5,7 ; Cô hỏi cỡ lớn của đúng chiếc áo đó. Cỡ lớn không còn màu xanh dương, nên áo cô mua màu xanh dương.
+Returning a Sweater ; q2 ; 9,10,11
+The Way to the Museum ; q0 ; 0
+The Way to the Museum ; q1 ; 5
+The Way to the Museum ; q2 ; 8
+Canceling Dinner ; q0 ; 3
+Canceling Dinner ; q1 ; 8
+Canceling Dinner ; q2 ; 11
+The Broken Printer ; q0 ; 0
+The Broken Printer ; q1 ; 7
+The Broken Printer ; q2 ; 9
+Renting an Apartment ; q0 ; 1
+Renting an Apartment ; q1 ; 5
+Renting an Apartment ; q2 ; 13
+A Farewell Party ; q0 ; 0,1
+A Farewell Party ; q1 ; 5,6
+A Farewell Party ; q2 ; 10,11
+The Missed Flight ; q0 ; 1
+The Missed Flight ; q1 ; 7
+The Missed Flight ; q2 ; 12
+Talking Prices ; q0 ; 1
+Talking Prices ; q1 ; 8
+Talking Prices ; q2 ; 10
+Presentation Feedback ; q0 ; 3
+Presentation Feedback ; q1 ; 6
+Presentation Feedback ; q2 ; 9
+Moving the Warehouse ; q0 ; 1,2
+Moving the Warehouse ; q1 ; 5,6
+Moving the Warehouse ; q2 ; 10
+School Announcement ; q0 ; 2
+School Announcement ; q1 ; 3
+School Announcement ; q2 ; 5
+The Tour Guide ; q0 ; 1
+The Tour Guide ; q1 ; 4
+The Tour Guide ; q2 ; 6
+Clinic Voicemail ; q0 ; 0
+Clinic Voicemail ; q1 ; 2
+Clinic Voicemail ; q2 ; 4
+Supermarket Announcement ; q0 ; 2
+Supermarket Announcement ; q1 ; 3
+Supermarket Announcement ; q2 ; 5
+Introducing a Speaker ; q0 ; 1
+Introducing a Speaker ; q1 ; 2
+Introducing a Speaker ; q2 ; 4
+Sleep Tips Podcast ; q0 ; 2
+Sleep Tips Podcast ; q1 ; 5
+Sleep Tips Podcast ; q2 ; 8
+Business News ; q0 ; 0
+Business News ; q1 ; 1
+Business News ; q2 ; 3
+What Ants Teach Us ; q0 ; 0,2
+What Ants Teach Us ; q1 ; 7
+What Ants Teach Us ; q2 ; 9
+A Message from the Manager ; q0 ; 1
+A Message from the Manager ; q1 ; 4
+A Message from the Manager ; q2 ; 5
+a1-1 ; q0 ; 1
+a1-1 ; q1 ; 2
+a1-1 ; q2 ; 4
+a1-2 ; q0 ; 1
+a1-2 ; q1 ; 3
+a1-2 ; q2 ; 4
+a1-3 ; q0 ; 1
+a1-3 ; q1 ; 4
+a1-3 ; q2 ; 3
+a1-4 ; q0 ; 1
+a1-4 ; q1 ; 3
+a1-4 ; q2 ; 5,6
+a1-5 ; q0 ; 1
+a1-5 ; q1 ; 4
+a1-5 ; q2 ; 5
+a1-6 ; q0 ; 0
+a1-6 ; q1 ; 4
+a1-6 ; q2 ; 6
+a2-1 ; q0 ; 1,2
+a2-1 ; q1 ; 3
+a2-1 ; q2 ; 6
+a2-2 ; q0 ; 1
+a2-2 ; q1 ; 4
+a2-2 ; q2 ; 5
+a2-3 ; q0 ; 0,1
+a2-3 ; q1 ; 4
+a2-3 ; q2 ; 3
+a2-4 ; q0 ; 2
+a2-4 ; q1 ; 1,3 ; At the same time là cùng giờ, tức chín giờ.
+a2-4 ; q2 ; 5
+a2-5 ; q0 ; 0
+a2-5 ; q1 ; 3
+a2-5 ; q2 ; 5
+a2-6 ; q0 ; 1
+a2-6 ; q1 ; 2,3
+a2-6 ; q2 ; 5
+b1-1 ; q0 ; 1
+b1-1 ; q1 ; 3
+b1-1 ; q2 ; 4
+b1-2 ; q0 ; 3
+b1-2 ; q1 ; 5
+b1-2 ; q2 ; 4
+b1-3 ; q0 ; 1
+b1-3 ; q1 ; 3
+b1-3 ; q2 ; 4
+b1-4 ; q0 ; 1
+b1-4 ; q1 ; 3
+b1-4 ; q2 ; 6
+b1-5 ; q0 ; 0
+b1-5 ; q1 ; 3
+b1-5 ; q2 ; 5
+b2-1 ; q0 ; 1
+b2-1 ; q1 ; 3
+b2-1 ; q2 ; 5
+b2-2 ; q0 ; 1
+b2-2 ; q1 ; 3
+b2-2 ; q2 ; 4
+b2-3 ; q0 ; 0
+b2-3 ; q1 ; 2
+b2-3 ; q2 ; 4
+b2-4 ; q0 ; 1
+b2-4 ; q1 ; 1
+b2-4 ; q2 ; 6
+it-1 ; q0 ; 1
+it-1 ; q1 ; 4
+it-1 ; q2 ; 6
+it-2 ; q0 ; 0
+it-2 ; q1 ; 8
+it-2 ; q2 ; 6
+it-3 ; q0 ; 2
+it-3 ; q1 ; 4
+it-3 ; q2 ; 5
+it-4 ; q0 ; 2
+it-4 ; q1 ; 5
+it-4 ; q2 ; 6
+it-5 ; q0 ; 2
+it-5 ; q1 ; 3
+it-5 ; q2 ; 5
+it-6 ; q0 ; 1
+it-6 ; q1 ; 2
+it-6 ; q2 ; 5
+ht-1 ; q0 ; 1
+ht-1 ; q1 ; 3
+ht-1 ; q2 ; 4
+ht-2 ; q0 ; 1
+ht-2 ; q1 ; 3
+ht-2 ; q2 ; 4
+lg-1 ; q0 ; 1
+lg-1 ; q1 ; 3
+lg-1 ; q2 ; 4
+lg-2 ; q0 ; 0
+lg-2 ; q1 ; 2
+lg-2 ; q2 ; 5
+kt-1 ; q0 ; 1,2
+kt-1 ; q1 ; 3
+kt-1 ; q2 ; 5
+kt-2 ; q0 ; 0
+kt-2 ; q1 ; 1
+kt-2 ; q2 ; 3,4
+bh-1 ; q0 ; 1
+bh-1 ; q1 ; 2
+bh-1 ; q2 ; 5,6
+bh-2 ; q0 ; 0,1
+bh-2 ; q1 ; 5
+bh-2 ; q2 ; 6
+truyen 1 ; q0 ; 4
+truyen 1 ; q1 ; 10
+truyen 2 ; q0 ; 8
+truyen 2 ; q1 ; 11
+truyen 3 ; q0 ; 3
+truyen 3 ; q1 ; 12
+truyen 4 ; q0 ; 2
+truyen 4 ; q1 ; 8
+truyen 5 ; q0 ; 1
+truyen 5 ; q1 ; 6
+truyen 5 ; q2 ; 12
+truyen 6 ; q0 ; 4
+truyen 6 ; q1 ; 8
+truyen 7 ; q0 ; 2
+truyen 7 ; q1 ; 9
+truyen 8 ; q0 ; 1
+truyen 8 ; q1 ; 11
+truyen 9 ; q0 ; 2,6
+truyen 9 ; q1 ; 11
+truyen 10 ; q0 ; 1
+truyen 10 ; q1 ; 9
+truyen 11 ; q0 ; 1
+truyen 11 ; q1 ; 11,12
+truyen 12 ; q0 ; 2
+truyen 12 ; q1 ; 5
+truyen 13 ; q0 ; 2
+truyen 13 ; q1 ; 7
+truyen 13 ; q2 ; 13
+truyen 14 ; q0 ; 1
+truyen 14 ; q1 ; 7
+truyen 15 ; q0 ; 0
+truyen 15 ; q1 ; 8
+truyen 16 ; q0 ; 0
+truyen 16 ; q1 ; 3
+hoi ; 0 ; Where hỏi nơi chốn, nên đáp bằng chỗ: on the kitchen table.
+hoi ; 1 ; Who hỏi về người, nên đáp bằng người: my aunt.
+hoi ; 2 ; When hỏi thời gian. In ten minutes là mười phút nữa, in room six là nơi chốn.
+hoi ; 3 ; How do you get to hỏi cách đi lại, nên đáp bằng phương tiện.
+hoi ; 4 ; Is there any... left? hỏi còn hay hết. Left ở hai câu kia nghĩa là rời đi và bên trái.
+hoi ; 5 ; Whose hỏi của ai, nên đáp bằng tên người có 's.
+hoi ; 6 ; Đây là lời nhường chỗ, nên đáp bằng lời cảm ơn.
+hoi ; 7 ; What's in hỏi bên trong có gì, nên đáp bằng đồ vật.
+hoi ; 8 ; Why hỏi lý do: hôm nay là ngày lễ. Close ở câu kia nghĩa là gần, không phải đóng cửa.
+hoi ; 9 ; How long hỏi khoảng thời gian, nên đáp twenty minutes.
+hoi ; 10 ; Could you help là lời nhờ, nên đáp đồng ý bằng Sure. In case chỉ nghe giống suitcase.
+hoi ; 11 ; Glasses ở đây là kính mắt. Câu glass of water dùng nghĩa khác của glass.
+hoi ; 12 ; Câu hỏi chọn A hay B thì không đáp Yes hoặc No, mà chọn một trong hai.
+hoi ; 13 ; Câu hỏi về lời bác sĩ dặn, nên đáp bằng lời khuyên: nghỉ vài ngày.
+hoi ; 14 ; Did you make it? hỏi có tự nấu không. Soap (xà phòng) chỉ nghe giống soup.
+hoi ; 15 ; Câu hỏi đuôi: không phải người ở đây thì đáp No, rồi nói thêm. Hearing chỉ nghe giống here.
+hoi ; 16 ; Hỏi trả bằng thẻ được không. Only take cash là chỉ nhận tiền mặt. Birthday card là thiệp, không phải thẻ.
+hoi ; 17 ; How was hỏi cảm nhận, nên đáp bằng nhận xét. By plane trả lời cho How did you go.
+hoi ; 18 ; Who hỏi người, nên đáp tên người. Terminal two là nơi chốn.
+hoi ; 19 ; Hỏi hàng đã tới chưa. Came this morning nghĩa là tới rồi. Pack chỉ nghe giống package.
+hoi ; 20 ; Do you mind if nghĩa là có phiền không. Đồng ý thì đáp Not at all, không đáp Yes.
+hoi ; 21 ; When hỏi thời gian, chỉ câu có Friday trả lời được.
+hoi ; 22 ; Why don't we là lời rủ, không hỏi lý do, nên đừng đáp bằng Because.
+hoi ; 23 ; Câu hỏi chọn in hay gửi email, nên đáp một trong hai.
+hoi ; 24 ; How come nghĩa là Why, nên đáp bằng lý do.
+hoi ; 25 ; Người nói báo hết giấy, nên câu hợp là đề nghị đi lấy giấy. Newspaper chỉ lặp lại âm paper.
+hoi ; 26 ; Nghe tin mới thì hỏi thêm chi tiết. Left và company ở hai câu kia chỉ lặp từ.
+hoi ; 27 ; Where should I send hỏi gửi tới đâu, nên đáp nơi nhận.
+hoi ; 28 ; Câu hỏi đuôi về budget. Almost nghĩa là gần xong. Câu cuối dùng he nên sai người.
+hoi ; 29 ; Which candidate hỏi chọn ai, nên đáp the one we saw this morning.
+hoi ; 30 ; Người hỏi ngạc nhiên vì lịch khác mọi năm. Moved it up là dời sớm lên. Held for her dùng nghĩa khác của held.
+hoi ; 31 ; Đây là lời kêu cần giúp, nên câu hợp là chỉ cách mở: nhập mã trước.
+hoi ; 32 ; What are the chances hỏi khả năng. Slim ở đây nghĩa là rất thấp.
+hoi ; 33 ; Hỏi xin gia hạn. Only until Wednesday là được, nhưng chỉ tới thứ Tư. Extension 204 là số máy lẻ.
+hoi ; 34 ; Turn out là kết quả ra sao, nên đáp bằng nhận xét. Turn right dùng nghĩa khác.
+hoi ; 35 ; Câu này gợi ý một việc cần làm, nên đáp bằng lời nhận việc. Change ở câu kia là tiền lẻ.
+hoi ; 36 ; Câu hỏi chọn A hay B, có thể đáp là chưa quyết định. Person chỉ lặp lại âm in person.
+hoi ; 37 ; Why hỏi lý do: địa chỉ bị thiếu. Ship chỉ nghe giống shipment.
+nhom ; 0 ; Ăn được thì vào Đồ ăn, mặc lên người thì vào Đồ mặc.
+nhom ; 1 ; Nghĩ xem bạn thấy món đồ này ở phòng nào trong nhà.
+nhom ; 2 ; Xét theo âm đầu: âm nguyên âm đi với an. Hour có h câm nên là an hour.
+nhom ; 3 ; Một người hoặc vật đi với is, từ hai trở lên đi với are.
+nhom ; 4 ; Make thường là tạo ra thứ mới. Do thường là làm một công việc hay hoạt động.
+nhom ; 5 ; At cho giờ và thời điểm, on cho ngày, in cho buổi, tháng, mùa, năm.
+nhom ; 6 ; Đếm được thì thêm s được. Water, money, advice, furniture không thêm s.
+nhom ; 7 ; Go + V-ing cho hoạt động. Play cho môn bóng, nhạc cụ, cờ. Take cho ảnh, tắm, phương tiện.
+nhom ; 8 ; Since + mốc bắt đầu. For + độ dài thời gian.
+nhom ; 9 ; Enjoy, avoid, finish, suggest đi với V-ing. Decide, hope, want, promise đi với to V.
+nhom ; 10 ; Nghĩ xem bạn muốn người khác tả mình như vậy không.
+nhom ; 11 ; Mưa, xe cộ, người hút thuốc đi với heavy. Cà phê, gió, giọng vùng miền đi với strong. Giá, nhiệt độ, tốc độ đi với high.
+nhom ; 12 ; Đuôi -sion, -ity, -dom, -ness thường là danh từ. Tính từ dùng để tả danh từ.
+nhom ; 13 ; Mỗi tính từ đi với một giới từ cố định, nên học cả cụm: interested in, good at, afraid of, responsible for.
+nhom ; 14 ; Tương phản là ý ngược nhau, Kết quả là hệ quả, Thêm ý là bổ sung điều cùng hướng.
+nhom ; 15 ; Từ trang trọng dùng trong văn bản, thư công việc. Từ thân mật dùng khi nói chuyện.
+nhom ; 16 ; Nghĩ tới hướng của biểu đồ: đi lên là tăng, đi xuống là giảm.
+nhom ; 17 ; Chữ to trong object to, look forward to, be used to là giới từ nên theo sau là V-ing. Had better, would rather, might đi với động từ gốc.
+dien ; 0 ; Chủ ngữ I đi với am. ; Sau don't là động từ gốc: have. ; Some đi với fruit trong lời mời. ; Giờ cụ thể dùng at. ; Sau can you là động từ gốc.
+dien ; 1 ; Câu cần chủ ngữ cho em gái: she. ; She nên động từ thêm es: goes. ; Like + V-ing: likes drawing. ; Ten pictures là số nhiều nên dùng there are. ; Trước danh từ animal cần tính từ: favorite.
+dien ; 2 ; Giờ cụ thể dùng at. ; He nên have đổi thành has. ; He nên động từ thêm s: walks. ; It takes + thời gian: mất bao lâu. ; Sau doesn't là động từ gốc.
+dien ; 3 ; Thank you for + việc được cảm ơn. ; Chuyện cuối tuần đã qua nên dùng quá khứ: had. ; Are still + V-ing: vẫn đang nói. ; Để quên trong quá khứ: left. ; Could you là cách nhờ lịch sự. ; Should come and + động từ gốc: visit.
+dien ; 4 ; Việc trong tương lai (We are moving) nên dùng will open. ; Có than nên dùng so sánh hơn: larger. ; Where thay cho nơi chốn: quán cà phê, ở đó bạn có thể đọc. ; Who thay cho người: customer. ; Hope + to V.
+dien ; 5 ; So + tính từ + that: mệt đến nỗi. ; Chuyện quá khứ, chủ ngữ it: was. ; Tàu vừa đi mất là ý trái với việc chạy tới ga: but. ; While + was V-ing: đang chờ thì mưa. ; Đứng đầu câu, bổ nghĩa cho cả câu thì cần trạng từ: Luckily.
+dien ; 6 ; Cuộc họp được dời, nên dùng bị động: has been moved. ; Be unable to: không thể. Able phải có be đứng trước. ; Due to + danh từ (bad weather). Because cần một mệnh đề. ; Please + động từ gốc. ; In detail là cụm cố định: một cách chi tiết. ; Hesitate + to V.
+dien ; 7 ; To + động từ chỉ mục đích: để khỏe mạnh. ; Can + động từ gốc make, không có to. ; Tend to + động từ: thường có xu hướng. ; Câu sau trái ý câu trước, có dấu phẩy: However. ; Sớm hơn một trạm là so sánh hơn: earlier. ; If + hiện tại, mệnh đề chính dùng will.
+dien ; 8 ; Have you never + V3: had. ; Whenever you like: bất cứ lúc nào bạn thích. ; Bài học được thiết kế (có by) nên dùng bị động. ; Have already + V3: đã rồi. ; For free là cụm cố định: miễn phí. ; At any time là cụm cố định: bất cứ lúc nào.
+dien ; 9 ; Be sorry + to V: I'm sorry to hear. ; If I were you là giả định không có thật. ; Used to + động từ gốc: trước đây từng. ; Be worth + V-ing. ; Why don't you + động từ gốc. ; How it goes: it là số ít nên thêm es.
+dien ; 10 ; Mệnh đề thêm ý nằm giữa hai dấu phẩy dùng which, không dùng that. ; Since 2016 tới nay vẫn làm: have been carrying. ; From... to...: từ hàng giờ xuống hàng phút. ; Trước danh từ challenge cần tính từ: greater. ; Phải cân nhắc xong mới mở rộng được: before. ; Whether + mệnh đề làm chủ ngữ: liệu công chúng có chấp nhận hay không.
+dien ; 11 ; Sau our cần danh từ: attention. Bring to our attention là báo cho biết. ; Take responsibility for, đưa for lên trước thành for which. ; Occur không dùng bị động, lỗi đã xảy ra: occurred. ; Have + V3, chủ ngữ we tự làm: credited. ; Sau does not là động từ gốc. ; The opportunity + to V: to regain.
+dien ; 12 ; Otherwise: nếu không thì sẽ chẳng có cơ hội. ; A small proportion of: một tỷ lệ nhỏ. ; A high level of discipline: mức kỷ luật cao. ; That bổ nghĩa cho courses, động từ số nhiều: include. ; No matter how + tính từ: dù tiên tiến tới đâu. ; Notice when: nhận ra lúc họ không còn tới.
+dien ; 13 ; Though đứng giữa hai dấu phẩy nghĩa là tuy nhiên. Although không đứng như vậy. ; Bổ nghĩa cho depend on cần trạng từ: largely. ; Be associated with: gắn liền với. ; Whether the color fits: liệu màu có hợp hay không. ; Feel + tính từ: comfortable.
+dien ; 14 ; Chủ ngữ số nhiều tons of plastic, end up là rốt cuộc nằm ở đâu đó. ; Sau can là động từ gốc. ; Ngày cụ thể dùng on. ; Đồ được phát cho bạn nên dùng bị động: will be provided. ; Plenty of đi được với danh từ không đếm được như water. ; As long as: miễn là.
+dien ; 15 ; Be + V-ing: is looking for là đang tìm. ; Sau be cần tính từ: necessary. ; Take the dogs for walks: dắt chó đi dạo. ; At least: ít nhất. ; In return: đổi lại. ; For further information: để biết thêm thông tin.

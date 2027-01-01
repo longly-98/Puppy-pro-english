@@ -18,7 +18,7 @@ const lookup = w => {
   if (w.includes('-')) { const p = w.split('-').map(lookup); if (p.every(Boolean)) return [w, p.map(x => x[1].split(/[;,]/)[0]).join(' + '), '', '', '']; }
 };
 /* ---------- Bản dịch cả câu ---------- */
-const kEn = t => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), sents = t => { const o = []; let p = 0, m; const re = /[.!?…]+["”']?(\s+)(?=["“'A-ZÀ-Ỹ0-9★])/g; while ((m = re.exec(t))) { o.push(t.slice(p, m.index + m[0].length - m[1].length)); p = m.index + m[0].length; } o.push(t.slice(p)); return o.filter(Boolean); };
+const kEn = t => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), sents = t => { const o = []; let p = 0, m; const re = /[.!?…]+["”']?(\s+)(?=["“'A-ZÀ-Ỹ0-9★])/g; while ((m = re.exec(t))) { if (/(?:^|[^A-Za-z])(?:Mr|Mrs|Ms|Dr|St)$/.test(t.slice(0, m.index))) continue; o.push(t.slice(p, m.index + m[0].length - m[1].length)); p = m.index + m[0].length; } o.push(t.slice(p)); return o.filter(Boolean); };
 let RV = null; const rvAdd = (en, vi) => { if (en && vi) RV.set(kEn(en), [en, vi]); };
 /** Nhớ thêm một câu đang hiện trên màn hình cùng bản dịch của nó */
 const reg = (en, vi) => { rvAll(); rvAdd(en, vi); };
@@ -64,7 +64,7 @@ const WPop = {
 };
 const isVi = t => VNC.test(t.replace(/café/gi, ''));
 /* vùng chữ tiếng Anh chạm được */
-const TAPZ = '.doc p,.txt-en,.big,.note li,.bub,.nar,.fbk,.qx,.wd,.tx_,.wc,.rvw .opt,.wpop .en_', NOTAP = 'button:not(.bub):not(.nar),a,input,textarea,select,label', HOLD = '.opt,.sq,.errb,.tile';
+const TAPZ = '.doc p,.txt-en,.big,.note li,.bub,.nar,.fbk,.ev_ p,.dv_ p,.qx,.wd,.tx_,.wc,.rvw .opt,.wpop .en_', NOTAP = 'button:not(.bub):not(.nar),a,input,textarea,select,label', HOLD = '.opt,.sq,.errb,.tile';
 /** Câu đang kiểm tra nghĩa của một từ: chưa trả lời thì chưa cho dịch, kẻo lộ đáp án */
 const lockTr = t => { const k = t.closest('.play'); return !!(k && k.dataset.lk) && !!t.closest('.stage'); };
 const inExam = t => !!t.closest('.exam:not(.setv)');

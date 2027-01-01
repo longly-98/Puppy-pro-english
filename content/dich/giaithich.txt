@@ -411,11 +411,11 @@ hoi ; 0 ; Where hỏi nơi chốn, nên đáp bằng chỗ: on the kitchen table
 hoi ; 1 ; Who hỏi về người, nên đáp bằng người: my aunt.
 hoi ; 2 ; When hỏi thời gian. In ten minutes là mười phút nữa, in room six là nơi chốn.
 hoi ; 3 ; How do you get to hỏi cách đi lại, nên đáp bằng phương tiện.
-hoi ; 4 ; Is there any... left? hỏi còn hay hết. Left ở hai câu kia nghĩa là rời đi và bên trái.
+hoi ; 4 ; Is there any... left? hỏi còn hay hết. Left ở hai câu kia: rời đi và bên trái.
 hoi ; 5 ; Whose hỏi của ai, nên đáp bằng tên người có 's.
 hoi ; 6 ; Đây là lời nhường chỗ, nên đáp bằng lời cảm ơn.
 hoi ; 7 ; What's in hỏi bên trong có gì, nên đáp bằng đồ vật.
-hoi ; 8 ; Why hỏi lý do: hôm nay là ngày lễ. Close ở câu kia nghĩa là gần, không phải đóng cửa.
+hoi ; 8 ; Why hỏi lý do: hôm nay là ngày lễ. Close ở câu kia: gần, không phải đóng cửa.
 hoi ; 9 ; How long hỏi khoảng thời gian, nên đáp twenty minutes.
 hoi ; 10 ; Could you help là lời nhờ, nên đáp đồng ý bằng Sure. In case chỉ nghe giống suitcase.
 hoi ; 11 ; Glasses ở đây là kính mắt. Câu glass of water dùng nghĩa khác của glass.
@@ -426,20 +426,20 @@ hoi ; 15 ; Câu hỏi đuôi: không phải người ở đây thì đáp No, r�
 hoi ; 16 ; Hỏi trả bằng thẻ được không. Only take cash là chỉ nhận tiền mặt. Birthday card là thiệp, không phải thẻ.
 hoi ; 17 ; How was hỏi cảm nhận, nên đáp bằng nhận xét. By plane trả lời cho How did you go.
 hoi ; 18 ; Who hỏi người, nên đáp tên người. Terminal two là nơi chốn.
-hoi ; 19 ; Hỏi hàng đã tới chưa. Came this morning nghĩa là tới rồi. Pack chỉ nghe giống package.
-hoi ; 20 ; Do you mind if nghĩa là có phiền không. Đồng ý thì đáp Not at all, không đáp Yes.
+hoi ; 19 ; Hỏi hàng đã tới chưa. Came this morning: tới rồi. Pack chỉ nghe giống package.
+hoi ; 20 ; Do you mind if: có phiền không. Đồng ý thì đáp Not at all, không đáp Yes.
 hoi ; 21 ; When hỏi thời gian, chỉ câu có Friday trả lời được.
 hoi ; 22 ; Why don't we là lời rủ, không hỏi lý do, nên đừng đáp bằng Because.
 hoi ; 23 ; Câu hỏi chọn in hay gửi email, nên đáp một trong hai.
-hoi ; 24 ; How come nghĩa là Why, nên đáp bằng lý do.
+hoi ; 24 ; How come: Why, nên đáp bằng lý do.
 hoi ; 25 ; Người nói báo hết giấy, nên câu hợp là đề nghị đi lấy giấy. Newspaper chỉ lặp lại âm paper.
 hoi ; 26 ; Nghe tin mới thì hỏi thêm chi tiết. Left và company ở hai câu kia chỉ lặp từ.
 hoi ; 27 ; Where should I send hỏi gửi tới đâu, nên đáp nơi nhận.
-hoi ; 28 ; Câu hỏi đuôi về budget. Almost nghĩa là gần xong. Câu cuối dùng he nên sai người.
+hoi ; 28 ; Câu hỏi đuôi về budget. Almost: gần xong. Câu cuối dùng he nên sai người.
 hoi ; 29 ; Which candidate hỏi chọn ai, nên đáp the one we saw this morning.
 hoi ; 30 ; Người hỏi ngạc nhiên vì lịch khác mọi năm. Moved it up là dời sớm lên. Held for her dùng nghĩa khác của held.
 hoi ; 31 ; Đây là lời kêu cần giúp, nên câu hợp là chỉ cách mở: nhập mã trước.
-hoi ; 32 ; What are the chances hỏi khả năng. Slim ở đây nghĩa là rất thấp.
+hoi ; 32 ; What are the chances hỏi khả năng. Slim ở đây: rất thấp.
 hoi ; 33 ; Hỏi xin gia hạn. Only until Wednesday là được, nhưng chỉ tới thứ Tư. Extension 204 là số máy lẻ.
 hoi ; 34 ; Turn out là kết quả ra sao, nên đáp bằng nhận xét. Turn right dùng nghĩa khác.
 hoi ; 35 ; Câu này gợi ý một việc cần làm, nên đáp bằng lời nhận việc. Change ở câu kia là tiền lẻ.
@@ -476,6 +476,23 @@ dien ; 9 ; Be sorry + to V: I'm sorry to hear. ; If I were you là giả định
 dien ; 10 ; Mệnh đề thêm ý nằm giữa hai dấu phẩy dùng which, không dùng that. ; Since 2016 tới nay vẫn làm: have been carrying. ; From... to...: từ hàng giờ xuống hàng phút. ; Trước danh từ challenge cần tính từ: greater. ; Phải cân nhắc xong mới mở rộng được: before. ; Whether + mệnh đề làm chủ ngữ: liệu công chúng có chấp nhận hay không.
 dien ; 11 ; Sau our cần danh từ: attention. Bring to our attention là báo cho biết. ; Take responsibility for, đưa for lên trước thành for which. ; Occur không dùng bị động, lỗi đã xảy ra: occurred. ; Have + V3, chủ ngữ we tự làm: credited. ; Sau does not là động từ gốc. ; The opportunity + to V: to regain.
 dien ; 12 ; Otherwise: nếu không thì sẽ chẳng có cơ hội. ; A small proportion of: một tỷ lệ nhỏ. ; A high level of discipline: mức kỷ luật cao. ; That bổ nghĩa cho courses, động từ số nhiều: include. ; No matter how + tính từ: dù tiên tiến tới đâu. ; Notice when: nhận ra lúc họ không còn tới.
-dien ; 13 ; Though đứng giữa hai dấu phẩy nghĩa là tuy nhiên. Although không đứng như vậy. ; Bổ nghĩa cho depend on cần trạng từ: largely. ; Be associated with: gắn liền với. ; Whether the color fits: liệu màu có hợp hay không. ; Feel + tính từ: comfortable.
+dien ; 13 ; Though đứng giữa hai dấu phẩy: tuy nhiên. Although không đứng như vậy. ; Bổ nghĩa cho depend on cần trạng từ: largely. ; Be associated with: gắn liền với. ; Whether the color fits: liệu màu có hợp hay không. ; Feel + tính từ: comfortable.
 dien ; 14 ; Chủ ngữ số nhiều tons of plastic, end up là rốt cuộc nằm ở đâu đó. ; Sau can là động từ gốc. ; Ngày cụ thể dùng on. ; Đồ được phát cho bạn nên dùng bị động: will be provided. ; Plenty of đi được với danh từ không đếm được như water. ; As long as: miễn là.
 dien ; 15 ; Be + V-ing: is looking for là đang tìm. ; Sau be cần tính từ: necessary. ; Take the dogs for walks: dắt chó đi dạo. ; At least: ít nhất. ; In return: đổi lại. ; For further information: để biết thêm thông tin.
+# Chỗ điền trong bản dịch: [] là phần được tô, ngoài ngoặc là ngữ cảnh để tìm đúng chỗ, - là tiếng Việt không có từ tương ứng
+dienvi ; 0 ; [đang] ở siêu ; [hết] sữa ; [ít] trái ; [Sáu giờ] ; [nấu]
+dienvi ; 1 ; [Em] tám ; [đi học] ; [vẽ] ; [có] mười ; [thích nhất]
+dienvi ; 2 ; [lúc] bảy ; [ăn sáng] ; [đi bộ] ; [Mất] ; [lái xe]
+dienvi ; 3 ; dì [vì] cuối ; [vui] lắm ; [nhắc] ; [để quên] ; [được không] ; đến [thăm]
+dienvi ; 4 ; [sẽ mở cửa] ; [rộng hơn] ; nhỏ [để] bạn ; - ; [gặp]
+dienvi ; 5 ; [đến mức] ; thì [đã] ; [nhưng] ; [Trong lúc đợi] ; [May thay]
+dienvi ; 6 ; [đã được dời] ; [không thể] ; [do] thời ; [xem trước] ; [kỹ] ; [liên hệ]
+dienvi ; 7 ; [để khỏe mạnh] ; [có thể] ; [thường] ngủ ; [Tuy nhiên] ; [sớm] ; [sẽ thấy]
+dienvi ; 8 ; [có] thời gian ; [lúc nào] cũng ; [thiết kế] ; [đã] tham ; [miễn phí] ; [bất cứ lúc nào]
+dienvi ; 9 ; [khi biết] ; Nếu [là] bạn ; [từng] ; [mất] ; [mời] ; [Có gì]
+dienvi ; 10 ; [điều] nghe ; [đã chở] ; [từ] hàng ; [lớn hơn] ; [trước khi] ; [có] chấp nhận
+dienvi ; 11 ; [báo] cho ; - ; [xảy ra] ; đã [cộng] ; [lặp lại] ; [lấy lại]
+dienvi ; 12 ; [vốn] ; một [phần] ; tính kỷ luật [cao] ; [có] liên hệ ; [dù] công ; ra [khi]
+dienvi ; 13 ; [Nhưng] bằng ; [phần lớn] ; [gắn với] ; là màu [có] ; [yên tâm]
+dienvi ; 14 ; [trôi ra] ; [giúp] ; [vào] thứ ; [sẽ được phát] ; [nhiều] nước ; [miễn là]
+dienvi ; 15 ; [đang tìm] ; Không [cần] ; [dắt] ; [ít nhất] ; [Đổi lại] ; biết [thêm]

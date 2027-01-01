@@ -10,7 +10,7 @@ with sync_playwright() as p:
     for k,q in Q.items():
         for w in (1,0):
             g.evaluate(f"play([{q}],{{title:'x',onEnd(){{}},retry:false}})"); g.wait_for_timeout(120); g.evaluate("""w=>{const ex=null,B=[...document.querySelectorAll('.play .stage .opt,.play .stage .errb')];const a=B.map(x=>x.textContent);window.__B=B;B[w?B.length-1:0].click()}""",w); g.wait_for_selector('.xpl'); g.wait_for_timeout(520)
-            r=g.evaluate("""()=>{const x=document.querySelector('.xpl'),s=document.querySelector('.play .stage').getBoundingClientRect(),r=x.getBoundingClientRect();return [!!x.querySelector('.wy_,.ev_'),!!x.querySelector('.dv_ small'),Math.round(r.top-s.top),Math.round(s.bottom-r.top),x.innerText,document.documentElement.scrollWidth<=innerWidth]}"""); assert r[0] and r[1] and r[2]>=-2 and r[3]>120 and r[5],(k,r)
+            r=g.evaluate("""()=>{const x=document.querySelector('.xpl'),s=document.querySelector('.play .stage').getBoundingClientRect(),r=x.getBoundingClientRect();return [!!x.querySelector('.wy_,.ev_,.vw_'),!!x.querySelector('.dv_ p'),Math.round(r.top-s.top),Math.round(s.bottom-r.top),x.innerText,document.documentElement.scrollWidth<=innerWidth]}"""); assert r[0] and r[1] and r[2]>=-2 and r[3]>120 and r[5],(k,r)
             if w: shot('D2-'+k)
             g.evaluate("document.querySelectorAll('.play').forEach(x=>x.remove());playing=null;if(Voice.cur)Voice.cur.drop();Voice.stop()")
     print('lời giải và bản dịch ở mọi dạng: đạt',flush=True)

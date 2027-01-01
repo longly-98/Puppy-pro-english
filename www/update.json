@@ -1,13 +1,14 @@
 {
- "v": 21,
- "name": "2.8.1",
+ "v": 22,
+ "name": "2.8.2",
  "shell": 2,
  "notes": [
-  "Sửa lỗi trò chuyện bị trống khi cún có chúc phúc tăng tim",
-  "Trò chuyện có phần mở đầu: tình huống, ai nói trước, bạn cần làm gì"
+  "Giải nghĩa viết gọn: từ A: nghĩa A",
+  "Tô sáng chỗ điền từ trong lời giải và bản dịch",
+  "Câu hỏi và đáp án xếp liền nhau, bỏ khoảng trống lớn"
  ],
  "files": {
-  "app.css": "85e27f0b634f973a62d64be97d21b4e80b30406cb57d55f0d71319386ccb78d8",
+  "app.css": "e1d7f2cfd70d77096d1c280c71c24e114d2472cfb8fed3ed05f83e538790bc5a",
   "app.js": "cfee0bfaf9398847c698d9ab3c4babbd51c507a0f6b14d6c76e1fd091cb1d59a",
   "art.js": "14ffc1481673489083a44e3fb114c8eefd2e6442e6d1fe5584bdc5e3f3e1f7e7",
   "audio.js": "8637d846c9fc7d587631c2710f7f2d9a7d2e41749d6119d86d63cd44a7271187",
@@ -18,16 +19,16 @@
   "content.js": "d9fb6dbde605e17b08d7b233ecc2756053a20b79cdc6791d9c9ffd7254da23f7",
   "core.js": "bba650c599873b04f5e8b0b7344eed9d3b49024ebbf5bc39ddd9d01ce46864f1",
   "data.js": "535b7c98dc403f9d1b2c93770b588164f0908bc33a77654b068b13e113ec5dc5",
-  "dich.js": "18b223bb620d0ce2d57947c07b98c49a954b692adb231b7dc1bd9f112e724299",
-  "drill.js": "04f7185273662f353ed2e6ac34f0a2c6ddd12f53a4a88be99ad6524585e44b87",
-  "exam.js": "a5180558c8c62caa721b7ccb1c9ff64916fe349658a001365023b71cfa2f7dd5",
+  "dich.js": "155915b5ce4f567d68608f6368e5d4e2a4100c65b1b309c2275792e35d6ea9c5",
+  "drill.js": "ea0c7e328105ad660efab7a416ed5f18c6afa2dc74af9edf65e0e0610211f970",
+  "exam.js": "10a14bf71ddcd7a59cec10c431407639f0833bbd274b76b4674342452de21cbb",
   "games.js": "f30a832965654d06472e220aebe9aa3c8518d6912fd199dbd58df21410401fd4",
   "gen.js": "1cb2d1456e0efe2690188fddc00fba8657f03fc4ea6f3d52e1e480633bab7607",
-  "giai.js": "7a1108501e1fa27cb3feb6597c2f0ee2baca5f78e87f56e4e1c02e3bfb46e4da",
+  "giai.js": "4081b9cf1b503fa44684b5a369f9bb5699e0ad66cd20867a2aad306d2464f1f1",
   "house.js": "efa21a7af21229dc49103348cf0ee7e2e2592d9ef56baf94ef4398ac12af649c",
   "index.html": "3f6ba32ad9ce0ad50b637fc84ee2984387d26e35dbb6ab2dde57784fdee8a401",
   "kho.js": "a6851da29dc8937b0b1663fb72fef24c617b2c2383e9de2b07e275d123b08f72",
-  "lesson.js": "04fee41dfe1b9fe8160721a13376d14fb1aac3a78bab3c55a0478c1cf218122a",
+  "lesson.js": "48df8b001ddf8b5ba8fb89afe31dc1d47c57eefd6b9484f26dfd8b6e9102cc9c",
   "more.js": "206e8f4140c7ea4d085803ab9fbc496d8b6bd34211dcb827dc3f35b6af12e453",
   "nghia.js": "e5176d7d98a0f90787838d6fb7f7917355e7dbfbe1f665018f1fdf5b697599ff",
   "path.js": "a2b3bff3ff857bcf51c558a083ee6bb2658d0e1020c556b5e46b491e70d884c5",
@@ -39,7 +40,7 @@
   "settings.js": "3d09c25db88028a405df059fef4815795e3c380c4e95b3e77107753fc5ece13a",
   "sync.js": "401a8ec36ea592ce8bbae9b23d53625e19ab0bc38df066441956705a32f295fb",
   "truyen.js": "f2406b34bd383dc9ffe0dee1ae31c5c8f3d0019e078442eed1d3d3659938ab5b",
-  "ver.js": "638b07569f258bdfff958030749c258426c0f2d1224c445fe399aabeb2b38ea5",
+  "ver.js": "c4c9508f1f4710a1740421df5daa9b92c09dccd11ea62bf181d45306b65301eb",
   "voice.js": "5ee4ea33e11074d43075a9db076ba3960f959c7a2559f34fb26fd5971de29aca"
  }
 }

@@ -16,7 +16,7 @@ const ICON = {
 };
 const ico = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 let toastT; /** Thông báo ngắn: một thẻ nhỏ hiện ra giữa màn hình, chạm vào đâu cũng tắt */
-const toast = m => { const t = $('#toast'), off = () => { t.classList.remove('on'); document.removeEventListener('pointerdown', off, true); }; t.textContent = m; t.classList.remove('on'); void t.offsetWidth; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(off, 1500 + Math.min(2500, m.length * 35)); setTimeout(() => t.classList.contains('on') && document.addEventListener('pointerdown', off, true), 250); };
+const toast = m => { const t = $('#toast'), off = () => { t.classList.remove('on'); document.removeEventListener('pointerdown', off, true); }; t.textContent = m; /* đang làm bài thì hiện thấp xuống để không che câu hỏi */ t.style.top = playing && !$('#layer').firstChild ? '80%' : ''; t.classList.remove('on'); void t.offsetWidth; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(off, 1500 + Math.min(2500, m.length * 35)); setTimeout(() => t.classList.contains('on') && document.addEventListener('pointerdown', off, true), 250); };
 /* ---------- Lớp phủ ---------- */
 function sheet(html, bind) {
   const v = el(`<div class="veil"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`), close = () => v.remove();

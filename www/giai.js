@@ -46,22 +46,41 @@ function pickWhy(bad, good) {
   let i = 0; while (i < B.length && B[i] === G[i]) i++; const x = B[i] || '', y = G[i] || ''; if (!x || !y) return B.length > G.length ? h + `thừa “${esc(B.slice(G.length).join(' '))}”.` : h + `thiếu “${esc(G.slice(B.length).join(' '))}”.`;
   if (WHO_[x] && WHO_[y]) return `${h}${esc(x)} ${WHO_[x]}. ${cap(esc(y))} ${WHO_[y]}.`;
   if (sameStem(x, y) || sameStem(y, x)) { const e = (w, o) => w.endsWith('ing') && !o.endsWith('ing') ? 'ing' : /ed$/.test(w) && !/ed$/.test(o) ? 'ed' : /s$/.test(w) && !/s$/.test(o) ? 's' : /er$/.test(w) && !/er$/.test(o) ? 'er' : /est$/.test(w) ? 'est' : /ly$/.test(w) && !/ly$/.test(o) ? 'ly' : ''; const N = { ing: 'dạng V-ing', ed: 'dạng có đuôi -ed', s: 'dạng có s', er: 'dạng so sánh hơn', est: 'dạng so sánh nhất', ly: 'trạng từ đuôi -ly' }, a = e(x, y), c = e(y, x); if (a && c) return h + `đây là ${N[a]}, còn chỗ này cần ${N[c]}.`; if (a) return h + `đây là ${N[a]}, chỗ này không dùng.`; if (c) return h + `chỗ này cần ${N[c]}: ${esc(y)}.`; }
-  const m = w => { const v = /^[a-z'-]+$/.test(w) && !WHO_[w] && lookup(w); return v ? v[1] : ''; }; if (B.length === 1 && G.length === 1 && m(x) && m(y) && m(x) !== m(y)) return `${h}nghĩa là ${esc(m(x))}. ${cap(esc(y))} nghĩa là ${esc(m(y))}.`; return '';
+  const m = w => { const v = /^[a-z'-]+$/.test(w) && !WHO_[w] && lookup(w); return v ? v[1] : ''; }; if (B.length === 1 && G.length === 1 && m(x) && m(y) && m(x) !== m(y)) return `<b>${esc(x)}</b>: ${esc(m(x))} <span class="ipa_">(bạn chọn)</span><br><b>${esc(y)}</b>: ${esc(m(y))}`; return '';
 }
 /* ---------- Ghép lời giải cho từng dạng câu ---------- */
-const wLine = w => `<b>${esc(w[0])}</b> ${w[4] ? `<span class="ipa_">${esc(w[4])}</span>` : ''} nghĩa là ${esc(w[1])}.`;
+/** Từ và nghĩa luôn viết gọn: từ: nghĩa */
+const wLine = (w, mine) => `<b>${esc(w[0])}</b>${w[4] ? ` <span class="ipa_">${esc(w[4])}</span>` : ''}: ${esc(w[1])}${mine ? ' <span class="ipa_">(bạn chọn)</span>' : ''}`;
+/* ---------- Tô chỗ điền từ ---------- */
+const mk = x => `<mark>${x}</mark>`;
+/** Câu có ___ đã điền xong, phần điền được tô */
+const fillGap = (q, a) => { const P = a.split(' / '); let k = 0; return esc(q.replace(/\(.*?\)/, '').replace(/\s+/g, ' ')).replace(/_{3,}/g, () => mk(esc(P[k++] || P[0]))); };
+/** Tô cụm x trong câu s, không thấy thì để nguyên */
+const markIn = (s, x) => { const i = x ? s.toLowerCase().indexOf(x.toLowerCase()) : -1; return i < 0 ? esc(s) : esc(s.slice(0, i)) + mk(esc(s.slice(i, i + x.length))) + esc(s.slice(i + x.length)); };
+/** Tô nghĩa của từ trong câu dịch nếu câu dịch có đúng cụm ấy */
+const markVi = (v, mean) => markIn(v, mean.split(/[,;(]/).map(x => x.trim()).find(x => x.length > 1 && v.toLowerCase().includes(x.toLowerCase())));
+const cloAt = d => CLO.findIndex(x => x.t === d.t), cloEn = (d, on) => d.x.map((x, j) => esc(x) + (d.g[j] ? on == null || on === j ? mk(esc(d.g[j][0])) : esc(d.g[j][0]) : '')).join('');
+/** Bản dịch đoạn điền từ, tô mọi chỗ điền, hoặc chỉ chỗ thứ on */
+function cloVi(d, on) {
+  const v = d.v[0], M = []; (GIAI.vi[cloAt(d)] || []).forEach((f, j) => { if (f === '-' || on != null && on !== j) return; const a = f.indexOf('['), b = f.indexOf(']'), i = v.indexOf(f.replace(/[[\]]/g, '')); if (i >= 0) M.push([i + a, i + b - 1]); });
+  let o = '', p = 0; M.sort((a, b) => a[0] - b[0]).forEach(([a, b]) => { if (a < p) return; o += esc(v.slice(p, a)) + mk(esc(v.slice(a, b))); p = b; }); return o + esc(v.slice(p));
+}
+/** Chỉ câu chứa chỗ điền thứ j, kèm câu dịch tương ứng khi số câu hai bên khớp nhau */
+function cloSent(d, j) {
+  const full = d.x.map((x, i) => x + (d.g[i] ? d.g[i][0] : '')).join(''), at = d.x.slice(0, j + 1).join('').length + d.g.slice(0, j).reduce((a, g) => a + g[0].length, 0), E = sents(full), V = sents(d.v[0]); let p = 0, n = 0; for (; n < E.length; n++) { const i = full.indexOf(E[n], p); p = i + E[n].length; if (at < p) { p = at - i; break; } } n = Math.min(n, E.length - 1);
+  const w = d.g[j][0], s = E[n], he = esc(s.slice(0, p)) + mk(esc(s.slice(p, p + w.length))) + esc(s.slice(p + w.length)); let hv = ''; if (V.length === E.length) { const f = (GIAI.vi[cloAt(d)] || [])[j], m = f && f !== '-' ? /\[(.*)\]/.exec(f)[1] : '', c = f ? f.replace(/[[\]]/g, '') : '', z = V[n].indexOf(c), a = z < 0 || !m ? -1 : z + f.indexOf('['); hv = a < 0 ? esc(V[n]) : esc(V[n].slice(0, a)) + mk(esc(m)) + esc(V[n].slice(a + m.length)); } return [s, V.length === E.length ? V[n] : d.v[0], he, hv || cloVi(d, j)];
+}
 const formWhy = (base, f) => { const b = low_(base), x = low_(f); if (b === x || b.includes(' ')) return ''; return `Trong câu này ${esc(base)} đổi thành <b>${esc(f)}</b>${/ing$/.test(x) ? ': dạng V-ing' : /ed$/.test(x) ? ': quá khứ hoặc V3' : /s$/.test(x) ? ': thêm s vì số nhiều hoặc chủ ngữ là he, she, it' : PASTS.includes(x) ? ': quá khứ bất quy tắc' : ''}.`; };
 const other1 = (o, skip) => o.filter(x => x !== skip).map(txt_).map(x => { const v = viOf(x) || (/^[A-Za-z' -]+$/.test(x) && VOCAB.find(z => low_(z.w[0]) === low_(x)) || { w: [] }).w[1]; return v ? [x, v] : null; }).filter(Boolean);
-const othLine = (L, t = 'Các câu còn lại') => L.length ? `${t}: ${L.map(([x, v]) => `${q_(x)} là ${esc(v.replace(/[.]$/, ''))}`).join('; ')}.` : '';
 /** ex: câu hỏi; r: { ok, pick: lựa chọn của người học, got: câu người học viết, miss }. Trả về { why: [dòng], tr: [[en, vi]], ev } */
 function explain(ex, r = {}) {
-  const why = [], tr = [], add = x => { if (x && !why.includes(x)) why.push(x); }, two = (en, vi) => { if (en && vi && !tr.some(t => t[0] === en)) tr.push([en, vi]); }, t = ex.t, pk = ex.pk || ex.sn && ex.sn.p, rule = pk && PATID[pk] ? PATID[pk].tip : '', bad = r.ok === false && r.pick != null ? txt_(r.pick) : '', evi = (q, a, body, bv) => { const e = evOf(q, a, body, bv); two(q, viOf(q) || e && e.qv); if (e && e.kind !== 'none') two(a, viOf(a)); if (e && e.note) add(esc(e.note)); return e; }; let ev = null;
+  const why = [], tr = [], add = x => { if (x && !why.includes(x)) why.push(x); }, two = (en, vi, he, hv, x) => { if (en && vi && !tr.some(t => t[0] === en)) tr.push([en, vi, he || '', hv || '', x ? 1 : 0]); }, rest = o => other1(o).forEach(([a, b]) => two(a, b, '', '', 1)), t = ex.t, pk = ex.pk || ex.sn && ex.sn.p, rule = pk && PATID[pk] ? PATID[pk].tip : '', bad = r.ok === false && r.pick != null ? txt_(r.pick) : '', evi = (q, a, body, bv) => { const e = evOf(q, a, body, bv); two(q, viOf(q) || e && e.qv); if (e && e.kind !== 'none') two(a, viOf(a)); if (e && e.note) add(esc(e.note)); return e; }; let ev = null;
   if (ex.wd && (t === 'mcq' || t === 'type')) {
-    const w = ex.wd; add(wLine(w)); if (t === 'type') add(formWhy(w[0], ex.ans)); if (bad) { const z = VOCAB.find(v => v.w[0] === bad && v.w[0] !== w[0]) || VOCAB.find(v => v.w[1] === bad && v.w[0] !== w[0]); if (z) add(`Bạn chọn ${q_(bad)}: ${z.w[0] === bad ? `<span class="ipa_">${esc(z.w[4])}</span> nghĩa là ${esc(z.w[1])}` : `tiếng Anh là <b>${esc(z.w[0])}</b>`}.`); } two(w[2], w[3]);
+    const w = ex.wd; add(wLine(w)); if (t === 'type') add(formWhy(w[0], ex.ans)); if (bad) { const z = VOCAB.find(v => v.w[0] === bad && v.w[0] !== w[0]) || VOCAB.find(v => v.w[1] === bad && v.w[0] !== w[0]); if (z) add(wLine(z.w, 1)); } two(w[2], w[3], markIn(w[2], w[5]), markVi(w[3] || '', w[1])); return { why, tr, ev: null, w: 1 };
   } else if (t === 'mcq') {
-    const a = txt_(ex.opts[0]), q = ex.q ? txt_(ex.q) : ''; if (ex.note) add(ex.note); add(rule); if (ex.sn) two(ex.sn.en, ex.sn.vi);
-    if (q.includes('___')) { add(bad && pickWhy(bad, a)); const parts = a.split(' / '); let k = 0; const full = q.replace(/_{3,}/g, () => parts[k++] || parts[0]).replace(/\(.*?\)/, '').replace(/\s+/g, ' '); two(full, ex.sn ? '' : viOf(full) || viOf(q)); if (!why.length) gram(full).forEach(x => add(esc(x))); }
-    else if (ex.rp) { two(ex.rp[0][0], ex.rp[0][1]); two(ex.rp[1][0], ex.rp[1][1]); add('Câu đáp phải trả lời đúng ý câu vừa nghe.'); add(othLine(other1(ex.opts.slice(1)))); }
+    const a = txt_(ex.opts[0]), q = ex.q ? txt_(ex.q) : ''; if (ex.note) add(ex.note); add(rule); if (ex.sn) two(ex.sn.en, ex.sn.vi, q.includes('___') ? fillGap(q, a) : '');
+    if (q.includes('___')) { add(bad && pickWhy(bad, a)); const parts = a.split(' / '); let k = 0; const full = q.replace(/_{3,}/g, () => parts[k++] || parts[0]).replace(/\(.*?\)/, '').replace(/\s+/g, ' '); two(full, ex.sn ? '' : viOf(full) || viOf(q), fillGap(q, a)); if (!why.length) gram(full).forEach(x => add(esc(x))); }
+    else if (ex.rp) { two(ex.rp[0][0], ex.rp[0][1]); two(ex.rp[1][0], ex.rp[1][1]); add('Câu đáp phải trả lời đúng ý câu vừa nghe.'); rest(ex.opts.slice(1)); }
     else if (ex.pass || ex.sv || evAll().has(evKey(q, a))) ev = evi(q, a, ex.pass || ex.say, ex.sv); else if (ex.sn) gram(ex.sn.en).forEach(x => add(esc(x))); else { two(q, viOf(q)); two(a, viOf(a)); }
   } else if (t === 'order' || t === 'write1' || t === 'speak') {
     if (r.got && r.ok === false) { const A = toks(ex.en), B = toks(r.got), i = A.findIndex((x, j) => x !== B[j]); if (t === 'order' && i >= 0 && B[i]) add(i ? `Sau ${q_(A[i - 1])} là ${q_(A[i])}, bạn đặt ${q_(B[i])}.` : `Câu bắt đầu bằng ${q_(ex.en.split(' ')[0])}, bạn đặt ${q_(B[0])} lên đầu.`); else if (t === 'write1') { const C = [...B], m = A.filter(x => { const j = C.indexOf(x); if (j < 0) return true; C.splice(j, 1); return false; }); if (m.length) add(`Câu của bạn thiếu: <b>${[...new Set(m)].map(esc).join(', ')}</b>.`); if (C.length) add(`Từ thừa hoặc viết sai: <b>${[...new Set(C)].map(esc).join(', ')}</b>.`); } }
@@ -69,27 +88,29 @@ function explain(ex, r = {}) {
   } else if (t === 'match') (r.miss && r.miss.length ? r.miss : ex.pairs).forEach(p => two(p[0], p[1])), r.miss && r.miss.length && add('Đây là những cặp bạn vừa nhầm. Đọc lại một lượt nhé.');
   else if (t === 'tfng') { ev = evi(ex.f[0], ex.f[1]); add({ T: 'Câu này nói cùng ý với bài, chỉ dùng từ khác.', F: 'Câu này trái với bài.', N: 'Bài không cho đủ thông tin để nói đúng hay sai. Đừng đoán theo hiểu biết riêng.' }[ex.f[1]]); }
   else if (t === 'read4' || t === 'duo') ev = evi(ex.q[0], ex.q[1][0]);
-  else if (t === 'ears') { const i = ex.say ? ASK.findIndex(x => x[1] === ex.say) : -1; if (i >= 0) add(esc(GIAI.hoi[i])); if (ex.say && ex.vi) { two(ex.say, ex.vi[0]); two(ex.opts[0], ex.vi[1]); } else if (ex.vi) { two(ex.opts[0], ex.vi); add('Nghe kỹ động từ và vật được nhắc tới. Các câu sai thường đúng người nhưng sai việc.'); } add(othLine(other1(ex.opts.slice(1)))); }
-  else if (t === 'cloze') { const i = CLO.indexOf(ex.d) < 0 ? CLO.findIndex(d => d.t === ex.d.t) : CLO.indexOf(ex.d); (GIAI.dien[i] || []).map((n, j) => [n, j]).sort((a, b) => !!(r.hit || [])[a[1]] - !!(r.hit || [])[b[1]]).forEach(([n, j]) => add(`${r.hit ? r.hit[j] ? '✅' : '❌' : ''} ${j + 1}. <b>${esc(ex.d.g[j][0])}</b>: ${esc(n)}`)); if (ex.d.v) two(ex.d.x.map((x, j) => x + (ex.d.g[j] ? ex.d.g[j][0] : '')).join(''), ex.d.v[0]); }
+  else if (t === 'ears') { const i = ex.say ? ASK.findIndex(x => x[1] === ex.say) : -1; if (i >= 0) add(esc(GIAI.hoi[i])); if (ex.say && ex.vi) { two(ex.say, ex.vi[0]); two(ex.opts[0], ex.vi[1]); } else if (ex.vi) { two(ex.opts[0], ex.vi); add('Nghe kỹ động từ và vật được nhắc tới. Các câu sai thường đúng người nhưng sai việc.'); } rest(ex.opts.slice(1)); }
+  else if (t === 'cloze') { const i = CLO.indexOf(ex.d) < 0 ? CLO.findIndex(d => d.t === ex.d.t) : CLO.indexOf(ex.d); (GIAI.dien[i] || []).map((n, j) => [n, j]).sort((a, b) => !!(r.hit || [])[a[1]] - !!(r.hit || [])[b[1]]).forEach(([n, j]) => add(`${r.hit ? r.hit[j] ? '✅' : '❌' : ''} ${j + 1}. <b>${esc(ex.d.g[j][0])}</b>: ${esc(n)}`)); if (ex.d.v) two(ex.d.x.map((x, j) => x + (ex.d.g[j] ? ex.d.g[j][0] : '')).join(''), ex.d.v[0], cloEn(ex.d), cloVi(ex.d)); }
   else if (t === 'err') { const p = ex.x[1].find(y => y[1]); add(esc(ex.x[3])); add(`Sửa ${q_(p[0].replace(/,$/, ''))} thành <b>${esc(p[1].replace(/,$/, ''))}</b>.`); const f = ex.x[1].map(y => y[1] || y[0]).join(' ') + ex.x[2]; two(f, viOf(f)); }
   else if (t === 'xform') { add(esc(ex.x[4])); two(ex.x[1], viOf(ex.x[1])); two(ex.x[3][0], viOf(ex.x[3][0])); }
   else if (t === 'seq') { add('Câu hỏi đi trước câu trả lời, lời cảm ơn và hẹn gặp thường ở cuối.'); const d = [...DLG, ...TLK].find(y => y.t === ex.title); if (d) d.x.forEach((l, i) => two(`${i + 1}. ${Array.isArray(l) ? l[1] : l}`, d.v[i])); }
   else if (t === 'sort') { const i = GRP.findIndex(y => y[1] === ex.g); if (i >= 0) add(esc(GIAI.nhom[i])); (r.miss || []).forEach(x => add(x)); ex.g.flatMap(y => y[1]).forEach(w => { const v = lookup(w) || [0, viOf(w)]; if (v[1] && !/^\d/.test(w) && !isVi(w)) two(w, v[1]); }); }
   else if (t === 'stress') { const w = ex.w, [, at] = syl(w[4]); add(`${esc(w[4])}: dấu ˈ đứng ngay trước âm tiết được nhấn, ở đây là âm tiết ${at}. Đọc âm đó to và dài hơn.`); if (/(tion|sion|ic|ity)$/.test(w[0])) add('Từ có đuôi -tion, -sion, -ic, -ity thường nhấn vào âm tiết ngay trước đuôi.'); two(w[2], w[3]); if (!tr.length) two(w[0], w[1]); }
   else if (t === 'odd') { add(esc(ex.x[3])); ex.x[2].forEach(s => { const w = s.replace(/_/g, ''), v = lookup(w); if (v) two(w, v[1]); }); }
-  else if (t === 'hfill') { const w = ex.w; add(wLine(w)); add(formWhy(w[0], w[5])); two(w[2], w[3]); }
+  else if (t === 'hfill') { const w = ex.w; add(wLine(w)); add(formWhy(w[0], w[5])); two(w[2], w[3], markIn(w[2], w[5]), markVi(w[3] || '', w[1])); return { why, tr, ev: null, w: 1 }; }
   else if (t === 'again') { const z = whyQ(ex.q, ex.p); z.why.forEach(add); z.tr.forEach(x => two(...x)); ev = z.ev; }
   return { why: why.slice(0, t === 'cloze' ? 9 : 4), tr, ev };
 }
 /** Lời giải cho một câu trong đề thi */
 function whyQ(q, p = {}) {
   const a = q.o ? q.o[q.a] : q.ans ? q.ans[0] : '', bad = q.o && q.v != null && q.v !== q.a ? q.o[q.v] : null, o = { why: [], tr: [], ev: null }, tf = q.o && q.o[2] === 'Bài không nói tới';
-  if (p.clo) { const m = /\((\d+)\)/.exec(q.q || ''), i = CLO.findIndex(d => d.t === p.clo.t), n = m && GIAI.dien[i] && GIAI.dien[i][m[1] - 1]; if (n) o.why.push(esc(n)); return o; }
+  if (p.clo) { const m = /\((\d+)\)/.exec(q.q || ''), i = CLO.findIndex(d => d.t === p.clo.t), n = m && GIAI.dien[i] && GIAI.dien[i][m[1] - 1]; if (n) o.why.push(esc(n)); if (m && CLO[i]) o.tr.push(cloSent(CLO[i], m[1] - 1)); return o; }
   if (p.ord) { const d = DLG.find(y => p.ord.some(z => z.endsWith(': ' + y.x[0][1]))); o.why.push('Câu hỏi đi trước câu trả lời, lời cảm ơn và hẹn gặp thường ở cuối.'); if (d) d.x.slice(0, p.ord.length).forEach((l, i) => o.tr.push([`${i + 1}. ${l[1]}`, d.v[i]])); return o; }
   if (q.k === 'ears') { if (p.pic) { const x = PIC.find(y => y[1][0] === a); return explain({ t: 'ears', opts: [a, ...q.o.filter(y => y !== a)], vi: x && x[2] }); } return explain({ t: 'ears', say: p.tx, opts: [a, ...q.o.filter(y => y !== a)], vi: p.vi }); }
   if (tf) return explain({ t: 'tfng', f: [q.q, 'TFN'[q.a]] }); if (q.note) o.why.push(esc(q.note)); if (q.u || q.k === 'write') return o; if (q.k === 'type') { [q.q, a].forEach(x => { const v = viOf(x); if (v) o.tr.push([x, v]); }); return o; }
-  if (/___/.test(q.q || '')) { const f = q.q.replace(/_{3,}/, a); if (bad != null) { const z = pickWhy(bad, a); if (z) o.why.push(z); } const v = viOf(f) || viOf(q.q); if (v) o.tr.push([f, v]); return o; }
+  if (/___/.test(q.q || '')) { const f = q.q.replace(/_{3,}/, a); if (bad != null) { const z = pickWhy(bad, a); if (z) o.why.push(z); } const v = viOf(f) || viOf(q.q); if (v) o.tr.push([f, v, fillGap(q.q, a)]); return o; }
   const z = explain({ t: 'read4', q: [q.q || '', [a]] }); return { why: [...o.why, ...z.why], tr: z.tr, ev: z.ev };
 }
-/** Thẻ lời giải. Phần dịch dài thì cuộn trong khung */
-const whyHtml = z => `${z.ev ? evHtml(z.ev) : ''}${z.why.length ? `<div class="wy_"><b>${z.ev ? 'Ghi chú' : 'Vì sao'}</b><ul>${z.why.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}${z.tr.length ? `<div class="dv_"><b>Dịch</b><div>${z.tr.map(([e, v]) => `<p>${esc(e)}<small>${esc(v)}</small></p>`).join('')}</div></div>` : ''}`;
+/** Một dòng nghĩa. Từ hay cụm ngắn viết liền "từ: nghĩa", câu dài thì nghĩa xuống dòng */
+const trRow = ([e, v, he, hv, x]) => { const a = he || esc(e), b = hv || esc(v), c = x ? ' class="ot_"' : ''; return !/[.?!]["”]?$/.test(e) && e.split(' ').length <= 5 ? `<p${c}><b>${a}</b>: ${b}</p>` : `<p${c}>${a}<small>${b}</small></p>`; };
+/** Thẻ lời giải. Phần nghĩa dài thì cuộn trong khung */
+const whyHtml = z => { const T = z.tr.length ? `<div class="dv_"><div>${z.tr.map(trRow).join('')}</div></div>` : ''; if (z.w) return `<div class="dv_ vw_"><div>${z.why.map(x => `<p>${x}</p>`).join('')}${z.tr.map(trRow).join('')}</div></div>`; return `${z.ev ? evHtml(z.ev) : ''}${z.why.length ? `<div class="wy_"><b>${z.ev ? 'Ghi chú' : 'Vì sao'}</b><ul>${z.why.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}${T}`; };

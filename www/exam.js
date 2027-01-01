@@ -80,7 +80,7 @@ const Exam = {
   },
   /** Phần đề chung của trang: bài đọc, tranh, đoạn điền từ. full: hiện cả lời thoại khi xem lại */
   body(b, p, full) {
-    if (p.pic) b.append(el(`<div class="pic_">${p.pic}</div>`)); if (p.doc) b.append(el(docHtml(p.doc, !!full))); if (p.ord) b.append(el(`<div class="card doc">${paras(p.ord)}</div>`)); if (p.clo) b.append(el(`<div class="card doc"><p class="kick">${esc(p.clo.k)}: ${esc(p.clo.t)}</p><div class="docb"><p>${p.clo.x.map((t, i) => esc(t) + (i < p.clo.g.length ? `<b class="gapn">${i + 1}</b>` : '')).join('')}</p></div></div>`));
+    if (p.pic) b.append(el(`<div class="pic_">${p.pic}</div>`)); if (p.doc) b.append(el(docHtml(p.doc, !!full))); if (p.ord) b.append(el(`<div class="card doc">${paras(p.ord)}</div>`)); if (p.clo) b.append(el(`<div class="card doc"><p class="kick">${esc(p.clo.k)}: ${esc(p.clo.t)}</p><div class="docb"><p>${p.clo.x.map((t, i) => esc(t) + (i < p.clo.g.length ? full ? `<b class="gapn">${i + 1}</b>${mk(esc(p.clo.g[i][0]))}` : `<b class="gapn">${i + 1}</b>` : '')).join('')}</p></div></div>`));
     if (full && p.clo && p.clo.v) b.append(trCard('Đoạn hoàn chỉnh', [p.clo.x.map((t, i) => t + (p.clo.g[i] ? p.clo.g[i][0] : '')).join('')], p.clo.v)); if (full && p.vi) b.append(el(`<p class="sm mut">${esc(Array.isArray(p.vi) ? p.vi.join(' – ') : p.vi)}</p>`)); if (full && p.dlg) b.append(el(dlgHtml(p.dlg))); if (full && p.tx) b.append(el(`<div class="card doc"><p>${esc(p.tx)}</p></div>`));
   },
   q(q, no, ch, live) {

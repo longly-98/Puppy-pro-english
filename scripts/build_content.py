@@ -277,6 +277,11 @@ for l in open(ROOT+'/content/dich/giaithich.txt', encoding='utf8'):
     if l[0] == '#' or not l.strip(): continue
     z = [y.strip() for y in l.strip().split(' ; ')]
     if z[0] in ('hoi', 'nhom'): GIAI[z[0]][z[1]] = z[2]
+    elif z[0] == 'dienvi':
+        d = KHO['CLO'][int(z[1])]; GIAI.setdefault('vi', {})[z[1]] = z[2:]
+        if len(z)-2 != len(d['g']): errs.append('chỗ điền: lệch số '+z[1])
+        for y in z[2:]:
+            if y != '-' and d['v'][0].count(y.replace('[', '').replace(']', '')) != 1: errs.append(f'chỗ điền {z[1]}: {y}')
     elif z[0] == 'dien': GIAI['dien'][z[1]] = z[2:]
     else: GIAI['bai'].setdefault(z[0], {})[z[1]] = [[int(i) for i in z[2].split(',')]] + z[3:]
 open(ROOT+'/www/dich.js', 'w', encoding='utf8').write('/* Tự sinh từ content/dich: nghĩa từ (GL) và bản dịch câu hỏi, đáp án (TV) */\nvar GL='+J(GL)+',\nTV='+J(TV)+',\nTEN='+J(TEN)+',\nGIAI='+J(GIAI)+';\n')

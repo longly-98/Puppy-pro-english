@@ -17,11 +17,14 @@ with sync_playwright() as p:
             if k: break
         if not k: g.wait_for_selector('.endv')
         g.evaluate("document.querySelectorAll('.play,.veil').forEach(x=>x.remove());playing=null;Voice.stop()"); print(x,'+%d tim'%h if h else '',end=', ',flush=True)
+    for x in g.evaluate('Object.keys(BREED)'):
+        g.evaluate("id=>{P.pet.act=id;save()}",x)
         # mọi trò và đấu trùm cũng mở được với giống cún này
         g.evaluate("window.PP_FAST=1"); n=g.evaluate("GAMES.length")
         for i in range(n): g.evaluate(f"GAMES[{i}].run()"); g.evaluate("document.querySelectorAll('.play,.cov').forEach(x=>x.remove());playing=null")
         g.evaluate("Boss.fight(Boss.set());document.querySelectorAll('.play').forEach(x=>x.remove());playing=null;window.PP_FAST=0")
-    print('\nmọi giống cún: đạt'); g.evaluate("document.querySelectorAll('.play,.cov,.veil').forEach(x=>x.remove());talk(UNITS[8])"); g.click('[data-h]'); g.click('.play .foot .btn'); g.wait_for_selector('.play .foot input'); print('tự nói từ đầu: đạt')
+    print('\nmọi giống cún: đạt'); g.reload(); g.evaluate("open_('t');P.lv=P.flt='A2';P.ck={d:day(),n:1};P.set.mus=0;save();start()"); g.wait_for_timeout(300); g.evaluate("document.querySelectorAll('.play,.cov,.veil').forEach(x=>x.remove());talk(UNITS[8])"); g.click('[data-h]'); g.click('.play .foot .btn'); g.wait_for_selector('.play .foot input'); print('tự nói từ đầu: đạt')
     for w,h in ((320,568),(844,390)): g.evaluate("document.querySelectorAll('.play').forEach(x=>x.remove())"); g.set_viewport_size(dict(width=w,height=h)); g.evaluate("talk(UNITS[8])"); g.wait_for_timeout(200); g.screenshot(path=O+f'E3-{w}.png'); assert g.evaluate("(()=>{const r=document.querySelector('.play .foot .btn').getBoundingClientRect();return r.bottom<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth})()")
     e0=[x for x in er if 'GAMES' not in x]; assert not e0,e0[:4]
-    g.evaluate("document.querySelectorAll('.play').forEach(x=>x.remove());document.querySelector('#app').append(el('<div class=\"play\"></div>'));setTimeout(()=>{null.x},0)"); g.wait_for_selector('.sheet h2'); assert 'gặp lỗi' in g.inner_text('.sheet'); g.click('.sheet .btn'); assert g.locator('.play').count()==0; print('lưới an toàn: đạt'); b.close()
+    g.reload(); g.evaluate("open_('t');P.lv=P.flt='A2';P.ck={d:day(),n:1};P.set.mus=0;save();start()"); g.wait_for_timeout(300);  # bỏ các bộ đếm còn sót của trò chơi
+    g.evaluate("document.querySelectorAll('.play').forEach(x=>x.remove());document.querySelector('#app').append(el('<div class=\"play\"></div>'));setTimeout(()=>{null.x},0)"); g.wait_for_selector('.sheet h2'); assert 'gặp lỗi' in g.inner_text('.sheet'); g.wait_for_timeout(500); g.click('.sheet .btn'); assert g.locator('.play').count()==0; print('lưới an toàn: đạt'); b.close()

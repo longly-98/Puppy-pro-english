@@ -21,6 +21,6 @@ dalvik-exchange --dex --min-sdk-version=24 --output=$OUT/classes.dex $OUT/classe
 aapt package -f -M AndroidManifest.xml -S res -A ../www -I "$JAR" -F $OUT/raw.apk --min-sdk-version 24 --target-sdk-version 35 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME"
 (cd $OUT && aapt add raw.apk classes.dex >/dev/null)
 zipalign -f 4 $OUT/raw.apk $OUT/aligned.apk
-apksigner sign --ks "$KEYSTORE" --ks-pass env:KEYSTORE_PASS --ks-key-alias "${KEY_ALIAS:-puppy}" --min-sdk-version 24 --out ../dist/PuppyPro.apk $OUT/aligned.apk
-rm -f ../dist/*.idsig; apksigner verify --min-sdk-version 24 --print-certs ../dist/PuppyPro.apk | head -2
-ls -la ../dist/PuppyPro.apk
+apksigner sign --ks "$KEYSTORE" --ks-pass env:KEYSTORE_PASS --ks-key-alias "${KEY_ALIAS:-puppy}" --min-sdk-version 24 --out ../dist/VocaFarm.apk $OUT/aligned.apk
+rm -f ../dist/*.idsig; apksigner verify --min-sdk-version 24 --print-certs ../dist/VocaFarm.apk | head -2
+ls -la ../dist/VocaFarm.apk

@@ -218,7 +218,7 @@ extension WebController: WKScriptMessageHandler {
         case "upBegin", "upFile", "upCommit": update(cmd, m)
         case "booted": store.set(0, forKey: "up.tries")
         case "openUrl":
-            if let s = m["url"] as? String, s.hasPrefix("https://github.com/longly-98/Puppy-pro-english/"), let u = URL(string: s) { UIApplication.shared.open(u) }
+            if let s = m["url"] as? String, (s.hasPrefix("https://github.com/longly-98/voca-farm/") || s.hasPrefix("https://github.com/longly-98/Puppy-pro-english/")), let u = URL(string: s) { UIApplication.shared.open(u) }
         case "bar": bar(dark: m["dark"] as? Bool ?? false)
         case "caps": send(["ev": "caps", "os": "ios", "shell": shell, "tts": AVSpeechSynthesisVoice(language: "en-US") != nil, "stt": recognizer != nil, "voices": AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "en-US" }.map { ["id": $0.identifier, "name": $0.name] }])
         case "buzz":

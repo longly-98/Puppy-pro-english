@@ -24,7 +24,7 @@ targets:
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: Puppy Pro
+        CFBundleDisplayName: Voca Farm
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: vi
@@ -32,8 +32,8 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
-        NSMicrophoneUsageDescription: Puppy Pro dùng micro để nghe bạn luyện nói tiếng Anh.
-        NSSpeechRecognitionUsageDescription: Puppy Pro nhận dạng câu bạn nói để chấm phát âm.
+        NSMicrophoneUsageDescription: Voca Farm dùng micro để nghe bạn luyện nói tiếng Anh.
+        NSSpeechRecognitionUsageDescription: Voca Farm nhận dạng câu bạn nói để chấm phát âm.
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
           UISceneConfigurations:

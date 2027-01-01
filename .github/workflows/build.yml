@@ -18,7 +18,7 @@ jobs:
           if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/k.jks"; export KEYSTORE="$RUNNER_TEMP/k.jks" KEYSTORE_PASS="$STORE_PASS"; fi
           ./android/build-apk.sh
       - uses: actions/upload-artifact@v4
-        with: { name: PuppyPro-android, path: dist/PuppyPro.apk }
+        with: { name: VocaFarm-android, path: dist/VocaFarm.apk }
   ios:
     runs-on: macos-latest
     steps:
@@ -27,4 +27,4 @@ jobs:
       - run: xcodebuild -project ios/PuppyPro.xcodeproj -scheme PuppyPro -configuration Release -sdk iphoneos -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO build
       - run: mkdir -p out/Payload && cp -R ios/build/Build/Products/Release-iphoneos/PuppyPro.app out/Payload/ && cd out && zip -qr PuppyPro-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
-        with: { name: PuppyPro-ios-unsigned, path: out/PuppyPro-unsigned.ipa }
+        with: { name: VocaFarm-ios-unsigned, path: out/PuppyPro-unsigned.ipa }

@@ -4,6 +4,8 @@ const lvOfTr = tr => LV.includes(tr) ? tr : P.lv, LET = 'ABCDEF';
 /** Lấy n mục ít gặp gần đây nhất, để đề và bài luyện không lặp */
 const Fresh = { m: null, load() { return Fresh.m || (Fresh.m = KV.get('fr.' + U, {})); }, pick(name, list, n, keep = () => true) { const m = Fresh.load(), a = list.map((x, i) => [x, i]).filter(x => keep(x[0])), s = shuf(a).sort((x, y) => (m[name + x[1]] || 0) - (m[name + y[1]] || 0)).slice(0, n); let t = (m._ || 0) + 1; s.forEach(x => { m[name + x[1]] = t++; }); m._ = t; KV.set('fr.' + U, m); return s.map(x => x[0]); } };
 /** Đúng mức thì lấy, thiếu thì mở rộng sang mức kề bên */
+/** Ảnh của câu hỏi; bài thi đang làm dở từ bản cũ vẫn còn cảnh bằng biểu tượng */
+const picH = k => ANH[k] ? `<div class="pic_ im"><img src="data:image/webp;base64,${ANH[k]}" alt="Ảnh của câu hỏi" draggable="false"></div>` : `<div class="pic_">${esc(k)}</div>`;
 const near = (name, list, lv, n, get = x => x.lv || x[0]) => { const i = LV.indexOf(lv), o = []; for (let d = 0; d < 4 && o.length < n; d++) o.push(...Fresh.pick(name, list, n - o.length, x => !o.includes(x) && Math.abs(LV.indexOf(get(x)) - i) === d)); return o; };
 const paras = x => x.map(p => `<p>${esc(p)}</p>`).join('');
 const docHtml = (d, tr = 1) => `<div class="card doc"><div class="row sp"><p class="kick">${esc(d.k)}: ${esc(d.t)}</p>${tr && d.v ? trBtn : ''}</div>${pv(d.x.map(esc), tr && d.v)}</div>`;
@@ -26,7 +28,7 @@ Object.assign(EX, {
   duo(b, { d, q }, c) { b.innerHTML = `<p class="kick">Nghe ${Array.isArray(d.x[0]) ? 'hội thoại' : 'bài nói'} rồi trả lời</p>${playBtn}<p class="big">${esc(q[0])}</p><div class="opts" data-op></div><div data-tx></div>`; const L_ = dlgLines(d), ps = $('[data-ps]', b), go = () => { ps.textContent = 'Đang phát…'; saySeq(L_, c.live).then(ok => { if (ok) ps.textContent = 'Chạm để nghe lại'; }); }; $('[data-pl]', b).onclick = go; choose4(b, q[1], c, { after: () => { ps.textContent = 'Chạm để nghe lại'; $('[data-pl]', b).onclick = () => saySeq(L_); $('[data-tx]', b).innerHTML = dlgHtml(d); } }); go(); },
   /* Nhìn tranh hoặc nghe câu hỏi, các lựa chọn chỉ được đọc lên */
   ears(b, { pic, say, opts, vi }, c) {
-    b.innerHTML = `<p class="kick">${pic ? 'Câu nào tả đúng bức tranh?' : 'Nghe câu hỏi, chọn câu đáp đúng'}</p>${pic ? `<div class="pic_">${pic}</div>` : ''}${playBtn}<div class="opts" data-op></div>`; let o; o = choose4(b, opts, c, { full: 1, after: () => { $('[data-pl]', b).onclick = () => Voice.say(`${say || ''} ${opts[0]}`); } });
+    b.innerHTML = `<p class="kick">${pic ? 'Câu nào tả đúng bức ảnh?' : 'Nghe câu hỏi, chọn câu đáp đúng'}</p><div${pic && ANH[pic] ? ' class="pq_"' : ' class="c"'}>${pic ? picH(pic) : ''}${playBtn}</div><div class="opts" data-op></div>`; let o; o = choose4(b, opts, c, { full: 1, after: () => { $('[data-pl]', b).onclick = () => Voice.say(`${say || ''} ${opts[0]}`); } });
     const v = r1(['warm', 'office', 'news']), v2 = r1(['young', 'deep', 'uncle']), ls = [...(say ? [[say, v]] : []), ...o.map((x, i) => [`${LET[i]}. ${x}`, say ? v2 : v])], B = $$('.opt', b), go = () => saySeq(ls, c.live, i => { const j = i - (say ? 1 : 0); B.forEach((e, z) => { e.classList.toggle('sel', z === j); if (z === j || i < 0) { const h = $('[hidden]', e); if (h) h.hidden = false; } }); }).then(() => { if (c.live()) $$('[hidden]', b).forEach(h => { h.hidden = false; }); });  $('[data-pl]', b).onclick = go; go(); setTimeout(() => { if (c.live()) $$('[hidden]', b).forEach(h => { h.hidden = false; }); }, 14000);
   },
   /* Điền nhiều chỗ trong một đoạn */
@@ -71,7 +73,7 @@ const canStress = w => !/[ -]/.test(w[0]) && /ˈ/.test(w[4]) && syl(w[4])[0] >= 
 const bankAt = lv => VOCAB.filter(v => (v.tr || '') === lv).map(v => v.w);
 const wordAt = (lv, ok) => { const a = bankAt(lv).filter(ok); return r1(a.length ? a : VOCAB.map(v => v.w).filter(ok)); };
 const DRILL = {
-  ears1: { ic: '🖼️', n: 'Picture Listening', d: 'Nghe tả tranh, kiểu TOEIC Part 1', f: () => { const x = Fresh.pick('pic', PIC, 1)[0]; return { t: 'ears', pic: x[0], opts: x[1], vi: x[2] }; } },
+  ears1: { ic: '🖼️', n: 'Picture Listening', d: 'Nghe tả ảnh, kiểu TOEIC Part 1', f: () => { const x = Fresh.pick('pic', PIC, 1)[0]; return { t: 'ears', pic: x[0], opts: x[1], vi: x[2] }; } },
   ears2: { ic: '👂', n: 'Quick Response', d: 'Nghe hỏi chọn câu đáp, kiểu TOEIC Part 2', f: lv => { const x = near('ask', ASK, lv, 1)[0]; return { t: 'ears', say: x[1], opts: x[2], vi: x[3] }; } },
   duo: { ic: '🎧', n: 'Conversations & Talks', d: 'Nghe hội thoại và bài nói, nhiều giọng', f: lv => { const T = GR() < .6, d = near(T ? 'dlg' : 'tlk', T ? DLG : TLK, lv, 1)[0]; return { t: 'duo', d, q: r1(d.q) }; } },
   read4: { ic: '📖', n: 'Reading', d: 'Đọc email, thông báo, bài báo, quảng cáo', f: lv => { const d = near('doc', DOC, lv, 1)[0]; return { t: 'read4', d, q: r1(d.q) }; } },

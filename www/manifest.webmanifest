@@ -1,2 +1,2 @@
-{ "name": "Puppy Pro English", "short_name": "Puppy Pro", "lang": "vi", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#eef4fb", "theme_color": "#eef4fb",
+{ "name": "Voca Farm", "short_name": "Voca Farm", "lang": "vi", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#eef4fb", "theme_color": "#eef4fb",
   "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }] }

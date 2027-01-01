@@ -142,12 +142,14 @@ function cleanP(d) {
   f.bd = BADGES.map(b => b[0]).filter(x => (d.bd || []).includes(x)); f.rate = [.8, 1, 1.15].includes(d.rate) ? d.rate : 1; f.bk = num(d.bk); f.spent = num(d.spent); f.ex = (Array.isArray(d.ex) ? d.ex : []).filter(x => Array.isArray(x) && EXAMS[x[0]] && Object.prototype.hasOwnProperty.call(EXAMS, x[0])).map(x => [x[0], num(x[1]), String(x[2]).slice(0, 8), Math.min(100, num(x[3]))]).slice(-40); f.mo = num(d.mo); for (const k in d.dk || {}) if (Object.prototype.hasOwnProperty.call(DRILL, k)) f.dk[k] = Math.min(1, num(d.dk[k])); if (d.sp && Object.prototype.hasOwnProperty.call(SPRINT, d.sp.k) && [14, 30].includes(d.sp.n)) f.sp = { k: d.sp.k, n: d.sp.n, tg: num(d.sp.tg), d0: num(d.sp.d0) }; if (d.sg) { f.sg = { e: Math.min(NODES.length, num(d.sg.e) | 0), s: {}, c: {} }; NODES.forEach((_, i) => { if ((d.sg.s || {})[i]) f.sg.s[i] = Math.min(3, num(d.sg.s[i])); }); for (const k of ['mail', 'spk', 'ally', 'sam', 'prf', 'end']) if (typeof (d.sg.c || {})[k] === 'string') f.sg.c[k] = d.sg.c[k].slice(0, 8); } if (d.ck) f.ck = { d: num(d.ck.d), n: Math.min(7, num(d.ck.n)) }; for (const k in d.unl || {}) if (/^([a-z]\w-\d|[a-z]\w~\d{1,4})$/.test(k)) f.unl[k] = 1; if (d.set && SONGS.propertyIsEnumerable(d.set.trackH)) f.set.trackH = d.set.trackH; f.frz = num(d.frz); for (const k of ['mus', 'sfx', 'voi']) if (d.set && Number.isFinite(d.set[k])) f.set[k] = Math.min(1, Math.max(0, d.set[k])); if (d.set) { f.set.vib = d.set.vib ? 1 : 0; f.set.lm = d.set.lm ? 1 : 0; for (const k of ['ad', 'sau', 'svi']) f.set[k] = d.set[k] === 0 ? 0 : 1; if (SONGS.propertyIsEnumerable(d.set.track)) f.set.track = d.set.track; f.gd = [0, 1, 2].includes(d.gd) ? d.gd : 1; f.set.vx = {}; for (const v of VOX) { const t = (d.set.vx || {})[v[0]]; if (typeof t === 'string' && t) f.set.vx[v[0]] = t.slice(0, 160); } for (const k of ['va', 'vf', 'vm']) f.set[k] = String(d.set[k] || '').slice(0, 160); } f.pet = cleanPet(d.pet, d); f.mic = d.mic === 0 ? 0 : 1; f.theme = ['auto', 'light', 'dark'].includes(d.theme) ? d.theme : 'auto'; return f;
 }
 /* ---------- Cập nhật trong app ---------- */
-const UPSRC = 'https://raw.githubusercontent.com/longly-98/Puppy-pro-english/main/www/', RELS = 'https://github.com/longly-98/Puppy-pro-english/raw/main/download/PuppyPro.apk';
+/* Repo đổi tên từ Puppy-pro-english sang voca-farm: thử tên mới trước, không được thì dùng tên cũ. Trang tải dùng tên cũ vì GitHub tự chuyển tiếp, và vỏ Android cũ chỉ mở được tên đó */
+const UPS = ['voca-farm', 'Puppy-pro-english'].map(r => `https://raw.githubusercontent.com/longly-98/${r}/main/www/`), RELS = 'https://github.com/longly-98/Puppy-pro-english/raw/main/download/VocaFarm.apk';
+const upGet = async (f, o) => { const r = await fetch(UPS[0] + f, o); if (r.status !== 404) return r; const q = await fetch(UPS[1] + f, o); if (q.ok) UPS.reverse(); return q; };
 const PWA = { reg: null };
 /** Tìm bản mới. Trả về thông tin bản mới, hoặc null nếu đang dùng bản mới nhất. */
 async function findUpdate() {
   if (Nat.post) {
-    const r = await fetch(UPSRC + 'update.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const m = await r.json();
+    const r = await upGet('update.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const m = await r.json();
     if (!Number.isInteger(m.v) || !Array.isArray(m.notes) || !m.files || !Object.entries(m.files).every(([f, h]) => /^[a-z]+\.(js|css|html)$/.test(f) && /^[0-9a-f]{64}$/.test(h))) throw 0;
     return m.v > VER.n ? { name: String(m.name), notes: m.notes.map(String), files: m.files, v: m.v, shell: +m.shell || 1 } : null;
   }
@@ -157,7 +159,7 @@ async function findUpdate() {
 async function applyUpdate(m, step) {
   if (m.pwa) { navigator.serviceWorker.addEventListener('controllerchange', () => location.reload()); PWA.reg.waiting.postMessage('go'); return; }
   const fs = Object.entries(m.files), got = [];
-  for (const [f, h] of fs) { step(got.length / fs.length); const r = await fetch(UPSRC + f + '?h=' + h, { cache: 'no-store' }); if (!r.ok) throw 'net'; const t = await r.text(); if (SHA.sum(t) !== h) throw 'hash'; got.push([f, t]); }
+  for (const [f, h] of fs) { step(got.length / fs.length); const r = await upGet(f + '?h=' + h, { cache: 'no-store' }); if (!r.ok) throw 'net'; const t = await r.text(); if (SHA.sum(t) !== h) throw 'hash'; got.push([f, t]); }
   save(); Nat.post({ c: 'upBegin' }); for (const [name, text] of got) Nat.post({ c: 'upFile', name, text }); Nat.post({ c: 'upCommit', v: m.v });
 }
 function updateSheet(look) {

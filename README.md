@@ -1,6 +1,6 @@
-# Puppy Pro English
+# Voca Farm
 
-**Tải cho Android:** [PuppyPro.apk](https://github.com/longly-98/Puppy-pro-english/raw/main/download/PuppyPro.apk) · **iPhone:** mở https://longly-98.github.io/Puppy-pro-english/ bằng Safari rồi Thêm vào MH chính
+**Tải cho Android:** [VocaFarm.apk](https://github.com/longly-98/Puppy-pro-english/raw/main/download/VocaFarm.apk) · **iPhone:** mở https://longly-98.github.io/voca-farm/ bằng Safari rồi Thêm vào MH chính
 
 App học tiếng Anh Mỹ giao tiếp và chuyên ngành cho người Việt. Chạy offline, không máy chủ, không quảng cáo.
 
@@ -26,7 +26,7 @@ Giọng đọc và nhận dạng giọng nói dùng dịch vụ có sẵn của 
 pip install cmudict && python3 scripts/build_content.py   # sau khi sửa content/
 node scripts/test.js                                      # kiểm bộ chấm câu, tài khoản, ôn tập
 python3 scripts/e2e.py                                    # chạy thử cả app (FULL=1: đủ 35 bài)
-./android/build-apk.sh                                    # ra dist/PuppyPro.apk
+./android/build-apk.sh                                    # ra dist/VocaFarm.apk
 python3 scripts/update_test.py                            # kiểm cập nhật và chạy offline
 cd ios && xcodegen && open PuppyPro.xcodeproj             # cần máy Mac
 ```

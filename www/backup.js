@@ -18,7 +18,7 @@ const Cloud = {
     try {
       const files = { [GFILE]: { content: pack() } };
       if (c.id) try { await Cloud.call(c.t, GAPI + '/' + encodeURIComponent(c.id), 'PATCH', { files }); } catch (e) { if (e !== 'gone') throw e; c.id = ''; }
-      if (!c.id) c.id = (await Cloud.call(c.t, GAPI, 'POST', { description: 'Puppy Pro English: sao lưu tiến độ học', public: false, files })).id;
+      if (!c.id) c.id = (await Cloud.call(c.t, GAPI, 'POST', { description: 'Voca Farm: sao lưu tiến độ học', public: false, files })).id;
       KV.set('gh', { ...c, at: Date.now() }); Cloud.msg = '';
     } catch (e) { Cloud.dirty = true; Cloud.msg = e === 'auth' ? 'Mã GitHub đã hết hạn hoặc bị thu hồi' : 'Chưa gửi được, sẽ thử lại khi có mạng'; } finally { Cloud.busy = false; }
   },
@@ -30,7 +30,7 @@ const Cloud = {
 document.addEventListener('visibilitychange', () => { const c = Cloud.cfg; if (document.hidden && c && P && Cloud.dirty && Date.now() - (c.at || 0) > Cloud.gap / 5) Cloud.push(); });
 /* ---------- Tệp sao lưu ---------- */
 async function saveFile() {
-  const d = new Date(), name = `puppy-pro-${U}-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.txt`, f = new File([pack()], name, { type: 'text/plain' });
+  const d = new Date(), name = `voca-farm-${U}-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.txt`, f = new File([pack()], name, { type: 'text/plain' });
   try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); else { const a = el(`<a download="${name}"></a>`); a.href = URL.createObjectURL(f); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); } P.bk = day(); save(); return true; }
   catch (e) { if (e && e.name !== 'AbortError') toast('Máy không lưu được tệp. Hãy dùng Chép mã.'); return false; }
 }

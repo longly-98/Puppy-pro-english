@@ -7,7 +7,7 @@ const letters = (o, who) => o.map((x, i) => [`${LET[i]}. ${x}`, who]);
 /** Danh sách mức có mức ưu tiên (first) thì lấy mức đứng đầu trước, thiếu mới lấy mức kề */
 const lvPick = (name, list, n, L, get = x => x.lv || x[0]) => { if (!L.first) return Fresh.pick(name, list, n, inLv(L, get)); const o = []; for (const l of L) if (o.length < n) o.push(...Fresh.pick(name, list, n - o.length, x => get(x) === l)); return shuf(o); };
 const PG = {
-  pics: n => Fresh.pick('pic', PIC, n).map(x => { const o = shuf(x[1]); return pg('Nghe bốn câu, chọn câu tả đúng bức tranh.', [{ k: 'ears', o, a: o.indexOf(x[1][0]) }], { pic: x[0], vi: x[2], aud: letters(o, r1([...VW, ...VM])) }); }),
+  pics: n => Fresh.pick('pic', PIC, n).map(x => { const o = shuf(x[1]); return pg('Nghe bốn câu, chọn câu tả đúng bức ảnh.', [{ k: 'ears', o, a: o.indexOf(x[1][0]) }], { pic: x[0], vi: x[2], aud: letters(o, r1([...VW, ...VM])) }); }),
   asks: (n, L) => lvPick('ask', ASK, n, L).map(x => { const o = shuf(x[2]), [p, q] = GR() < .5 ? [r1(VW), r1(VM)] : [r1(VM), r1(VW)]; return pg('Nghe câu hỏi và ba câu đáp, chọn câu hợp nhất.', [{ k: 'ears', o, a: o.indexOf(x[2][0]), note: x[1] }], { aud: [[x[1], p], ...letters(o, q)], tx: x[1], vi: x[3] }); }),
   talk: (B, name, n, L, dir) => lvPick(name, B, n, L).map(d => pg(dir, d.q.map(q => q4(q[0], q[1])), { aud: dlgLines(d), dlg: d })),
   dlgs: (n, L) => PG.talk(DLG, 'dlg', n, L, 'Nghe hội thoại rồi trả lời.'), tlks: (n, L) => PG.talk(TLK, 'tlk', n, L, 'Nghe bài nói rồi trả lời.'),
@@ -80,7 +80,7 @@ const Exam = {
   },
   /** Phần đề chung của trang: bài đọc, tranh, đoạn điền từ. full: hiện cả lời thoại khi xem lại */
   body(b, p, full) {
-    if (p.pic) b.append(el(`<div class="pic_">${p.pic}</div>`)); if (p.doc) b.append(el(docHtml(p.doc, !!full))); if (p.ord) b.append(el(`<div class="card doc">${paras(p.ord)}</div>`)); if (p.clo) b.append(el(`<div class="card doc"><p class="kick">${esc(p.clo.k)}: ${esc(p.clo.t)}</p><div class="docb"><p>${p.clo.x.map((t, i) => esc(t) + (i < p.clo.g.length ? full ? `<b class="gapn">${i + 1}</b>${mk(esc(p.clo.g[i][0]))}` : `<b class="gapn">${i + 1}</b>` : '')).join('')}</p></div></div>`));
+    if (p.pic) b.append(el(picH(p.pic))); if (p.doc) b.append(el(docHtml(p.doc, !!full))); if (p.ord) b.append(el(`<div class="card doc">${paras(p.ord)}</div>`)); if (p.clo) b.append(el(`<div class="card doc"><p class="kick">${esc(p.clo.k)}: ${esc(p.clo.t)}</p><div class="docb"><p>${p.clo.x.map((t, i) => esc(t) + (i < p.clo.g.length ? full ? `<b class="gapn">${i + 1}</b>${mk(esc(p.clo.g[i][0]))}` : `<b class="gapn">${i + 1}</b>` : '')).join('')}</p></div></div>`));
     if (full && p.clo && p.clo.v) b.append(trCard('Đoạn hoàn chỉnh', [p.clo.x.map((t, i) => t + (p.clo.g[i] ? p.clo.g[i][0] : '')).join('')], p.clo.v)); if (full && p.vi) b.append(el(`<p class="sm mut">${esc(Array.isArray(p.vi) ? p.vi.join(' – ') : p.vi)}</p>`)); if (full && p.dlg) b.append(el(dlgHtml(p.dlg))); if (full && p.tx) b.append(el(`<div class="card doc"><p>${esc(p.tx)}</p></div>`));
   },
   q(q, no, ch, live) {

@@ -41,7 +41,7 @@ import org.json.JSONObject;
 /** Vỏ Android: mở giao diện trong assets, nối giọng đọc và nhận dạng giọng nói của máy. */
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
-    private static final String UPDATE_HOST = "raw.githubusercontent.com", SYNC_HOST = "jadwuhruqvwhbhloplwr.supabase.co", RELEASES = "https://github.com/longly-98/Puppy-pro-english/";
+    private static final String UPDATE_HOST = "raw.githubusercontent.com", SYNC_HOST = "jadwuhruqvwhbhloplwr.supabase.co", RELEASES = "https://github.com/longly-98/voca-farm/", RELEASES_OLD = "https://github.com/longly-98/Puppy-pro-english/";
     /** Tăng số này mỗi khi sửa phần native, cùng với "shell" trong scripts/release.py */
     private static final int SHELL = 4;
     private static final int ASK_HEAR = 1, ASK_WEB = 2;
@@ -191,7 +191,7 @@ public class MainActivity extends Activity {
         else if ("booted".equals(c)) prefs().edit().putInt("tries", 0).apply();
         else if ("openUrl".equals(c)) {
             String u = m.getString("url");
-            if (u.startsWith(RELEASES)) try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(u))); } catch (RuntimeException e) { /* máy không có trình duyệt */ }
+            if (u.startsWith(RELEASES) || u.startsWith(RELEASES_OLD)) try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(u))); } catch (RuntimeException e) { /* máy không có trình duyệt */ }
         }
         else if ("ttsSettings".equals(c)) {
             try { startActivity(new Intent("com.android.settings.TTS_SETTINGS")); }

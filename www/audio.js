@@ -88,7 +88,7 @@ const Music = {
   play(k) { if (!setOf('mus')) k = ''; if (k === Music.on) return; Music.on = k; if (!k) return Music.stop(); if (!Snd.init()) { Music.on = ''; return; } if (Music.src && Music.pool(k).includes(Music.song)) return; Music.next(); },
   stop() { Music.tk++; const { src, g } = Music; Music.src = Music.g = null; if (!src || !Snd.c) return; const t = Snd.c.currentTime; src.onended = null; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .16); try { src.stop(t + .9); } catch (e) { /* đã dừng */ } },
   async load(k) {
-    const b = Music.buf; if (b.has(k)) return b.get(k); const get = async u => { const r = await fetch(u); if (!r.ok) throw 0; return r.arrayBuffer(); }, f = `music/${k}.m4a`; let d; try { d = await get(f); if (d.byteLength < 9000) throw 0; } catch (e) { d = await get(UPSRC + f); }
+    const b = Music.buf; if (b.has(k)) return b.get(k); const get = async (u, g = fetch) => { const r = await g(u); if (!r.ok) throw 0; return r.arrayBuffer(); }, f = `music/${k}.m4a`; let d; try { d = await get(f); if (d.byteLength < 9000) throw 0; } catch (e) { d = await get(f, upGet); }
     const a = await new Promise((ok, no) => { const p = Snd.c.decodeAudioData(d, ok, no); if (p && p.catch) p.catch(no); }); if (b.size > 1) b.delete(b.keys().next().value); b.set(k, a); return a;
   },
   /** Bản kế tiếp: bốc ngẫu nhiên, không lặp lại bản vừa phát */

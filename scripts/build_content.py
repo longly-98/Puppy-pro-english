@@ -285,6 +285,15 @@ for l in open(ROOT+'/content/dich/giaithich.txt', encoding='utf8'):
     elif z[0] == 'dien': GIAI['dien'][z[1]] = z[2:]
     else: GIAI['bai'].setdefault(z[0], {})[z[1]] = [[int(i) for i in z[2].split(',')]] + z[3:]
 open(ROOT+'/www/dich.js', 'w', encoding='utf8').write('/* Tự sinh từ content/dich: nghĩa từ (GL) và bản dịch câu hỏi, đáp án (TV) */\nvar GL='+J(GL)+',\nTV='+J(TV)+',\nTEN='+J(TEN)+',\nGIAI='+J(GIAI)+';\n')
+# ---------- Ảnh thật của câu hỏi tả tranh ----------
+import base64
+ANH, NGUON = {}, []
+for l in open(ROOT+'/content/anh/nguon.txt', encoding='utf8'):
+    if l.strip() and l[0] != '#':
+        k, t, tg, gp = [z.strip() for z in l.split(' | ')]
+        ANH[k] = base64.b64encode(open(f'{ROOT}/content/anh/{k}.webp', 'rb').read()).decode(); NGUON.append([t, tg, gp])
+assert [x[0] for x in KHO['PIC'] if x[0] not in ANH] == [], 'câu hỏi thiếu ảnh'
+open(ROOT+'/www/anh.js', 'w', encoding='utf8').write('/* Tự sinh từ content/anh: ảnh thật, giấy phép tự do, nguồn ở cuối tệp */\nvar ANH='+J(ANH)+',\nNGUON='+J(NGUON)+';\n')
 open(ROOT+'/www/kho.js', 'w', encoding='utf8').write('/* Tự sinh từ content/kho: bài luyện và đề thi */\nvar '+',\n'.join(k+'='+J(v) for k, v in KHO.items())+';\n')
 print(', '.join(f'{k} {len(v)}' for k, v in KHO.items()))
 print(len(bank), 'chủ đề,', sum(len(b['w']) for b in bank), 'từ kho,', len(reply), 'cặp phản xạ,', len(essay), 'đề viết')

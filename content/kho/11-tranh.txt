@@ -1,25 +1,32 @@
-# cảnh bằng biểu tượng | câu đúng | sai | sai | sai
-🌳 👩 📖 🌳 | A woman is reading under a tree. | A woman is climbing a tree. | A woman is selling books. | A woman is planting flowers.
-👨‍🍳 🍳 🔥 | A man is cooking in a kitchen. | A man is washing the dishes. | A man is ordering a meal. | A man is putting out a fire.
-🏖️ 👦 ⚽ 👧 | Two children are playing on the beach. | Two children are building a house. | Two children are swimming in a pool. | Two children are eating lunch.
-🚏 👵 👨 🚌 | People are waiting for a bus. | People are fixing a bus. | People are washing a car. | People are getting on a plane.
-👩‍💻 ☕ 🖥️ | A woman is working at a computer. | A woman is carrying a computer. | A woman is pouring some tea. | A woman is talking on the phone.
-🚲 👨 🛣️ | A man is riding a bicycle. | A man is repairing a road. | A man is parking a truck. | A man is buying a bicycle.
-🌧️ 👩 ☂️ 👧 | They are holding an umbrella in the rain. | They are swimming in the rain. | They are hanging up wet clothes. | They are looking at the sun.
-🐕 👴 🌳 | An old man is walking his dog. | An old man is washing his dog. | A dog is sleeping on a sofa. | An old man is cutting down a tree.
-📦 👷 🚚 | A worker is loading boxes onto a truck. | A worker is painting a truck. | A worker is opening a letter. | A worker is driving a taxi.
-👩‍🏫 📐 👦 👧 | A teacher is standing in front of a class. | The students are leaving the school. | A teacher is driving a school bus. | The students are playing soccer.
-🍽️ 👨 👩 🕯️ | A couple is having dinner. | A couple is setting up a tent. | A couple is shopping for candles. | A couple is dancing on a stage.
-🎸 👨‍🎤 🎤 | A man is performing with a guitar. | A man is fixing a guitar. | A man is recording a video game. | A man is teaching a dance class.
-✈️ 🧳 👩 | A woman is traveling with a suitcase. | A woman is flying a kite. | A woman is unpacking groceries. | A woman is cleaning an airplane.
-🛒 👩 🥦 🍎 | A woman is shopping for food. | A woman is cooking vegetables. | A woman is picking apples from a tree. | A woman is returning a shirt.
-🪟 🧹 👨 | A man is cleaning a room. | A man is breaking a window. | A man is moving a sofa. | A man is opening a shop.
-👩‍⚕️ 🩺 👦 🛏️ | A doctor is examining a boy. | A doctor is reading to a boy. | A boy is making his bed. | A boy is playing in a hospital garden.
-🎂 👧 🎈 👨‍👩‍👧 | A family is celebrating a birthday. | A family is painting a wall. | A girl is blowing up a tire. | A family is waiting at a station.
-🚣 👨 🌊 | A man is rowing a boat. | A man is washing a boat. | A man is fishing from a bridge. | A man is walking along the shore.
-📸 👩 🗼 | A woman is taking a picture of a tower. | A woman is climbing a tower. | A woman is painting a tower. | A woman is selling cameras.
-👨‍🌾 🐄 🌾 | A farmer is standing near a cow. | A farmer is driving a tractor. | A cow is crossing a river. | A farmer is selling milk at a market.
-💼 🤝 👨‍💼 👩‍💼 | Two people are shaking hands. | Two people are packing their bags. | Two people are arguing in the street. | Two people are washing their hands.
-📚 👦 😴 | A boy has fallen asleep over his books. | A boy is putting books on a shelf. | A boy is running to school. | A boy is buying a magazine.
-🏗️ 👷 👷‍♀️ 🧱 | Workers are building something. | Workers are having a picnic. | Workers are planting trees. | Workers are cleaning windows.
-🪑 🪑 🍵 🚫 | The chairs are empty. | People are sitting around a table. | The chairs are being carried outside. | Someone is drinking tea.
+# tên ảnh trong content/anh | câu đúng | sai | sai | sai
+doc | He's reading a book outdoors. | He's putting on a sweater. | He's planting a tree. | He's buying some books.
+xe | A man is riding a bicycle past a building. | A man is repairing a bicycle. | A man is parking his car. | A man is washing the windows.
+maytinh | Someone is typing on a laptop. | Someone is closing a laptop. | Someone is turning on a lamp. | Someone is writing on a board.
+o | Two people are standing under an umbrella. | Two people are folding an umbrella. | Two people are sitting on a bench. | Two people are shaking hands.
+bo | A farmer is walking behind a cow. | A farmer is feeding some chickens. | A farmer is driving a tractor. | A farmer is resting under a tree.
+bat | They're shaking hands over a desk. | They're moving a desk. | They're handing out notebooks. | They're waving to each other.
+xay | A worker is wearing a hard hat. | A worker is taking off his vest. | A worker is painting a wall. | A worker is climbing a ladder.
+ghe | Some chairs are placed around a table. | Some chairs are stacked in a corner. | Some people are sitting at the table. | The floor is being cleaned.
+caphe | A man is using a coffee machine. | A man is drinking a cup of coffee. | A man is putting on his cap. | A man is paying for his order.
+cau | Some people are standing along the railing. | Some people are swimming in the sea. | Some people are getting off a boat. | Some people are painting the railing.
+ghita | He's playing the guitar. | He's carrying a guitar case. | He's singing into a microphone. | He's repairing a wooden fence.
+cap | A man is walking past a building. | A man is opening the door of a building. | A man is watering some plants. | A man is sitting on the sidewalk.
+cho | Someone is carrying a basket at a market. | Someone is cooking some vegetables. | Someone is pushing a shopping cart. | Someone is sweeping the floor.
+thuyen | A woman is sitting in a boat. | A woman is swimming across a lake. | A woman is tying a boat to a dock. | A woman is walking in a forest.
+duong | A woman is holding an umbrella. | A woman is getting into a car. | A woman is buying an umbrella. | A woman is riding a motorcycle.
+det | Some cloth is being made by hand. | Some cloth is being washed. | Some clothes are hanging in a closet. | Some gloves are being sold.
+sap | Wooden boxes are lined up on a boat. | Wooden boxes are being loaded onto a truck. | The boat is passing under a bridge. | The market is closed and empty.
+sanbay | A man is sitting near the windows. | A man is checking in his luggage. | A man is boarding a plane. | A man is cleaning the windows.
+hop | There are some drinks on the table. | There are some flowers on the table. | The bag has been left on the floor. | The table is being set for dinner.
+dienthoai | A man is looking at his phone. | A man is packing up his laptop. | A man is ordering food at a counter. | A man is talking to a waiter.
+mayanh | A woman is holding a camera. | A woman is trying on a hat in a store. | A woman is hanging up her jacket. | A woman is talking on the phone.
+vali | Some items are displayed in a suitcase. | A suitcase is being put in a car. | Some suitcases are lined up at an airport. | The suitcase is empty.
+rau | A woman is holding a booklet. | A woman is cutting some vegetables. | A woman is paying at the cash register. | A woman is eating a salad.
+gia | They're facing each other on the street. | They're crossing a busy road. | They're painting the wall. | They're locking the door.
+bep | A pan and some knives are on a table. | A pan is being washed in a sink. | Some plates are stacked on a shelf. | Some bread is being cut.
+daubep | Some people are working in a kitchen. | Some people are eating in a dining room. | Some people are reading a menu. | Some people are fixing the lights.
+dan | A man is playing the piano. | A man is moving a piano. | A man is buttoning his jacket. | A man is closing the curtains.
+xedap | Some bicycles are parked near a tree. | Some people are riding bicycles. | Some bicycles are being repaired. | A tree is being cut down.
+xemay | Two people are riding a motorcycle. | Two people are washing a motorcycle. | Two people are pushing a car. | Two people are walking up a hill.
+viet | Someone is writing on a piece of paper. | Someone is looking at his watch. | Someone is eating some bread. | Someone is pouring some coffee.
+gio | A basket is filled with vegetables. | Some vegetables are being washed. | A basket is being carried upstairs. | Some tomatoes have fallen on the floor.
